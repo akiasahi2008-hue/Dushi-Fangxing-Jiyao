@@ -2407,6 +2407,7 @@
   }
 
   /* ---------- 詳細カード「形勢・戦史」タブの中身 ---------- */
+  let sgOrigUid = 0;
   function buildStrategyDetail(p, fu, xsh, sgKey) {
     const wrap = document.createElement('div');
     wrap.className = 'sg-detail';
@@ -2421,7 +2422,18 @@
     wrap.appendChild(h1);
 
     if (xsh) {
-      if (xsh.gist) {
+      const hasYaku = Boolean(xsh.yaku);
+      const briefTxt = xsh.brief || xsh.opening || '';
+      const fullTxt = xsh.text || briefTxt;
+      if (hasYaku) {
+        // 現代語訳（参考）: 漢文原文の長い府州に、原文の展開を追った現代日本語訳を表示
+        const g = document.createElement('div');
+        g.className = 'sg-gist sg-yaku';
+        const paras = String(xsh.yaku).split(/\n+/).filter((s) => s.trim())
+          .map((s) => `<p>${esc(s)}</p>`).join('');
+        g.innerHTML = `<span class="sg-gist-label">現代語訳（参考）</span><div class="sg-yaku-text">${paras}</div>`;
+        wrap.appendChild(g);
+      } else if (xsh.gist) {
         const g = document.createElement('div');
         g.className = 'sg-gist';
         g.innerHTML = `<span class="sg-gist-label">日本語要約（参考）</span>${esc(xsh.gist)}`;
@@ -2433,16 +2445,32 @@
         kw.innerHTML = `<span class="sg-kw-label">要害語</span>` + xsh.keywords.map((k) => `<span class="sg-kw">${esc(k)}</span>`).join('');
         wrap.appendChild(kw);
       }
+
+      // 漢文原文へのリンク（現代語訳がある府州は「漢文原文を読む」で開閉）＋ Wikisource 原文リンク
+      const wsUrl = fu.wikisource_url || '';
+      const wsVol = fu.vol_zh || xsh.vol || fu.vol || '';
+      const origId = 'sg-orig-' + (++sgOrigUid);
+      const tools = document.createElement('div');
+      tools.className = 'sg-orig-tools';
+      const toggleLabel = `▸ 漢文原文を読む（${briefTxt.length.toLocaleString()}字）`;
+      tools.innerHTML =
+        (hasYaku
+          ? `<button type="button" class="sg-orig-link" data-sg-toggle-orig="1" aria-expanded="false" aria-controls="${origId}" data-label-closed="${esc(toggleLabel)}">${esc(toggleLabel)}</button>`
+          : '') +
+        (wsUrl
+          ? `<a class="sg-orig-ext" href="${esc(wsUrl)}" target="_blank" rel="noopener noreferrer" title="Wikisource で卷${esc(wsVol)} の原文を開く">Wikisource 卷${esc(wsVol)} 原文 ↗</a>`
+          : '');
+      if (tools.innerHTML) wrap.appendChild(tools);
+
       const ob = document.createElement('div');
-      ob.className = 'sg-orig-block';
-      const briefTxt = xsh.brief || xsh.opening || '';
-      const fullTxt = xsh.text || briefTxt;
+      ob.className = 'sg-orig-block' + (hasYaku ? ' is-hidden' : '');
+      if (hasYaku) ob.id = origId;
       let detHtml = '';
       if (fullTxt && fullTxt !== briefTxt) {
         detHtml = `<details class="fu-orig"><summary>原文全文を表示（${fullTxt.length.toLocaleString()}字・注記込み）</summary><p class="fu-orig-text">${esc(fullTxt)}</p></details>`;
       }
       ob.innerHTML =
-        `<div class="sg-orig-label">『讀史方輿紀要』卷${esc(xsh.vol || fu.vol || '—')} 原文（形勢論の抜粋・注記除去版）</div>` +
+        `<div class="sg-orig-label">『讀史方輿紀要』卷${esc(xsh.vol || fu.vol || '—')} 漢文原文（形勢論の抜粋・注記除去版）</div>` +
         `<p class="sg-orig-text sg-orig-brief">${esc(briefTxt)}</p>` + detHtml;
       wrap.appendChild(ob);
     } else {
@@ -2535,6 +2563,18 @@
     };
 
     wrap.addEventListener('click', (ev) => {
+      const ot = ev.target.closest('[data-sg-toggle-orig]');
+      if (ot) {
+        ev.preventDefault();
+        const body = wrap.querySelector('.sg-orig-block');
+        if (body) {
+          const opening = body.classList.contains('is-hidden');
+          body.classList.toggle('is-hidden', !opening);
+          ot.setAttribute('aria-expanded', String(opening));
+          ot.textContent = opening ? '▾ 漢文原文を閉じる' : (ot.getAttribute('data-label-closed') || '▸ 漢文原文を読む');
+        }
+        return;
+      }
       const cb = ev.target.closest('[data-sg-campaign]');
       if (cb) {
         ev.preventDefault();
