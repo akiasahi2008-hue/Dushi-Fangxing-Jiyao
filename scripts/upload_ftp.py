@@ -23,6 +23,7 @@ FILES = [
     "js/chgis_ming_layer.js",
     "js/readshi_data.js",
     "js/county_points_data.js",
+    "js/strategy_data.js",
     "assets/favicon.svg",
     "assets/terrain_relief.webp",
 ]

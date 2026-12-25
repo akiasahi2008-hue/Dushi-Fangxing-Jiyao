@@ -21,11 +21,35 @@
   const CHGIS_BUILTIN = (window.CHGIS_MING_LAYER && window.CHGIS_MING_LAYER.meta && window.CHGIS_MING_LAYER.meta.loaded)
     ? window.CHGIS_MING_LAYER
     : null;
+  // 形勢・戦史データ（js/strategy_data.js）: 無くても既存機能はそのまま動作する
+  const SG = (window.StrategyData && Array.isArray(window.StrategyData.sites) && Array.isArray(window.StrategyData.campaigns))
+    ? window.StrategyData
+    : null;
+  const ALL_ERA = 'all';
+  const SG_KIND = {
+    battlefield: { label: '古戦場' },
+    pass: { label: '関隘' },
+    fort: { label: '城塞' },
+    crossing: { label: '渡河点・水戦' },
+  };
+  const SG_MODE = {
+    attack: { label: '進撃', color: '#b5452f' },
+    defend: { label: '防衛・対陣', color: '#2e5f85' },
+    flank: { label: '迂回・奇襲', color: '#b27a12' },
+    retreat: { label: '退却・誘引', color: '#6f6258' },
+  };
+  const SG_REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   if (!RG || !RG.provinces) {
     console.error('ReadshiData is missing!');
     return;
   }
+
+  // 「省|府州名」→ 収録ユニットの索引（戦史データの state キー参照用）
+  const unitIndex = new Map();
+  RG.provinces.forEach((prov, pi) => {
+    prov.states.forEach((fu, fi) => unitIndex.set(`${prov.name}|${fu.name}`, { pi, fi, prov, fu }));
+  });
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -93,6 +117,17 @@
       sizhi: false,
       verif: true,
       counties: false,
+      battleSites: false,
+    },
+    detailTab: null, // null=自動（形勢論があれば形勢・戦史タブ）/ 'xingshi' / 'kaozheng'
+    strategy: {
+      era: ALL_ERA,          // ALL_ERA | era id
+      campaignId: null,      // 選択中の戦役 id
+      focusSiteId: null,     // 選択中の史跡 id
+      panelCollapsed: false,
+      autoCollapsed: false,  // 史跡カード等との重なりを避けるため自動で折りたたんだか
+      userOverride: false,   // 自動折りたたみ中にユーザーが手動で展開したか
+      timers: [],            // ルート描画アニメーションの後処理タイマー
     },
   };
 
@@ -143,6 +178,8 @@
   const grpHyd = $('grp-hydro-labels');
   const grpCounties = $('grp-counties');
   const grpFus = $('grp-fus');
+  const grpSgRoutes = $('grp-strategy-routes');
+  const grpSgSites = $('grp-strategy-sites');
 
   function el(name, attrs, parent) {
     const e = document.createElementNS(NS, name);
@@ -267,6 +304,12 @@
     grpSizhi.classList.toggle('is-hidden', !state.layers.sizhi);
     grpSizhiVec.classList.toggle('is-hidden', !state.layers.sizhiVec);
     if (grpCounties) grpCounties.classList.toggle('is-hidden', !state.layers.counties || camera.k < COUNTY_MIN_ZOOM);
+    // 形勢・戦史レイヤー
+    if (grpSgSites) grpSgSites.classList.toggle('is-hidden', !state.layers.battleSites || !SG);
+    if (grpSgRoutes) grpSgRoutes.classList.toggle('is-hidden', !state.layers.battleSites || !SG);
+    const sgKeyItem = $('key-sg-item');
+    if (sgKeyItem) sgKeyItem.classList.toggle('is-hidden', !state.layers.battleSites || !SG);
+    updateStrategyPanelVisibility();
   }
 
   /* ---------- Dedicated zoom-gated 1,171 County Points layer ---------- */
@@ -734,6 +777,7 @@
     grpFus.innerHTML = '';
     fuRenderItems.length = 0;
 
+    const sgHiKeys = (SG && state.layers.battleSites) ? getStrategyHighlightKeys() : null;
     const isAll = isAllProv();
     const entries = getActiveEntries();
     // Render non-selected first, selected on top
@@ -752,15 +796,19 @@
       const needsVerif = fu.coord_meta && fu.coord_meta.needs_verification;
       const showVerifStyle = needsVerif && state.layers.verif;
       const key = `${pi}:${fi}`;
+      const isSgHi = Boolean(sgHiKeys && sgHiKeys.has(`${prov.name}|${fu.name}`));
 
       const g = el('g', {
-        class: 'fu-point' + (isSel ? ' is-selected' : '') + (showVerifStyle ? ' is-needs-verif' : ''),
+        class: 'fu-point' + (isSel ? ' is-selected' : '') + (showVerifStyle ? ' is-needs-verif' : '') + (isSgHi ? ' is-sg-match' : ''),
         'data-pi': pi,
         'data-idx': fi,
         transform: `translate(${x.toFixed(2)},${y.toFixed(2)})`,
       }, grpFus);
 
       const inv = el('g', { class: 'inv-scale' }, g);
+
+      // 形勢・戦史フィルターで該当する府州には光環を付ける
+      if (isSgHi) el('circle', { r: isSel ? 12.5 : (isAll ? 8.4 : 9.6), class: 'sg-halo' }, inv);
 
       // Marker shape: Diamond for needs_verification, Circle for modern_approx
       if (showVerifStyle) {
@@ -1023,6 +1071,37 @@
         `<div>根拠：${esc(sc.coord_basis)}${sc.rel_raw ? ` ／ 原文：${esc(sc.rel_raw)}` : ''}</div>` +
         (sc.verification_note ? `<div>⚠ ${esc(sc.verification_note)}</div>` : '');
       frag.appendChild(box);
+    }
+
+    // 0.5 タブ切替：形勢・戦史 ／ 考証（四至・管轄・Wikisource原文）
+    const sgKey = `${p.name}|${fu.name}`;
+    const xsh = (SG && SG.xingshi) ? SG.xingshi[sgKey] : null;
+    const curTab = state.detailTab || (xsh ? 'xingshi' : 'kaozheng');
+    const tabBar = document.createElement('div');
+    tabBar.className = 'detail-tabs';
+    tabBar.setAttribute('role', 'tablist');
+    [
+      { id: 'xingshi', label: '形勢・戦史' },
+      { id: 'kaozheng', label: '考証（四至・管轄・原文）' },
+    ].forEach((t) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'detail-tab' + (curTab === t.id ? ' is-active' : '') + (t.id === 'xingshi' && !xsh ? ' is-no-xingshi' : '');
+      b.textContent = t.label;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(curTab === t.id));
+      b.addEventListener('click', () => {
+        if (curTab === t.id) return;
+        state.detailTab = t.id;
+        renderFuCard();
+      });
+      tabBar.appendChild(b);
+    });
+    frag.appendChild(tabBar);
+
+    if (curTab === 'xingshi') {
+      frag.appendChild(buildStrategyDetail(p, fu, xsh, sgKey));
+      return frag;
     }
 
     // 1. Capital distances (京師・南京・布政司)
@@ -1313,6 +1392,7 @@
       renderSizhiPolygon(null);
       renderSizhiVectors(null, null);
       if (state.chgisData) renderChgisLayer();
+      layoutStrategyOverlays();
       return;
     }
 
@@ -1375,6 +1455,7 @@
       body.appendChild(bodyFrag);
       positionFloatingCard(fu);
     }
+    layoutStrategyOverlays();
   }
 
   function selectFu(pi, fi, keepCounty) {
@@ -1385,6 +1466,946 @@
     renderCounties();
     renderSidebar();
     renderFuCard();
+  }
+
+  /* ================================================================
+   * 形勢・戦史（顧祖禹の形勢論・古戦場／関隘マーカー・戦役ルート）
+   * ================================================================ */
+  function sgEraById(id) {
+    return (SG && SG.eras) ? SG.eras.find((e) => e.id === id) : null;
+  }
+  function sgEraColor(id) {
+    const e = sgEraById(id);
+    return (e && e.color) || '#7a3b2a';
+  }
+  function sgCampaignById(id) {
+    return (SG && SG.campaigns) ? SG.campaigns.find((c) => c.id === id) : null;
+  }
+  function sgSiteById(id) {
+    return (SG && SG.sites) ? SG.sites.find((s) => s.id === id) : null;
+  }
+  function sgStateLabel(key) {
+    const parts = String(key || '').split('|');
+    return parts.length === 2 ? `${parts[0]}・${parts[1]}` : String(key || '');
+  }
+
+  /* 時代フィルター・選択中戦役から「該当府州」キー集合を作る */
+  function getStrategyHighlightKeys() {
+    const out = new Set();
+    if (!SG) return out;
+    const era = state.strategy.era;
+    const camp = sgCampaignById(state.strategy.campaignId);
+    if (era !== ALL_ERA) {
+      SG.sites.forEach((s) => { if ((s.eras || []).indexOf(era) !== -1) out.add(s.state); });
+      SG.campaigns.forEach((c) => { if (c.era === era) (c.states || []).forEach((k) => out.add(k)); });
+    }
+    if (camp) (camp.states || []).forEach((k) => out.add(k));
+    // 選択中の史跡が属する府州もハイライト対象に含める
+    const fs = sgSiteById(state.strategy.focusSiteId);
+    if (fs) out.add(fs.state);
+    return out;
+  }
+
+  function updateStrategyPanelVisibility() {
+    const panel = $('sg-campaign-panel');
+    if (panel) {
+      const show = Boolean(SG && state.layers.battleSites &&
+        (state.strategy.campaignId || state.strategy.era !== ALL_ERA));
+      panel.classList.toggle('is-hidden', !show);
+    }
+    const card = $('sg-site-card');
+    if (card) card.classList.toggle('is-hidden', !(SG && state.layers.battleSites && state.strategy.focusSiteId));
+    layoutStrategyOverlays();
+  }
+
+  /* 解説パネルの折りたたみ状態を DOM に反映 */
+  function applyPanelCollapsedUI() {
+    const panel = $('sg-campaign-panel');
+    if (!panel) return;
+    const collapsed = Boolean(state.strategy.panelCollapsed);
+    panel.classList.toggle('is-collapsed', collapsed);
+    const btn = $('act-sg-collapse');
+    if (btn) {
+      btn.textContent = collapsed ? '▾' : '▴';
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      btn.title = collapsed ? '解説を展開' : '解説を折りたたむ';
+    }
+  }
+
+  /* 地図上のフローティング要素（府州カード・戦役パネル・史跡カード）の重なりを避けて配置する */
+  function layoutStrategyOverlays() {
+    const frame = $('viewport-frame');
+    const panel = $('sg-campaign-panel');
+    const siteCard = $('sg-site-card');
+    if (!frame || !panel || !siteCard) return;
+    const fr = frame.getBoundingClientRect();
+    if (fr.width <= 0 || fr.height <= 0) return;
+    const FW = fr.width, FH = fr.height;
+    const GAP = 10;
+
+    // フローティング中の府州詳細カード（#fu-card）の位置
+    const fuCard = $('fu-card');
+    let cardRect = null;
+    if (fuCard && !fuCard.classList.contains('is-hidden')) {
+      const r = fuCard.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        cardRect = { l: r.left - fr.left, t: r.top - fr.top, r: r.right - fr.left, b: r.bottom - fr.top };
+      }
+    }
+
+    // 上部チップ帯・下部ドック（凡例・操作ヒント・ズーム）を避ける
+    let topLimit = 46;
+    const chips = frame.querySelector('.cfg-dock');
+    if (chips) {
+      const cr = chips.getBoundingClientRect();
+      if (cr.width > 0 && cr.height > 0) topLimit = Math.max(topLimit, cr.bottom - fr.top + 8);
+    }
+    let bottomLimit = FH - 12;
+    ['canvas-bl-dock', 'canvas-br-dock'].forEach((id) => {
+      const d = $(id);
+      if (!d) return;
+      const r = d.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) bottomLimit = Math.min(bottomLimit, r.top - fr.top - 8);
+    });
+    if (bottomLimit < FH * 0.45) bottomLimit = FH - 12;
+
+    const panelVisible = !panel.classList.contains('is-hidden');
+    const siteVisible = !siteCard.classList.contains('is-hidden');
+
+    // 府州カードを除いた「空きバンド」
+    let bandL = 12, bandR = FW - 12;
+    if (cardRect) {
+      if (cardRect.l <= FW * 0.5) bandL = Math.max(bandL, cardRect.r + GAP);
+      else bandR = Math.min(bandR, cardRect.l - GAP);
+    }
+    const bandW = Math.max(0, bandR - bandL);
+
+    // 狭いバンドで史跡カードや府州カードと重なるときは、解説パネルを自動で折りたたむ
+    let collapsedChanged = false;
+    const narrowForPanel = Boolean(siteVisible || (cardRect && bandW < 470));
+    if (panelVisible && narrowForPanel) {
+      if (!state.strategy.panelCollapsed && !state.strategy.autoCollapsed && !state.strategy.userOverride) {
+        state.strategy.panelCollapsed = true;
+        state.strategy.autoCollapsed = true;
+        collapsedChanged = true;
+      }
+    } else if (!narrowForPanel && (state.strategy.autoCollapsed || state.strategy.userOverride)) {
+      if (state.strategy.autoCollapsed) {
+        state.strategy.panelCollapsed = false;
+        collapsedChanged = true;
+      }
+      state.strategy.autoCollapsed = false;
+      state.strategy.userOverride = false;
+    }
+    if (collapsedChanged) applyPanelCollapsedUI();
+
+    // 解説パネル
+    let panelW = 0, panelExpanded = false;
+    if (panelVisible) {
+      panelW = Math.max(200, Math.min(312, bandW || 312));
+      panelExpanded = !state.strategy.panelCollapsed;
+      panel.style.top = topLimit + 'px';
+      panel.style.right = 'auto';
+      panel.style.left = (bandW > 0 ? bandL : 12) + 'px';
+      panel.style.width = panelW + 'px';
+      panel.style.maxHeight = Math.max(110, bottomLimit - topLimit) + 'px';
+    } else {
+      panel.style.top = ''; panel.style.left = ''; panel.style.right = ''; panel.style.width = ''; panel.style.maxHeight = '';
+    }
+
+    // 史跡カード（空きバンドの中央・下部ドックの上。パネル展開中はその右側の残り領域へ）
+    if (siteVisible) {
+      let sbL = bandL, sbR = bandR;
+      if (panelExpanded) {
+        const nL = bandL + panelW + 10;
+        if (bandR - nL >= 220) sbL = nL;
+      }
+      const sbW = Math.max(0, sbR - sbL);
+      const sw = Math.max(200, Math.min(430, sbW || 430));
+      const sl = sbW > 0 ? sbL + (sbW - sw) / 2 : (FW - sw) / 2;
+      const headerReserve = panelVisible ? 56 : 0;
+      siteCard.style.left = sl + 'px';
+      siteCard.style.right = 'auto';
+      siteCard.style.transform = 'none';
+      siteCard.style.width = sw + 'px';
+      siteCard.style.bottom = Math.max(12, FH - bottomLimit) + 'px';
+      siteCard.style.maxHeight = Math.max(130, Math.min(FH * 0.52, bottomLimit - topLimit - headerReserve)) + 'px';
+    } else {
+      siteCard.style.left = ''; siteCard.style.right = ''; siteCard.style.transform = '';
+      siteCard.style.width = ''; siteCard.style.bottom = ''; siteCard.style.maxHeight = '';
+    }
+  }
+
+  function syncStrategyControls() {
+    const chk = $('chk-layer-strategy');
+    if (chk) chk.checked = Boolean(state.layers.battleSites);
+    const chips = $('sg-era-chips');
+    if (chips) {
+      chips.querySelectorAll('.sg-era-chip').forEach((b) => {
+        const on = b.getAttribute('data-era') === state.strategy.era;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+    }
+    const sel = $('sg-campaign-select');
+    if (sel) sel.value = state.strategy.campaignId || '';
+  }
+
+  function refreshStrategy(opts) {
+    if (!SG) return;
+    const o = opts || {};
+    syncStrategyControls();
+    renderStrategySites();
+    renderStrategyRoutes(Boolean(o.animate));
+    renderStrategyPanel();
+    renderStrategySiteCard();
+    renderFus();            // 該当府州の光環を更新
+    applyLayerVisibility(); // パネル・サイトカードの表示も同期
+  }
+
+  /* ---------- 史跡マーカー（古戦場＝剣／関隘＝門／城塞＝城壁／渡河点＝波） ---------- */
+  function sgSiteGlyph(parent, kind) {
+    const add = (d, extra) => el('path', Object.assign({ d: d, class: 'sg-glyph' }, extra || {}), parent);
+    if (kind === 'battlefield') {
+      // 交差する二振りの剣
+      add('M-5.4 5.6 L5.4 -5.6 M5.4 5.6 L-5.4 -5.6');
+      add('M-5.7 2.3 L-2.3 5.7 M5.7 2.3 L2.3 5.7');
+    } else if (kind === 'pass') {
+      // 関の門（屋根・柱・扉）
+      add('M-6.6 -3.0 L0 -6.6 L6.6 -3.0');
+      add('M-5.0 -2.2 V5.6 M5.0 -2.2 V5.6');
+      add('M-5.0 -0.2 H5.0');
+      add('M-1.7 5.6 V2.0 H1.7 V5.6');
+    } else if (kind === 'fort') {
+      // 城壁（鋸歯状の胸壁）
+      add('M-6.0 5.2 V-2.8 H-3.4 V-0.9 H-1.1 V-2.8 H1.1 V-0.9 H3.4 V-2.8 H6.0 V5.2 Z');
+    } else if (kind === 'crossing') {
+      // 波と渡河の矢印
+      add('M-6.2 2.2 Q-3.1 -0.8 0 2.2 T6.2 2.2');
+      add('M-6.2 5.2 Q-3.1 2.2 0 5.2 T6.2 5.2');
+      add('M0 -6.2 V-1.6 M-2.1 -3.6 L0 -1.4 L2.1 -3.6');
+    }
+  }
+
+  function renderStrategySites() {
+    if (!grpSgSites || !SG) return;
+    grpSgSites.innerHTML = '';
+    const era = state.strategy.era;
+    const camp = sgCampaignById(state.strategy.campaignId);
+    SG.sites.forEach((site) => {
+      const [x, y] = state.proj.toXY(site.lng, site.lat);
+      const matchEra = era === ALL_ERA || (site.eras || []).indexOf(era) !== -1;
+      const inCamp = Boolean(camp && (site.campaigns || []).indexOf(camp.id) !== -1);
+      const cls = ['sg-site', 'sg-mk-' + site.kind];
+      if (!matchEra) cls.push('is-dim');
+      if (inCamp) cls.push('is-campaign');
+      if (state.strategy.focusSiteId === site.id) cls.push('is-focus');
+      const kindLabel = (SG_KIND[site.kind] || {}).label || site.kind;
+      const g = el('g', {
+        class: cls.join(' '),
+        transform: `translate(${x.toFixed(2)},${y.toFixed(2)})`,
+        'data-site-id': site.id,
+        role: 'button',
+        tabindex: '0',
+        'aria-label': `${site.name}（${kindLabel}）`,
+      }, grpSgSites);
+      const geom = el('g', { class: 'inv-scale-geom' }, g);
+      el('circle', { r: 14.5, class: 'sg-site-ring' }, geom);
+      el('circle', { r: 10.2, class: 'sg-site-bg' }, geom);
+      sgSiteGlyph(geom, site.kind);
+      const tt = el('title', {}, g);
+      const eraTxt = (site.eras || []).map((id) => { const e = sgEraById(id); return e ? e.label : id; }).join('・');
+      tt.textContent = `${site.name}（${kindLabel}・${eraTxt}）\n${site.title || ''}`;
+      g.addEventListener('click', (ev) => { ev.stopPropagation(); openStrategySite(site.id); });
+      g.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); openStrategySite(site.id); }
+      });
+    });
+  }
+
+  /* ---------- 史跡ポップアップ ---------- */
+  function renderStrategySiteCard() {
+    const card = $('sg-site-card');
+    const site = sgSiteById(state.strategy.focusSiteId);
+    if (!card || !site || !SG) {
+      if (card) card.classList.add('is-hidden');
+      return;
+    }
+    const kind = SG_KIND[site.kind] || { label: site.kind };
+    const kindEl = $('sg-site-kind');
+    kindEl.textContent = kind.label;
+    kindEl.className = 'sg-kind-tag sg-kt-' + site.kind;
+    $('sg-site-name').textContent = site.name;
+    const eraBadges = (site.eras || []).map((id) => {
+      const e = sgEraById(id);
+      return `<span class="sg-era-badge" style="--era-color:${esc(sgEraColor(id))}">${esc(e ? `${e.label}（${e.span}）` : id)}</span>`;
+    }).join('');
+    const campBtns = (site.campaigns || []).map((cid) => {
+      const c = sgCampaignById(cid);
+      return c ? `<button type="button" class="sg-link-btn" data-sg-campaign="${esc(c.id)}">▶ ${esc(c.name)} の進軍ルートを再生</button>` : '';
+    }).join('');
+    const u = unitIndex.get(site.state);
+    const body = $('sg-site-card-body');
+    body.innerHTML =
+      `<div class="sg-site-meta">${eraBadges}<span class="sg-coord-note">概略比定 ${site.lat.toFixed(2)}°N, ${site.lng.toFixed(2)}°E</span></div>` +
+      (site.title ? `<div class="sg-site-title">${esc(site.title)}</div>` : '') +
+      (site.summary ? `<p class="sg-site-summary">${esc(site.summary)}</p>` : '') +
+      `<div class="sg-note sg-note-geo"><span class="sg-note-label">なぜ狙われたか（地理的要因）</span><p>${esc(site.geo || '')}</p></div>` +
+      `<div class="sg-note sg-note-result"><span class="sg-note-label">勝敗の分かれ目</span><p>${esc(site.result || '')}</p></div>` +
+      `<div class="sg-site-foot">` +
+        (u ? `<div class="sg-site-state-row"><span class="sg-state-ref">該当府州：${esc(u.prov.name)}・${esc(u.fu.name)}</span>` +
+          `<button type="button" class="sg-link-btn sg-link-btn-sub" data-sg-open-state="1">府州の形勢・戦史を見る →</button></div>` : '') +
+        (campBtns ? `<div class="sg-btn-row">${campBtns}</div>` : '') +
+      `</div>`;
+    card.classList.remove('is-hidden');
+  }
+
+  function openStrategySite(siteId) {
+    const site = sgSiteById(siteId);
+    if (!site) return;
+    state.strategy.focusSiteId = site.id;
+    renderStrategySites();
+    renderStrategySiteCard();
+    renderFus(); // 該当府州の光環を更新
+    updateStrategyPanelVisibility(); // レイアウト確定（狭い地図では解説パネルを自動折りたたみ）
+    // 史跡の位置へカメラを寄せる（府州詳細カードは「府州の形勢・戦史を見る」から開く）
+    focusPoint(site.lng, site.lat, Math.max(1.8, Math.min(camera.k, 3.0)));
+  }
+
+  function closeStrategySiteCard() {
+    state.strategy.focusSiteId = null;
+    renderStrategySites();
+    renderStrategySiteCard();
+    renderFus();
+    updateStrategyPanelVisibility();
+  }
+
+  function selectStateKey(key, lng, lat, targetK) {
+    const u = unitIndex.get(key);
+    if (!u) return;
+    selectFu(u.pi, u.fi);
+    const px = lng != null ? lng : u.fu.lng;
+    const py = lat != null ? lat : u.fu.lat;
+    if (px != null && py != null) focusPoint(px, py, targetK == null ? Math.max(camera.k, 1.9) : targetK);
+  }
+
+  /* ---------- 戦役ルート描画（矢印・順次描画アニメーション） ---------- */
+  function clearStrategyTimers() {
+    state.strategy.timers.forEach((t) => clearTimeout(t));
+    state.strategy.timers = [];
+  }
+
+  function appendSgArrow(parent, ex, ey, angle, mode, opts) {
+    const o = opts || {};
+    const g = el('g', {
+      class: 'sg-arrow sg-mode-' + mode + (o.static ? ' is-static' : '') + (o.dim ? ' is-dimmed' : ''),
+      transform: `translate(${ex.toFixed(2)},${ey.toFixed(2)}) rotate(${angle.toFixed(2)})`,
+    }, parent);
+    if (!o.static) g.setAttribute('style', `--sg-arrow-delay:${(o.delay || 0).toFixed(2)}s`);
+    const geom = el('g', { class: 'inv-scale-geom' }, g);
+    el('path', { d: 'M0.5,0 L-9.5,-5 L-6.8,0 L-9.5,5 Z' }, geom);
+    return g;
+  }
+
+  function appendSgStepBadge(parent, x, y, n, mode, delay, isStatic) {
+    const g = el('g', {
+      class: 'sg-step-badge' + (isStatic ? ' is-static' : ''),
+      transform: `translate(${x.toFixed(2)},${y.toFixed(2)})`,
+    }, parent);
+    if (!isStatic) g.setAttribute('style', `--sg-delay:${(delay || 0).toFixed(2)}s`);
+    const geom = el('g', { class: 'inv-scale-geom' }, g);
+    el('circle', { r: 8.2, fill: (SG_MODE[mode] || {}).color || '#7a3b2a', stroke: '#fff', 'stroke-width': 1.5 }, geom);
+    const t = el('text', { x: 0, y: 0.4, class: 'sg-step-badge-txt', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, geom);
+    t.textContent = String(n);
+    return g;
+  }
+
+  function renderStrategyRoutes(animate) {
+    if (!grpSgRoutes || !SG) return;
+    clearStrategyTimers();
+    grpSgRoutes.innerHTML = '';
+    const P = state.proj;
+    const camp = sgCampaignById(state.strategy.campaignId);
+    const doAnim = Boolean(animate) && !SG_REDUCED_MOTION;
+
+    if (camp) {
+      // 選択された戦役：進軍・防衛・迂回・退却の各ルートを順に描画する
+      let acc = 0;
+      (camp.steps || []).forEach((st, i) => {
+        const coords = st.coords || [];
+        if (coords.length < 2) return;
+        const mode = SG_MODE[st.mode] ? st.mode : 'attack';
+        const d = P.linePath(coords);
+        let len = 0;
+        for (let j = 1; j < coords.length; j++) {
+          const a = P.toXY(coords[j - 1][0], coords[j - 1][1]);
+          const b = P.toXY(coords[j][0], coords[j][1]);
+          len += Math.hypot(b[0] - a[0], b[1] - a[1]);
+        }
+        const dur = Math.max(0.55, Math.min(2.1, len / 300));
+        const delay = doAnim ? acc : 0;
+        const pathCls = ['sg-route', 'is-campaign', 'sg-mode-' + mode];
+        if (st.mode === 'retreat') pathCls.push('is-retreat');
+        if (doAnim) pathCls.push('is-anim', 'is-drawing');
+        const pathEl = el('path', {
+          d: d, class: pathCls.join(' '), pathLength: '100', 'data-step-mode': mode,
+        }, grpSgRoutes);
+        if (doAnim) pathEl.setAttribute('style', `--sg-delay:${delay.toFixed(2)}s;--sg-dur:${dur.toFixed(2)}s`);
+        const ttl = el('title', {}, pathEl);
+        ttl.textContent = `${st.side}：${st.label}（${SG_MODE[mode].label}）`;
+
+        // 流れる破線オーバーレイ（退却は本体が破線なので省略）
+        if (st.mode !== 'retreat') {
+          const flow = el('path', {
+            d: d, class: 'sg-route-flow' + (doAnim ? '' : ' is-static'), pathLength: '100', 'aria-hidden': 'true',
+          }, grpSgRoutes);
+          if (doAnim) flow.setAttribute('style', `--sg-flow-delay:${(delay + dur).toFixed(2)}s`);
+        }
+
+        // 終点の矢印（画面サイズ一定のベクター図形）
+        const last = coords[coords.length - 1], prev = coords[coords.length - 2];
+        const [ex, ey] = P.toXY(last[0], last[1]);
+        const [px, py] = P.toXY(prev[0], prev[1]);
+        const angle = Math.atan2(ey - py, ex - px) * 180 / Math.PI;
+        appendSgArrow(grpSgRoutes, ex, ey, angle, mode, { delay: doAnim ? delay + dur : 0, static: !doAnim });
+
+        // 起点の番号バッジ
+        const [sx, sy] = P.toXY(coords[0][0], coords[0][1]);
+        appendSgStepBadge(grpSgRoutes, sx, sy, i + 1, mode, delay, !doAnim);
+
+        if (doAnim) {
+          // 描画完了後に破線状態へ切り替える（退却ルート用）
+          const timer = setTimeout(() => { pathEl.classList.remove('is-drawing'); }, (delay + dur) * 1000 + 60);
+          state.strategy.timers.push(timer);
+          acc = delay + dur * 0.82; // 次のルートを少し重ねて開始
+        }
+      });
+      return;
+    }
+
+    // 戦役未選択で時代フィルターのみ：該当時代の全戦役ルートを細い破線で背景表示
+    if (state.strategy.era !== ALL_ERA) {
+      SG.campaigns.forEach((c) => {
+        if (c.era !== state.strategy.era) return;
+        (c.steps || []).forEach((st) => {
+          const coords = st.coords || [];
+          if (coords.length < 2) return;
+          const mode = SG_MODE[st.mode] ? st.mode : 'attack';
+          const pathEl = el('path', {
+            d: P.linePath(coords),
+            class: 'sg-route is-era sg-mode-' + mode,
+            'data-campaign-id': c.id,
+          }, grpSgRoutes);
+          const ttl = el('title', {}, pathEl);
+          ttl.textContent = `${c.name}（${c.years}）：${st.side} ${st.label}`;
+          const last = coords[coords.length - 1], prev = coords[coords.length - 2];
+          const [ex, ey] = P.toXY(last[0], last[1]);
+          const [px, py] = P.toXY(prev[0], prev[1]);
+          const angle = Math.atan2(ey - py, ex - px) * 180 / Math.PI;
+          appendSgArrow(grpSgRoutes, ex, ey, angle, mode, { static: true, dim: true });
+        });
+      });
+    }
+  }
+
+  /* ---------- 戦役・時代の解説パネル ---------- */
+  function renderStrategyPanel() {
+    const panel = $('sg-campaign-panel');
+    if (!panel) return;
+    const body = $('sg-campaign-body');
+    const kicker = $('sg-campaign-kicker');
+    const title = $('sg-campaign-title');
+    const replayBtn = $('act-sg-replay');
+    if (!SG) { panel.classList.add('is-hidden'); return; }
+    applyPanelCollapsedUI();
+
+    const camp = sgCampaignById(state.strategy.campaignId);
+    if (camp) {
+      const era = sgEraById(camp.era);
+      kicker.textContent = '戦役ルート';
+      title.textContent = camp.name;
+      if (replayBtn) replayBtn.classList.remove('is-hidden');
+      const stateChips = (camp.states || []).map((k) => {
+        const u = unitIndex.get(k);
+        return `<button type="button" class="sg-state-chip" data-sg-state="${esc(k)}"${u ? '' : ' disabled'}>${esc(sgStateLabel(k))}</button>`;
+      }).join('');
+      const stepsHtml = (camp.steps || []).map((st, i) => {
+        const md = SG_MODE[st.mode] || { label: st.mode, color: '#7a3b2a' };
+        return `<li class="sg-step-item">` +
+          `<span class="sg-step-num" style="background:${esc(md.color)}">${i + 1}</span>` +
+          `<div class="sg-step-main"><div class="sg-step-head"><span class="sg-mode-tag" style="--mode-color:${esc(md.color)}">${esc(md.label)}</span><strong>${esc(st.side || '')}</strong><span class="sg-step-route">${esc(st.label || '')}</span></div>` +
+          `<p class="sg-step-note">${esc(st.note || '')}</p></div></li>`;
+      }).join('');
+      const modeLegend = Object.keys(SG_MODE).map((k) => `<span class="sg-mode-key"><i style="background:${SG_MODE[k].color}"></i>${SG_MODE[k].label}</span>`).join('');
+      body.innerHTML =
+        `<div class="sg-panel-meta">` +
+          (era ? `<span class="sg-era-badge" style="--era-color:${esc(era.color)}">${esc(era.label)}（${esc(era.span)}）</span>` : '') +
+          `<span class="sg-years">${esc(camp.years || '')}</span>` +
+        `</div>` +
+        `<p class="sg-summary">${esc(camp.summary || '')}</p>` +
+        `<div class="sg-note sg-note-water"><span class="sg-note-label">水運・地形の役割</span><p>${esc(camp.water || '')}</p></div>` +
+        `<div class="sg-note sg-note-lesson"><span class="sg-note-label">勝敗の分かれ目</span><p>${esc(camp.lesson || '')}</p></div>` +
+        `<div class="sg-subhead">進軍・防衛ルート <span class="sg-mode-legend">${modeLegend}</span></div>` +
+        `<ol class="sg-step-list">${stepsHtml}</ol>` +
+        `<div class="sg-subhead">関連する府州</div>` +
+        `<div class="sg-state-chips">${stateChips}</div>`;
+    } else if (state.strategy.era !== ALL_ERA) {
+      const era = sgEraById(state.strategy.era);
+      kicker.textContent = '時代別フィルター';
+      title.textContent = era ? `${era.label}（${era.span}）` : state.strategy.era;
+      if (replayBtn) replayBtn.classList.add('is-hidden');
+      const camps = SG.campaigns.filter((c) => c.era === state.strategy.era);
+      const siteCount = SG.sites.filter((s) => (s.eras || []).indexOf(state.strategy.era) !== -1).length;
+      const keys = Array.from(getStrategyHighlightKeys());
+      const stateChips = keys.map((k) => {
+        const u = unitIndex.get(k);
+        return `<button type="button" class="sg-state-chip" data-sg-state="${esc(k)}"${u ? '' : ' disabled'}>${esc(sgStateLabel(k))}</button>`;
+      }).join('');
+      const campBtns = camps.map((c) =>
+        `<button type="button" class="sg-camp-item" data-sg-campaign="${esc(c.id)}">` +
+          `<span class="sg-camp-play">▶</span><span class="sg-camp-name">${esc(c.name)}</span><span class="sg-camp-years">${esc(c.years || '')}</span>` +
+        `</button>`).join('');
+      body.innerHTML =
+        (era ? `<p class="sg-summary">${esc(era.note || '')}</p>` : '') +
+        `<p class="sg-summary sg-muted">該当史跡 <strong>${siteCount}件</strong>／該当戦役 <strong>${camps.length}件</strong>。地図上では該当府州に光環、この時代の進軍ルートを細い破線でハイライトしています。戦役を選ぶと進軍アニメーションと水運・地形の解説を表示します。</p>` +
+        `<div class="sg-subhead">この時代の戦役 <span class="sg-muted">（選んでルート再生）</span></div>` +
+        `<div class="sg-camp-list">${campBtns || '<p class="muted-note">該当する戦役はありません。</p>'}</div>` +
+        `<div class="sg-subhead">この時代に該当する府州</div>` +
+        `<div class="sg-state-chips">${stateChips || '<span class="muted-note">なし</span>'}</div>`;
+    } else {
+      if (replayBtn) replayBtn.classList.add('is-hidden');
+      body.innerHTML = '';
+    }
+    body.scrollTop = 0;
+    updateStrategyPanelVisibility();
+  }
+
+  /* ---------- 選択操作（時代フィルター／戦役）＋カメラ ---------- */
+  function setEra(eraId) {
+    if (!SG) return;
+    if (eraId !== ALL_ERA && !sgEraById(eraId)) return;
+    const prevEra = state.strategy.era;
+    state.strategy.era = eraId;
+    if (eraId !== ALL_ERA) state.layers.battleSites = true;
+    const camp = sgCampaignById(state.strategy.campaignId);
+    // すべて → 戦役選択も解除して通常表示に戻す／別の時代 → 戦役選択を解除して時代の概観へ
+    if (eraId === ALL_ERA) state.strategy.campaignId = null;
+    else if (camp && camp.era !== eraId) state.strategy.campaignId = null;
+    refreshStrategy({ animate: false });
+    if (!state.strategy.campaignId && eraId !== ALL_ERA && eraId !== prevEra) fitEra(eraId);
+  }
+
+  /* 戦役再生時、地図に重なるフローティング府州カードは閉じて地図を広く見せる（サイドバー固定時はそのまま） */
+  function sgCloseFloatingFuCard() {
+    if (state.selectedFu == null || shouldDockInSidebar()) return;
+    state.selectedFu = null;
+    state.selectedCounty = null;
+    highlightActiveProvinceRegion();
+    renderFus();
+    renderCounties();
+    renderSidebar();
+    renderFuCard();
+  }
+
+  function setCampaign(id) {
+    if (!SG) return;
+    if (!id) {
+      state.strategy.campaignId = null;
+      refreshStrategy({ animate: false });
+      return;
+    }
+    const camp = sgCampaignById(id);
+    if (!camp) return;
+    state.strategy.campaignId = camp.id;
+    state.strategy.era = camp.era || ALL_ERA;
+    state.layers.battleSites = true;
+    state.strategy.focusSiteId = null;
+    sgCloseFloatingFuCard();
+    refreshStrategy({ animate: true });
+    fitCampaign(camp);
+  }
+
+  /* 地図 SVG と viewBox の対応（meet のレターボックスを含む） */
+  function sgMapBox() {
+    const rect = svg.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+    const scale = Math.min(rect.width / W, rect.height / H);
+    return { rect, scale, offX: (rect.width - W * scale) / 2, offY: (rect.height - H * scale) / 2 };
+  }
+
+  /* 府州カード・解説パネル・下部ドックを避けた「地図の見える領域」（viewBox 座標） */
+  function sgSafeArea() {
+    const box = sgMapBox();
+    if (!box) return { left: 10, right: W - 10, top: 56, bottom: H - 64, cx: W / 2, cy: H / 2 };
+    const rect = box.rect, fw = rect.width, fh = rect.height;
+    let bandL = 12, bandR = fw - 12;
+    const card = $('fu-card');
+    if (card && !card.classList.contains('is-hidden')) {
+      const cr = card.getBoundingClientRect();
+      if (cr.width > 0) {
+        const cl = cr.left - rect.left, crr = cr.right - rect.left;
+        if (cl <= fw * 0.5) bandL = Math.max(bandL, crr + 10);
+        else bandR = Math.min(bandR, cl - 10);
+      }
+    }
+    let topPx = 46;
+    const chips = $('viewport-frame') ? $('viewport-frame').querySelector('.cfg-dock') : null;
+    if (chips) {
+      const cr = chips.getBoundingClientRect();
+      if (cr.width > 0 && cr.height > 0) topPx = Math.max(topPx, cr.bottom - rect.top + 8);
+    }
+    const panel = $('sg-campaign-panel');
+    if (panel && !panel.classList.contains('is-hidden')) {
+      const pr = panel.getBoundingClientRect();
+      if (pr.width > 0) {
+        // パネルはバンド左端に配置される → 右側の残りを空き領域にする
+        const nL = bandL + (pr.right - rect.left) + 10;
+        if (bandR - nL >= 170) bandL = nL;
+        if (panel.classList.contains('is-collapsed')) topPx = Math.max(topPx, pr.bottom - rect.top + 8);
+      }
+    }
+    let bottomPx = fh - 12;
+    ['canvas-bl-dock', 'canvas-br-dock'].forEach((id) => {
+      const d = $(id);
+      if (!d) return;
+      const r = d.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) bottomPx = Math.min(bottomPx, r.top - rect.top - 6);
+    });
+    if (bottomPx < fh * 0.5) bottomPx = fh - 12;
+    // 史跡カードが開いているときは、そのカードより上の領域を空き領域にする
+    const siteCard = $('sg-site-card');
+    if (siteCard && !siteCard.classList.contains('is-hidden')) {
+      const sr = siteCard.getBoundingClientRect();
+      if (sr.width > 0 && sr.height > 0) {
+        const sTop = sr.top - rect.top - 8;
+        if (sTop - topPx >= 90) bottomPx = Math.min(bottomPx, sTop);
+      }
+    }
+
+    let left = Math.max(0, Math.min(W - 120, (bandL - box.offX) / box.scale));
+    let right = Math.max(left + 120, Math.min(W, (bandR - box.offX) / box.scale));
+    let top = Math.max(0, Math.min(H - 120, (topPx - box.offY) / box.scale));
+    let bottom = Math.max(top + 120, Math.min(H, (bottomPx - box.offY) / box.scale));
+    if (right - left < 120) { left = 10; right = W - 10; }
+    return { left, right, top, bottom, cx: (left + right) / 2, cy: (top + bottom) / 2 };
+  }
+
+  function fitEra(eraId) {
+    const pts = [];
+    SG.campaigns.forEach((c) => {
+      if (c.era !== eraId) return;
+      (c.steps || []).forEach((st) => (st.coords || []).forEach((cd) => pts.push(state.proj.toXY(cd[0], cd[1]))));
+    });
+    SG.sites.forEach((s) => {
+      if ((s.eras || []).indexOf(eraId) !== -1) pts.push(state.proj.toXY(s.lng, s.lat));
+    });
+    const area = sgSafeArea();
+    fitPoints(pts, { maxK: 1.8, padL: area.left + 8, padR: W - area.right + 8, padT: area.top + 10, padB: H - area.bottom + 10, ms: 650 });
+  }
+
+  function fitCampaign(camp) {
+    const pts = [];
+    (camp.steps || []).forEach((st) => (st.coords || []).forEach((cd) => pts.push(state.proj.toXY(cd[0], cd[1]))));
+    const area = sgSafeArea();
+    fitPoints(pts, { maxK: 3.2, padL: area.left + 12, padR: W - area.right + 12, padT: area.top + 14, padB: H - area.bottom + 10, ms: 650 });
+  }
+
+  function fitPoints(pts, opts) {
+    if (!pts.length) return;
+    const o = opts || {};
+    const padL = o.padL == null ? (o.padX == null ? 110 : o.padX) : o.padL;
+    const padR = o.padR == null ? (o.padX == null ? 110 : o.padX) : o.padR;
+    const padT = o.padT == null ? (o.padY == null ? 120 : o.padY) : o.padT;
+    const padB = o.padB == null ? (o.padY == null ? 120 : o.padY) : o.padB;
+    const maxK = o.maxK == null ? 2.6 : o.maxK;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    pts.forEach(([x, y]) => {
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    });
+    const w = Math.max(maxX - minX, 30), h = Math.max(maxY - minY, 30);
+    const availW = Math.max(W - padL - padR, 120);
+    const availH = Math.max(H - padT - padB, 120);
+    const k = Math.max(0.55, Math.min(maxK, availW / w, availH / h));
+    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    flyToCamera(k, padL + availW / 2 - cx * k, padT + availH / 2 - cy * k, o.ms == null ? 620 : o.ms);
+  }
+
+  function focusPoint(lng, lat, targetK) {
+    if (lng == null || lat == null) return;
+    const [x, y] = state.proj.toXY(lng, lat);
+    let tk = targetK == null ? Math.max(camera.k, 1.7) : targetK;
+    tk = Math.max(0.55, Math.min(24, tk));
+    const area = sgSafeArea();
+    flyToCamera(tk, area.cx - x * tk, area.cy - y * tk, 520);
+  }
+
+  /* ---------- 詳細カード「形勢・戦史」タブの中身 ---------- */
+  function buildStrategyDetail(p, fu, xsh, sgKey) {
+    const wrap = document.createElement('div');
+    wrap.className = 'sg-detail';
+    const eraOrder = (SG && SG.eras) ? SG.eras.map((e) => e.id) : [];
+    const eraIdx = (id) => { const i = eraOrder.indexOf(id); return i < 0 ? 999 : i; };
+
+    // 1. 顧祖禹の形勢論（原文抜粋＋参考要約）
+    const h1 = document.createElement('div');
+    h1.className = 'fu-sec-title';
+    h1.innerHTML = `<span>顧祖禹の形勢論（形勢・戦略評）</span>` +
+      (xsh && xsh.vol ? `<span class="badge-vol">卷${esc(xsh.vol)}</span>` : '');
+    wrap.appendChild(h1);
+
+    if (xsh) {
+      if (xsh.gist) {
+        const g = document.createElement('div');
+        g.className = 'sg-gist';
+        g.innerHTML = `<span class="sg-gist-label">日本語要約（参考）</span>${esc(xsh.gist)}`;
+        wrap.appendChild(g);
+      }
+      if (xsh.keywords && xsh.keywords.length) {
+        const kw = document.createElement('div');
+        kw.className = 'sg-kw-row';
+        kw.innerHTML = `<span class="sg-kw-label">要害語</span>` + xsh.keywords.map((k) => `<span class="sg-kw">${esc(k)}</span>`).join('');
+        wrap.appendChild(kw);
+      }
+      const ob = document.createElement('div');
+      ob.className = 'sg-orig-block';
+      const briefTxt = xsh.brief || xsh.opening || '';
+      const fullTxt = xsh.text || briefTxt;
+      let detHtml = '';
+      if (fullTxt && fullTxt !== briefTxt) {
+        detHtml = `<details class="fu-orig"><summary>原文全文を表示（${fullTxt.length.toLocaleString()}字・注記込み）</summary><p class="fu-orig-text">${esc(fullTxt)}</p></details>`;
+      }
+      ob.innerHTML =
+        `<div class="sg-orig-label">『讀史方輿紀要』卷${esc(xsh.vol || fu.vol || '—')} 原文（形勢論の抜粋・注記除去版）</div>` +
+        `<p class="sg-orig-text sg-orig-brief">${esc(briefTxt)}</p>` + detHtml;
+      wrap.appendChild(ob);
+    } else {
+      const emp = document.createElement('p');
+      emp.className = 'muted-note';
+      emp.textContent = 'この府州（羈縻土司・衛所等）は、Wikisource 原文から独立した形勢論の段落を自動抽出できませんでした。原文は「考証」タブの Wikisource リンクからご確認ください。';
+      wrap.appendChild(emp);
+    }
+
+    // 2. 主要な古戦場・歴史的事件（タイムライン：史跡＋関連戦役を時代順に最大3件）
+    const h2 = document.createElement('div');
+    h2.className = 'fu-sec-title';
+    const hereSites = SG ? SG.sites.filter((s) => s.state === sgKey) : [];
+    const hereCamps = SG ? SG.campaigns.filter((c) => (c.states || []).indexOf(sgKey) !== -1) : [];
+    h2.innerHTML = `<span>古戦場・歴史的事件（タイムライン）</span><span class="sg-count-badge">${hereSites.length + hereCamps.length}件</span>`;
+    wrap.appendChild(h2);
+
+    if (!hereSites.length && !hereCamps.length) {
+      const none = document.createElement('p');
+      none.className = 'muted-note';
+      none.textContent = 'この府州に紐づく古戦場・戦役ルートは登録されていません。周辺の史跡は地図の「形勢・戦史レイヤー」で確認できます。';
+      wrap.appendChild(none);
+    } else {
+      const items = [];
+      hereSites.forEach((s) => {
+        const idxs = (s.eras || []).map(eraIdx);
+        items.push({ kind: 'site', sortEra: idxs.length ? Math.min.apply(null, idxs) : 999, sortKind: 0, site: s });
+      });
+      hereCamps.forEach((c) => {
+        items.push({ kind: 'campaign', sortEra: eraIdx(c.era), sortKind: 1, camp: c });
+      });
+      items.sort((a, b) => (a.sortEra - b.sortEra) || (a.sortKind - b.sortKind));
+      const LIMIT = 3;
+      items.slice(0, LIMIT).forEach((it) => {
+        const row = document.createElement('div');
+        if (it.kind === 'site') {
+          const s = it.site;
+          const kind = SG_KIND[s.kind] || { label: s.kind };
+          const erasHtml = (s.eras || []).map((id) => {
+            const e = sgEraById(id);
+            return `<span class="sg-era-badge" style="--era-color:${esc(sgEraColor(id))}">${esc(e ? `${e.label} ${e.span}` : id)}</span>`;
+          }).join('');
+          const campBtn = (s.campaigns || []).map((cid) => {
+            const c = sgCampaignById(cid);
+            return c ? `<button type="button" class="sg-link-btn" data-sg-campaign="${esc(c.id)}">▶ ${esc(c.name)} の進軍ルートを再生</button>` : '';
+          }).join('');
+          row.className = 'sg-tl-item sg-tl-site';
+          row.innerHTML =
+            `<div class="sg-tl-head"><span class="sg-kind-tag sg-kt-${esc(s.kind)}">${esc(kind.label)}</span><strong class="sg-tl-name">${esc(s.name)}</strong>${erasHtml}</div>` +
+            (s.title ? `<div class="sg-tl-sub">${esc(s.title)}</div>` : '') +
+            (s.summary ? `<p class="sg-tl-summary">${esc(s.summary)}</p>` : '') +
+            `<div class="sg-note sg-note-geo"><span class="sg-note-label">なぜ狙われたか（地理的要因）</span><p>${esc(s.geo || '')}</p></div>` +
+            `<div class="sg-note sg-note-result"><span class="sg-note-label">勝敗の分かれ目</span><p>${esc(s.result || '')}</p></div>` +
+            (campBtn ? `<div class="sg-btn-row">${campBtn}</div>` : '');
+        } else {
+          const c = it.camp;
+          const e = sgEraById(c.era);
+          row.className = 'sg-tl-item sg-tl-campaign';
+          row.innerHTML =
+            `<div class="sg-tl-head"><span class="sg-kind-tag sg-kt-campaign">戦役</span><strong class="sg-tl-name">${esc(c.name)}</strong>` +
+              (e ? `<span class="sg-era-badge" style="--era-color:${esc(e.color)}">${esc(e.label)} ${esc(e.span)}</span>` : '') +
+              `<span class="sg-years">${esc(c.years || '')}</span></div>` +
+            (c.summary ? `<p class="sg-tl-summary">${esc(c.summary)}</p>` : '') +
+            (c.lesson ? `<div class="sg-note sg-note-result"><span class="sg-note-label">勝敗の分かれ目</span><p>${esc(c.lesson)}</p></div>` : '') +
+            `<div class="sg-btn-row"><button type="button" class="sg-link-btn" data-sg-campaign="${esc(c.id)}">▶ 進軍ルートを再生</button></div>`;
+        }
+        wrap.appendChild(row);
+      });
+      if (items.length > LIMIT) {
+        const more = document.createElement('p');
+        more.className = 'muted-note';
+        more.textContent = `ほか ${items.length - LIMIT} 件（地図の「形勢・戦史レイヤー」で確認できます）。`;
+        wrap.appendChild(more);
+      }
+    }
+
+    // 3. レイヤー案内
+    const foot = document.createElement('div');
+    foot.className = 'sg-detail-foot' + (state.layers.battleSites ? ' is-on' : '');
+    foot.innerHTML = state.layers.battleSites
+      ? `<span>地図の戦史レイヤー: ON（時代フィルター・戦役は「出典レイヤー」から切替）</span>`
+      : `<span>地図の戦史レイヤーは OFF です。</span><button type="button" class="sg-enable-layer-btn">地図に表示する</button>`;
+    wrap.appendChild(foot);
+
+    const setFootOn = () => {
+      const f = wrap.querySelector('.sg-detail-foot');
+      if (!f) return;
+      f.className = 'sg-detail-foot is-on';
+      f.innerHTML = `<span>地図の戦史レイヤー: ON（時代フィルター・戦役は「出典レイヤー」から切替）</span>`;
+    };
+
+    wrap.addEventListener('click', (ev) => {
+      const cb = ev.target.closest('[data-sg-campaign]');
+      if (cb) {
+        ev.preventDefault();
+        setCampaign(cb.getAttribute('data-sg-campaign'));
+        setFootOn();
+        return;
+      }
+      const eb = ev.target.closest('.sg-enable-layer-btn');
+      if (eb) {
+        state.layers.battleSites = true;
+        refreshStrategy({ animate: false });
+        eb.textContent = '表示しました（ON）';
+        eb.disabled = true;
+      }
+    });
+    return wrap;
+  }
+
+  /* ---------- UI 初期化（時代チップ・戦役セレクト・パネル操作） ---------- */
+  function setupStrategyUI() {
+    if (!SG) {
+      const chk = $('chk-layer-strategy');
+      if (chk) chk.disabled = true;
+      if ($('lsrc-strategy')) $('lsrc-strategy').textContent = 'データ未読込（js/strategy_data.js を確認してください）';
+      return;
+    }
+    const meta = SG.meta || {};
+    if ($('lsrc-strategy')) {
+      $('lsrc-strategy').textContent =
+        `史跡 ${SG.sites.length}件（古戦場・関隘・城塞・渡河点）／戦役 ${SG.campaigns.length}件・時代${SG.eras.length}区分／` +
+        `形勢論 ${meta.xingshi_extracted || Object.keys(SG.xingshi || {}).length}府州（原文抽出＋参考要約・デフォルトOFF）`;
+    }
+
+    // 時代チップ
+    const chips = $('sg-era-chips');
+    if (chips) {
+      const defs = [{ id: ALL_ERA, label: 'すべて', color: '' }].concat(
+        SG.eras.map((e) => ({ id: e.id, label: e.label, color: e.color }))
+      );
+      defs.forEach((d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sg-era-chip';
+        b.setAttribute('data-era', d.id);
+        b.setAttribute('aria-pressed', 'false');
+        if (d.id === ALL_ERA) {
+          b.title = '時代フィルターを解除（全時代を薄く表示）';
+        } else {
+          const e = sgEraById(d.id);
+          b.title = e ? `${e.label}（${e.span}）: ${e.note}` : d.label;
+        }
+        b.innerHTML = (d.color ? `<i class="sg-era-dot" style="background:${esc(d.color)}"></i>` : '') + `<span>${esc(d.label)}</span>`;
+        b.addEventListener('click', () => setEra(d.id));
+        chips.appendChild(b);
+      });
+    }
+
+    // 戦役セレクト
+    const sel = $('sg-campaign-select');
+    if (sel) {
+      sel.innerHTML = '';
+      const none = document.createElement('option');
+      none.value = '';
+      none.textContent = '（戦役を選択）';
+      sel.appendChild(none);
+      SG.eras.forEach((e) => {
+        const list = SG.campaigns.filter((c) => c.era === e.id);
+        if (!list.length) return;
+        const og = document.createElement('optgroup');
+        og.label = `${e.label}（${e.span}）`;
+        list.forEach((c) => {
+          const op = document.createElement('option');
+          op.value = c.id;
+          op.textContent = `${c.name}（${c.years || ''}）`;
+          og.appendChild(op);
+        });
+        sel.appendChild(og);
+      });
+      sel.addEventListener('change', () => setCampaign(sel.value || null));
+    }
+
+    // レイヤーON/OFF
+    const chk = $('chk-layer-strategy');
+    if (chk) {
+      chk.addEventListener('change', () => {
+        state.layers.battleSites = chk.checked;
+        refreshStrategy({ animate: false });
+      });
+    }
+
+    // 解説パネルの操作
+    const replay = $('act-sg-replay');
+    if (replay) replay.addEventListener('click', () => {
+      if (state.strategy.campaignId) renderStrategyRoutes(true);
+    });
+    const closeCamp = $('act-sg-close-campaign');
+    if (closeCamp) closeCamp.addEventListener('click', () => setCampaign(null));
+    const collapse = $('act-sg-collapse');
+    if (collapse) collapse.addEventListener('click', () => {
+      const next = !state.strategy.panelCollapsed;
+      state.strategy.panelCollapsed = next;
+      // 自動折りたたみ中にユーザーが手動で展開した場合は、その状態を優先する
+      state.strategy.autoCollapsed = false;
+      state.strategy.userOverride = !next;
+      applyPanelCollapsedUI();
+      layoutStrategyOverlays();
+    });
+    const panelEl = $('sg-campaign-panel');
+    if (panelEl) panelEl.addEventListener('click', (ev) => {
+      const cb = ev.target.closest('[data-sg-campaign]');
+      if (cb) { setCampaign(cb.getAttribute('data-sg-campaign')); return; }
+      const sb = ev.target.closest('[data-sg-state]');
+      if (sb && !sb.disabled) selectStateKey(sb.getAttribute('data-sg-state'), null, null, Math.max(camera.k, 1.9));
+    });
+    const siteBody = $('sg-site-card-body');
+    if (siteBody) siteBody.addEventListener('click', (ev) => {
+      const cb = ev.target.closest('[data-sg-campaign]');
+      if (cb) { setCampaign(cb.getAttribute('data-sg-campaign')); return; }
+      const sb = ev.target.closest('[data-sg-open-state]');
+      if (sb) {
+        const s = sgSiteById(state.strategy.focusSiteId);
+        if (s) selectStateKey(s.state, null, null, Math.max(camera.k, 1.9));
+      }
+    });
+    const closeSite = $('act-close-site');
+    if (closeSite) closeSite.addEventListener('click', closeStrategySiteCard);
+
+    // 狭幅では解説パネルを折りたたんだ状態で開始
+    state.strategy.panelCollapsed = isNarrow();
+
+    // 初期描画（レイヤーOFFでもマーカーは生成しておき、ONで即表示）
+    renderStrategySites();
+    renderStrategyRoutes(false);
+    renderStrategyPanel();
+    syncStrategyControls();
   }
 
   /* ---------- Nav dock ---------- */
@@ -1509,6 +2530,29 @@
 
   /* ---------- Camera / zoom / pan ---------- */
   const camera = { k: 1, x: 0, y: 0 };
+  let camAnimToken = 0;
+  function flyToCamera(targetK, targetX, targetY, ms) {
+    const token = ++camAnimToken;
+    const dur = Math.max(0, ms == null ? 600 : ms);
+    if (!dur || SG_REDUCED_MOTION) {
+      camera.k = targetK; camera.x = targetX; camera.y = targetY;
+      applyCamera();
+      return;
+    }
+    const sk = camera.k, sx = camera.x, sy = camera.y;
+    const t0 = performance.now();
+    function step(now) {
+      if (token !== camAnimToken) return;
+      const p = Math.min(1, (now - t0) / dur);
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      camera.k = sk + (targetK - sk) * e;
+      camera.x = sx + (targetX - sx) * e;
+      camera.y = sy + (targetY - sy) * e;
+      applyCamera();
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
   let lastVectorScale = 1;
   let lastCountyVisible = false;
   let lastCountyLabelVisible = false;
@@ -1548,6 +2592,7 @@
     resolveLabelCollisions();
   }
   function zoomBy(factor, cx, cy) {
+    camAnimToken++;
     const prevK = camera.k;
     const nk = Math.max(0.55, Math.min(24, camera.k * factor));
     const ax = cx != null ? cx : 500;
@@ -1558,6 +2603,7 @@
     applyCamera();
   }
   function resetCamera() {
+    camAnimToken++;
     camera.k = 1; camera.x = 0; camera.y = 0;
     applyCamera();
   }
@@ -1581,7 +2627,8 @@
 
     let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
     svg.addEventListener('mousedown', (ev) => {
-      if (ev.button !== 0 || ev.target.closest('.fu-point')) return;
+      if (ev.button !== 0 || ev.target.closest('.fu-point, .sg-site')) return;
+      camAnimToken++;
       dragging = true; sx = ev.clientX; sy = ev.clientY; ox = camera.x; oy = camera.y;
       svg.style.cursor = 'grabbing';
       ev.preventDefault();
@@ -1795,6 +2842,7 @@
         `<li><strong>原文四至ベクトル（デフォルトON）</strong>：『讀史方輿紀要』の点・方位・里数を忠実に描画（実線＝収録治所へ連結、破線＝方位角投影）。</li>` +
         `<li>${chgisNoteHtml}</li>` +
         (CP && CP.meta ? `<li><strong>属県ポイントレイヤー（デフォルトOFF・拡大${COUNTY_MIN_ZOOM}×以上で表示）</strong>：全<strong>${CP.meta.total.toLocaleString()}</strong>属県（府直轄${CP.meta.direct_fu_count}・州配下${CP.meta.under_zhou_count}）／配置済<strong>${CP.meta.placed_count.toLocaleString()}</strong>・<code>coords_verified</code> <strong>${CP.meta.coords_verified}</strong>・<code>needs_verification</code> <strong>${CP.meta.needs_verification}</strong>（うち未確認非表示 <strong>${CP.meta.unverified_null}</strong>）。出典：${esc(CP.meta.source)}</li>` : '') +
+        (SG ? `<li><strong>形勢・戦史レイヤー（デフォルトOFF）</strong>：形勢論 <strong>${(SG.meta && SG.meta.xingshi_extracted) || Object.keys(SG.xingshi || {}).length}</strong>府州（Wikisource原文から自動抽出・OpenCC s2t 正規化、日本語要約 gist は全抽出府州に人手付与）／史跡 <strong>${SG.sites.length}</strong>件（古戦場・関隘・城塞・渡河点）／戦役 <strong>${SG.campaigns.length}</strong>件（時代${SG.eras.length}区分）。${esc((SG.meta && SG.meta.note) || '')}</li>` : '') +
       `</ul>`;
   }
 
@@ -1815,6 +2863,7 @@
     setupSearch();
     setupZoom();
     setupLayerPanel();
+    setupStrategyUI();
     setupFontWidget();
     setupModal();
 
@@ -1840,6 +2889,7 @@
 
     window.addEventListener('resize', () => {
       if (state.selectedFu != null) renderFuCard();
+      else layoutStrategyOverlays();
       resolveLabelCollisions();
     });
 

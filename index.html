@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261225b" />
+  <link rel="stylesheet" href="css/style.css?v=20261226f" />
 </head>
 <body>
   <div id="atlas-shell">
@@ -92,6 +92,9 @@
               <g id="grp-counties"></g>
               <g id="grp-sizhi-vec"></g>
               <g id="grp-fus"></g>
+              <!-- 形勢・戦史レイヤー：戦役ルート（矢印・アニメーション）→ 史跡マーカー（剣・門・城塞・波）の順で最前面に描画 -->
+              <g id="grp-strategy-routes"></g>
+              <g id="grp-strategy-sites"></g>
             </g>
           </svg>
         </div>
@@ -181,6 +184,22 @@
                 <div class="layer-src" id="lsrc-counties">OFF・ON時に拡大2.5×以上で表示（州配下299県含む）</div>
               </div>
             </label>
+            <!-- 歴史レイヤー：形勢・戦史（古戦場・関隘・戦役ルート） -->
+            <div class="layer-item layer-item-block sg-layer-block">
+              <label class="layer-item-check-row">
+                <input type="checkbox" id="chk-layer-strategy" />
+                <div>
+                  <div class="layer-name">形勢・戦史レイヤー（史跡マーカー・戦役ルート）</div>
+                  <div class="layer-src" id="lsrc-strategy">古戦場・関隘・城塞・渡河点 37件／戦役 14件（参考データ・デフォルトOFF）</div>
+                </div>
+              </label>
+              <div class="sg-controls">
+                <div class="sg-controls-label">時代別フィルター<span class="sg-controls-sub">（該当府州・進軍ルートをハイライト）</span></div>
+                <div id="sg-era-chips" class="sg-era-chips" role="group" aria-label="時代別フィルター"></div>
+                <div class="sg-controls-label">戦役ルートを表示<span class="sg-controls-sub">（選択で進軍アニメーション）</span></div>
+                <select id="sg-campaign-select" class="sg-campaign-select" aria-label="戦役を選択"></select>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -193,8 +212,9 @@
             <span class="key-item" id="key-chgis-item"><i class="key-chgis"></i>明代両京十三省 概略境界（CC BY-SA 4.0）</span>
             <span class="key-item is-hidden" id="key-county-item"><i class="key-county"></i>属県（照合済／◇要考証）</span>
             <span class="key-item"><i class="key-river"></i>明代水系（1600年基準）</span>
+            <span class="key-item is-hidden" id="key-sg-item"><i class="key-sg">⚔</i>史跡（古戦場・関隘・城塞・渡河点）／戦役ルート</span>
           </div>
-          <div id="gesture-guide">ドラッグで移動 ／ ホイールで拡大縮小 ／ 府州クリックで四至・管轄・Wikisource原文</div>
+          <div id="gesture-guide">ドラッグで移動 ／ ホイールで拡大縮小 ／ 府州クリックで四至・管轄・Wikisource原文 ／ 史跡アイコンで戦史・地形解説</div>
         </div>
 
         <div id="canvas-br-dock">
@@ -222,6 +242,34 @@
             </div>
           </div>
           <div class="fu-card-body" id="fu-card-body"></div>
+        </div>
+
+        <!-- 戦役ルート解説パネル（左上：戦役または時代フィルター選択時に表示） -->
+        <div id="sg-campaign-panel" class="sg-campaign-panel is-hidden" role="region" aria-label="戦役ルート解説">
+          <div class="sg-campaign-head">
+            <div class="sg-campaign-head-main">
+              <span class="sg-campaign-kicker" id="sg-campaign-kicker">戦役ルート</span>
+              <strong id="sg-campaign-title"></strong>
+            </div>
+            <div class="sg-campaign-actions">
+              <button type="button" id="act-sg-replay" class="sg-mini-btn" title="ルートのアニメーションを再生">▶ 再生</button>
+              <button type="button" id="act-sg-collapse" class="sg-mini-btn" title="解説を折りたたむ" aria-expanded="true">▴</button>
+              <button type="button" id="act-sg-close-campaign" class="icon-close" title="戦役選択を解除">✕</button>
+            </div>
+          </div>
+          <div id="sg-campaign-body" class="sg-campaign-body"></div>
+        </div>
+
+        <!-- 史跡マーカー詳細ポップアップ（地図下中央） -->
+        <div id="sg-site-card" class="sg-site-card is-hidden" role="dialog" aria-label="史跡詳細">
+          <div class="sg-site-card-header">
+            <div class="sg-site-card-title-wrap">
+              <span id="sg-site-kind" class="sg-kind-tag"></span>
+              <strong id="sg-site-name"></strong>
+            </div>
+            <button type="button" id="act-close-site" class="icon-close" title="閉じる">✕</button>
+          </div>
+          <div id="sg-site-card-body" class="sg-site-card-body"></div>
         </div>
       </div>
 
@@ -277,6 +325,7 @@
   <script src="js/chgis_ming_layer.js?v=20261225a"></script>
   <script src="js/readshi_data.js?v=20261225a"></script>
   <script src="js/county_points_data.js?v=20261225a"></script>
-  <script src="js/app.js?v=20261225b"></script>
+  <script src="js/strategy_data.js?v=20261226f"></script>
+  <script src="js/app.js?v=20261226f"></script>
 </body>
 </html>

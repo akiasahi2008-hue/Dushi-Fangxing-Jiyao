@@ -688,3 +688,282 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
   #canvas-bl-dock { max-width: calc(100% - 140px); }
   #gesture-guide { display: none; }
 }
+
+/* ================================================================
+ * 形勢・戦史レイヤー（形勢論タブ・史跡マーカー・戦役ルート）
+ * ================================================================ */
+/* レイヤーパネル：歴史レイヤーのコントロール */
+.layer-panel-body { max-height: calc(100vh - 150px); overflow-y: auto; }
+.sg-layer-block { border-top: 1px dashed rgba(181,69,47,0.3); padding-top: 7px; }
+.sg-controls { width: 100%; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
+.sg-controls-label { font-size: 10px; font-weight: 600; color: var(--text-secondary); margin-top: 2px; }
+.sg-controls-sub { font-weight: 400; color: var(--text-muted); margin-left: 3px; }
+.sg-era-chips { display: flex; flex-wrap: wrap; gap: 3px; }
+.sg-era-chip {
+  display: inline-flex; align-items: center; gap: 3px; cursor: pointer;
+  font-size: 10px; padding: 2px 6px; border-radius: 999px; font-family: var(--sans-stack);
+  border: 1px solid rgba(43,38,34,0.16); background: rgba(255,255,255,0.82); color: var(--text-secondary);
+}
+.sg-era-chip:hover { border-color: var(--vermilion); color: var(--vermilion); }
+.sg-era-chip.is-active { background: var(--text-main); border-color: var(--text-main); color: #fff; font-weight: 600; }
+.sg-era-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.sg-era-chip.is-active .sg-era-dot { box-shadow: 0 0 0 1px rgba(255,255,255,0.85); }
+.sg-campaign-select {
+  width: 100%; font-size: 11px; padding: 3px 5px; border-radius: 6px;
+  border: 1px solid rgba(43,38,34,0.2); background: #fffdf8; color: var(--text-main);
+}
+
+/* 凡例 */
+.key-sg { font-style: normal; color: var(--vermilion); font-size: 11px; line-height: 1; }
+
+/* 該当府州の光環 */
+.fu-point .sg-halo { fill: rgba(214,158,46,0.16); stroke: #c58a1c; stroke-width: 1.7; stroke-dasharray: 2.6 2; pointer-events: none; }
+.fu-point.is-selected .sg-halo { fill: rgba(181,69,47,0.12); stroke: var(--vermilion); }
+
+/* 史跡マーカー（剣・門・城壁・波） */
+.sg-site { pointer-events: auto; cursor: pointer; outline: none; }
+.sg-site .sg-site-bg { fill: rgba(251,248,241,0.97); stroke-width: 1.9; transition: fill .12s, stroke-width .12s; }
+.sg-site:hover .sg-site-bg, .sg-site:focus .sg-site-bg { fill: #fff; stroke-width: 2.6; }
+.sg-site .sg-glyph { fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.sg-site .sg-site-ring { fill: none; stroke: #b5452f; stroke-width: 1.7; stroke-dasharray: 3 2.4; opacity: 0; pointer-events: none; }
+.sg-site.is-focus .sg-site-ring { opacity: 0.95; }
+.sg-site.sg-mk-battlefield .sg-site-bg { stroke: #b5452f; }
+.sg-site.sg-mk-battlefield .sg-glyph { stroke: #b5452f; }
+.sg-site.sg-mk-pass .sg-site-bg { stroke: #2e5f85; }
+.sg-site.sg-mk-pass .sg-glyph { stroke: #2e5f85; }
+.sg-site.sg-mk-fort .sg-site-bg { stroke: #a27112; }
+.sg-site.sg-mk-fort .sg-glyph { stroke: #8a5e0c; fill: rgba(178,122,18,0.22); }
+.sg-site.sg-mk-crossing .sg-site-bg { stroke: #1f7680; }
+.sg-site.sg-mk-crossing .sg-glyph { stroke: #1f7680; }
+.sg-site.is-dim { opacity: 0.26; }
+.sg-site.is-dim:hover, .sg-site.is-dim:focus { opacity: 0.9; }
+.sg-site.is-campaign .sg-site-bg { fill: #fff7e3; stroke-width: 2.5; }
+
+/* 戦役ルート・矢印・番号バッジ */
+.sg-route { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.sg-route.is-campaign { stroke-width: 2.7; }
+.sg-route.is-era { stroke-width: 1.5; opacity: 0.5; stroke-dasharray: 2.4 2.2; }
+.sg-route.is-anim { stroke-dasharray: 100; stroke-dashoffset: 100; animation: sg-draw var(--sg-dur, 1s) linear var(--sg-delay, 0s) forwards; }
+.sg-route.is-retreat { stroke-dasharray: 2.8 2.2; }
+.sg-route.is-campaign.is-retreat.is-drawing { stroke-dasharray: 100; }
+.sg-route.sg-mode-attack { stroke: #b5452f; }
+.sg-route.sg-mode-defend { stroke: #2e5f85; }
+.sg-route.sg-mode-flank { stroke: #b27a12; }
+.sg-route.sg-mode-retreat { stroke: #6f6258; }
+.sg-route-flow {
+  fill: none; stroke: rgba(255,255,255,0.92); stroke-width: 1.6; stroke-linecap: round;
+  vector-effect: non-scaling-stroke; pointer-events: none; stroke-dasharray: 1.4 6.1; opacity: 0;
+  animation: sg-flow-in .2s linear var(--sg-flow-delay, 0s) forwards, sg-dash 1.25s linear var(--sg-flow-delay, 0s) infinite;
+}
+.sg-arrow { opacity: 0; animation: sg-arrow-in .25s ease-out var(--sg-arrow-delay, 0s) forwards; pointer-events: none; }
+.sg-arrow.is-static { opacity: 1; animation: none; }
+.sg-arrow.is-dimmed { opacity: 0.5; }
+.sg-arrow path { pointer-events: none; }
+.sg-arrow.sg-mode-attack path { fill: #b5452f; }
+.sg-arrow.sg-mode-defend path { fill: #2e5f85; }
+.sg-arrow.sg-mode-flank path { fill: #b27a12; }
+.sg-arrow.sg-mode-retreat path { fill: #6f6258; }
+.sg-step-badge { opacity: 0; animation: sg-pop .28s ease-out var(--sg-delay, 0s) forwards; pointer-events: none; }
+.sg-step-badge.is-static { opacity: 1; animation: none; }
+.sg-step-badge-txt { fill: #fff; font-family: var(--sans-stack); font-size: 9.5px; font-weight: 700; pointer-events: none; user-select: none; }
+
+@keyframes sg-draw { to { stroke-dashoffset: 0; } }
+@keyframes sg-dash { to { stroke-dashoffset: -7.5; } }
+@keyframes sg-flow-in { to { opacity: 0.95; } }
+@keyframes sg-arrow-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sg-pop { from { opacity: 0; } to { opacity: 1; } }
+
+/* 戦役・時代の解説パネル（左上） */
+.sg-campaign-panel {
+  position: absolute; top: 46px; left: 12px; z-index: 26;
+  width: 312px; max-width: calc(100% - 24px);
+  max-height: calc(100% - 176px);
+  display: flex; flex-direction: column;
+  background: rgba(251,248,241,0.97);
+  border: 1px solid rgba(181,69,47,0.36);
+  border-radius: 11px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+.sg-campaign-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;
+  padding: 8px 10px 6px; border-bottom: 1px solid var(--hairline);
+  flex-shrink: 0; background: rgba(243,238,228,0.7);
+}
+.sg-campaign-head-main { min-width: 0; }
+.sg-campaign-kicker { display: block; font-size: 9.5px; color: var(--vermilion); letter-spacing: .04em; }
+.sg-campaign-head strong { font-family: var(--serif-stack); font-size: 15px; line-height: 1.3; }
+.sg-campaign-actions { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+.sg-mini-btn {
+  border: 1px solid var(--hairline); background: #fff; color: var(--text-secondary);
+  font-size: 10px; padding: 2px 6px; border-radius: 5px; cursor: pointer; white-space: nowrap;
+}
+.sg-mini-btn:hover { border-color: var(--vermilion); color: var(--vermilion); }
+.sg-campaign-body { padding: 8px 11px 10px; overflow-y: auto; font-size: 11.5px; line-height: 1.58; color: var(--text-main); }
+.sg-campaign-panel.is-collapsed .sg-campaign-body { display: none; }
+.sg-campaign-panel.is-collapsed .sg-campaign-head { border-bottom: none; }
+.sg-panel-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 5px; }
+.sg-era-badge {
+  display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 600;
+  padding: 1px 6px; border-radius: 999px; line-height: 1.5; white-space: nowrap;
+  color: var(--era-color, #7a3b2a); background: rgba(43,38,34,0.05);
+  background: color-mix(in srgb, var(--era-color, #7a3b2a) 12%, #fff);
+  border: 1px solid var(--era-color, #7a3b2a);
+  border-color: color-mix(in srgb, var(--era-color, #7a3b2a) 45%, #fff);
+}
+.sg-years { font-size: 10.5px; color: var(--text-secondary); font-weight: 600; }
+.sg-summary { margin: 0 0 6px; }
+.sg-summary.sg-muted, .sg-muted { color: var(--text-secondary); }
+.sg-note { border-left: 3px solid var(--hairline); padding: 4px 8px; margin: 5px 0; border-radius: 0 6px 6px 0; background: rgba(255,255,255,0.62); }
+.sg-note-label { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .03em; margin-bottom: 1px; }
+.sg-note p { margin: 0; }
+.sg-note-geo { border-left-color: #2e5f85; }
+.sg-note-geo .sg-note-label { color: #2e5f85; }
+.sg-note-result, .sg-note-lesson { border-left-color: var(--vermilion); }
+.sg-note-result .sg-note-label, .sg-note-lesson .sg-note-label { color: var(--vermilion); }
+.sg-note-water { border-left-color: #1f7680; background: rgba(31,118,128,0.07); }
+.sg-note-water .sg-note-label { color: #17616a; }
+.sg-subhead {
+  font-size: 10.5px; font-weight: 700; color: var(--vermilion); margin: 8px 0 4px;
+  border-bottom: 1px solid rgba(181,69,47,0.16); padding-bottom: 2px;
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.sg-mode-legend { display: inline-flex; flex-wrap: wrap; gap: 6px; font-weight: 400; font-size: 9px; color: var(--text-secondary); }
+.sg-mode-key { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.sg-mode-key i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; }
+.sg-step-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.sg-step-item { display: flex; gap: 6px; align-items: flex-start; }
+.sg-step-num {
+  flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; color: #fff;
+  font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  margin-top: 1px; border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 1px 3px rgba(43,38,34,0.25);
+}
+.sg-step-main { min-width: 0; }
+.sg-step-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; font-size: 11px; }
+.sg-mode-tag {
+  font-size: 9px; font-weight: 600; padding: 0 4px; border-radius: 3px; line-height: 1.5; white-space: nowrap;
+  color: var(--mode-color, #7a3b2a); border: 1px solid var(--mode-color, #7a3b2a);
+}
+.sg-step-route { color: var(--text-secondary); }
+.sg-step-note { margin: 1px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--text-secondary); }
+.sg-state-chips { display: flex; flex-wrap: wrap; gap: 3px; }
+.sg-state-chip {
+  font-size: 10px; padding: 2px 6px; border-radius: 5px; border: 1px solid rgba(43,38,34,0.16);
+  background: rgba(255,255,255,0.82); color: var(--text-main); cursor: pointer; font-family: var(--sans-stack);
+}
+.sg-state-chip:hover:not(:disabled) { border-color: var(--vermilion); color: var(--vermilion); background: var(--vermilion-soft); }
+.sg-state-chip:disabled { opacity: .45; cursor: default; }
+.sg-camp-list { display: flex; flex-direction: column; gap: 3px; }
+.sg-camp-item {
+  display: flex; align-items: center; gap: 6px; width: 100%; text-align: left; font-size: 11.5px;
+  padding: 4px 7px; border-radius: 6px; border: 1px solid var(--hairline);
+  background: rgba(255,255,255,0.82); color: var(--text-main); cursor: pointer; font-family: var(--sans-stack);
+}
+.sg-camp-item:hover { border-color: var(--vermilion); background: var(--vermilion-soft); }
+.sg-camp-play { color: var(--vermilion); font-size: 10px; }
+.sg-camp-name { font-family: var(--serif-stack); font-weight: 600; }
+.sg-camp-years { margin-left: auto; font-size: 10px; color: var(--text-muted); white-space: nowrap; }
+
+/* 史跡詳細ポップアップ（地図下中央） */
+.sg-site-card {
+  position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%);
+  width: 430px; max-width: calc(100% - 24px); max-height: 52%;
+  display: flex; flex-direction: column;
+  background: var(--bg-card); border: 1px solid rgba(181,69,47,0.38);
+  border-radius: var(--corner-radius); box-shadow: var(--card-shadow);
+  z-index: 37; padding: 9px 12px 10px;
+}
+.sg-site-card-header {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--hairline); padding-bottom: 5px; margin-bottom: 6px; flex-shrink: 0;
+}
+.sg-site-card-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.sg-site-card-title-wrap strong { font-family: var(--serif-stack); font-size: 16px; }
+.sg-site-card-body { overflow-y: auto; font-size: 11.5px; line-height: 1.58; }
+.sg-kind-tag {
+  display: inline-block; font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
+  border: 1px solid currentColor; line-height: 1.5; white-space: nowrap;
+}
+.sg-kt-battlefield { color: #b5452f; background: rgba(181,69,47,0.09); }
+.sg-kt-pass { color: #2e5f85; background: rgba(46,95,133,0.09); }
+.sg-kt-fort { color: #8a5e0c; background: rgba(178,122,18,0.13); }
+.sg-kt-crossing { color: #17616a; background: rgba(31,118,128,0.1); }
+.sg-kt-campaign { color: #533269; background: rgba(107,70,130,0.1); }
+.sg-site-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 4px; }
+.sg-coord-note { margin-left: auto; font-size: 9.5px; color: var(--text-muted); white-space: nowrap; }
+.sg-site-title { font-family: var(--serif-stack); font-size: 12.5px; font-weight: 600; color: var(--text-main); margin-bottom: 2px; }
+.sg-site-summary { margin: 0 0 4px; }
+.sg-site-foot { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+.sg-site-state-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
+.sg-state-ref { font-size: 10px; color: var(--text-muted); }
+.sg-link-btn-sub { font-size: 10px; padding: 2px 7px; }
+.sg-btn-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.sg-link-btn {
+  font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+  border: 1px solid rgba(181,69,47,0.4); background: rgba(181,69,47,0.08); color: var(--vermilion);
+  cursor: pointer; font-family: var(--sans-stack);
+}
+.sg-link-btn:hover { background: var(--vermilion); color: #fff; }
+
+/* 詳細カード：タブと「形勢・戦史」タブの中身 */
+.detail-tabs { display: flex; gap: 3px; margin: 0 0 8px; border-bottom: 1px solid var(--hairline); }
+.detail-tab {
+  flex: 1 1 0; border: 1px solid transparent; border-bottom: none; background: transparent;
+  color: var(--text-secondary); font-size: 11.5px; font-weight: 600; line-height: 1.35;
+  padding: 5px 6px; border-radius: 7px 7px 0 0; cursor: pointer; font-family: var(--sans-stack);
+}
+.detail-tab:hover { color: var(--vermilion); background: rgba(181,69,47,0.06); }
+.detail-tab.is-active {
+  color: var(--vermilion); background: var(--bg-card); border-color: var(--hairline);
+  border-bottom: 2px solid var(--vermilion); margin-bottom: -1px;
+}
+.detail-tab.is-no-xingshi { color: var(--text-muted); font-weight: 500; }
+.sg-detail { font-size: 12px; }
+.sg-gist {
+  background: var(--amber-soft); border: 1px solid rgba(184,130,24,0.32);
+  border-radius: 7px; padding: 5px 8px; line-height: 1.6; margin-bottom: 5px;
+}
+.sg-gist-label { display: block; font-size: 9.5px; font-weight: 700; color: #7c520a; letter-spacing: .04em; margin-bottom: 1px; }
+.sg-kw-row { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 3px 0 4px; }
+.sg-kw-label { font-size: 9.5px; color: var(--text-muted); margin-right: 2px; }
+.sg-kw {
+  font-family: var(--serif-stack); font-size: 10.5px; padding: 0 5px; border-radius: 4px;
+  background: var(--vermilion-soft); color: #8c2e1c; border: 1px solid rgba(181,69,47,0.22);
+}
+.sg-orig-block { margin-bottom: 4px; }
+.sg-orig-label { font-size: 9.5px; color: var(--text-muted); margin-bottom: 2px; }
+.sg-orig-brief { margin-top: 0; }
+.sg-count-badge { font-size: 9.5px; font-weight: 600; color: var(--text-secondary); background: rgba(43,38,34,0.06); padding: 0 5px; border-radius: 4px; }
+.sg-tl-item {
+  background: rgba(255,255,255,0.72); border: 1px solid var(--hairline); border-left: 3px solid var(--hairline);
+  border-radius: 7px; padding: 6px 8px; margin-bottom: 6px;
+}
+.sg-tl-site { border-left-color: var(--amber-gold); }
+.sg-tl-campaign { border-left-color: #6b4682; }
+.sg-tl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 2px; }
+.sg-tl-name { font-family: var(--serif-stack); font-size: 13px; }
+.sg-tl-sub { font-size: 10.5px; color: var(--text-secondary); margin-bottom: 3px; }
+.sg-tl-summary { margin: 2px 0 4px; font-size: 11px; color: var(--text-secondary); }
+.sg-detail-foot {
+  margin-top: 8px; padding: 5px 8px; border-radius: 6px; background: rgba(43,38,34,0.04);
+  border: 1px dashed var(--hairline); font-size: 10.5px; color: var(--text-secondary);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: space-between;
+}
+.sg-detail-foot.is-on { border-style: solid; background: var(--forest-soft); color: #22543d; }
+.sg-enable-layer-btn {
+  font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 5px;
+  border: 1px solid var(--vermilion); background: var(--vermilion); color: #fff; cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .sg-campaign-panel { top: 42px; left: 8px; width: 282px; max-height: calc(100% - 150px); }
+  .sg-site-card { bottom: 36px; max-height: 48%; }
+  .detail-tab { font-size: 11px; padding: 5px 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-route.is-anim { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+  .sg-route.is-campaign.is-retreat.is-drawing { stroke-dasharray: 2.8 2.2; }
+  .sg-arrow, .sg-step-badge { animation: none; opacity: 1; }
+  .sg-route-flow { display: none; }
+}
