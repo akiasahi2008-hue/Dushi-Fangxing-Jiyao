@@ -1,0 +1,1850 @@
+/**
+ * 讀史方輿紀要 ・ 明代天下輿図 GIS コントローラ（Wikisource再検証版）
+ * - 目次・封域巻・各詳細巻の1対1照合済みデータ（window.ReadshiData）を表示
+ * - 明代基準年（1600年）水系・山川ラベルフィルタ（繁體字統一・外域名称非表示）
+ * - 2D SVG ラベル衝突回避（8方向候補＋引出線）＆ 山川ラベル自動退避
+ * - ポップアップ（#fu-card）の反対側スマート配置・カメラ穏やかパン・サイドバー固定切替
+ * - 座標信頼度・要考証フラグ・仮ポリゴンメタデータ・管轄区分（縣/屬州/衛所/羈縻）を厳密表示
+ */
+(function () {
+  'use strict';
+
+  const RG = window.ReadshiData;
+  const CP = window.CountyPointsData || null;
+  const HYDRO = (window.GeoChina && window.GeoChina.hydro) || window.HYDRO_DATA || null;
+  const PROVS = (window.GeoChina && window.GeoChina.provinces) || window.PROVINCE_OUTLINES || null;
+  const LAYER_META = window.GEO_LAYER_META || {};
+  const MING_YEAR = LAYER_META.ming_baseline_year || 1600;
+  const COUNTY_MIN_ZOOM = (CP && CP.meta && CP.meta.min_zoom_default) || 2.5;
+  const COUNTY_LABEL_ZOOM = (CP && CP.meta && CP.meta.label_zoom_default) || 4.0;
+  const ALL_PROV = -1;
+  const CHGIS_BUILTIN = (window.CHGIS_MING_LAYER && window.CHGIS_MING_LAYER.meta && window.CHGIS_MING_LAYER.meta.loaded)
+    ? window.CHGIS_MING_LAYER
+    : null;
+
+  if (!RG || !RG.provinces) {
+    console.error('ReadshiData is missing!');
+    return;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function isActiveInMing(obj) {
+    if (obj.appear != null && obj.appear > MING_YEAR) return false;
+    if (obj.vanish != null && obj.vanish <= MING_YEAR) return false;
+    if (obj.scope === 'outside_ming') return false;
+    return true;
+  }
+
+  /* ---------- Mercator projector ---------- */
+  const RAD = Math.PI / 180;
+  const BOUNDS = { west: 97, east: 130, south: 18, north: 46 };
+  const W = 1000, H = 760;
+  const _latM = (la) => Math.log(Math.tan(Math.PI * 0.25 + Math.max(-80, Math.min(80, la)) * RAD * 0.5));
+  function projector() {
+    const spanLng = BOUNDS.east - BOUNDS.west;
+    const northM = _latM(BOUNDS.north), southM = _latM(BOUNDS.south);
+    const spanLat = (northM - southM) * (180 / Math.PI);
+    const scale = Math.min(W / spanLng, H / spanLat);
+    const padX = (W - spanLng * scale) * 0.5, padY = (H - spanLat * scale) * 0.5;
+    return {
+      toXY(lng, lat) {
+        return [(lng - BOUNDS.west) * scale + padX, (northM - _latM(lat)) * (180 / Math.PI) * scale + padY];
+      },
+      ringPath(ring) {
+        let o = '';
+        ring.forEach((p, i) => {
+          const [x, y] = this.toXY(p[0], p[1]);
+          o += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+        });
+        return o + 'Z';
+      },
+      linePath(line) {
+        let o = '';
+        line.forEach((p, i) => {
+          const [x, y] = this.toXY(p[0], p[1]);
+          o += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+        });
+        return o;
+      },
+    };
+  }
+
+  /* ---------- State ---------- */
+  const state = {
+    activeProv: ALL_PROV,
+    selectedFu: null, // { pi, fi } | null
+    selectedCounty: null,
+    proj: projector(),
+    fontScale: 0.9,
+    dockInSidebar: false,
+    chgisData: CHGIS_BUILTIN,
+    layers: {
+      terrain: true,
+      modern: true,
+      hydro: true,
+      sizhiVec: true,
+      chgis: true,
+      fangyu: false,
+      sizhi: false,
+      verif: true,
+      counties: false,
+    },
+  };
+
+  function isAllProv() {
+    return state.activeProv === ALL_PROV;
+  }
+
+  function getSelectedEntry() {
+    if (!state.selectedFu) return null;
+    const prov = RG.provinces[state.selectedFu.pi];
+    if (!prov) return null;
+    const fu = prov.states[state.selectedFu.fi];
+    if (!fu) return null;
+    return { pi: state.selectedFu.pi, fi: state.selectedFu.fi, prov, fu };
+  }
+
+  function isSelected(pi, fi) {
+    return Boolean(state.selectedFu && state.selectedFu.pi === pi && state.selectedFu.fi === fi);
+  }
+
+  function getActiveEntries() {
+    const out = [];
+    if (isAllProv()) {
+      RG.provinces.forEach((prov, pi) => {
+        prov.states.forEach((fu, fi) => out.push({ pi, fi, prov, fu }));
+      });
+    } else {
+      const prov = RG.provinces[state.activeProv];
+      if (prov) {
+        prov.states.forEach((fu, fi) => out.push({ pi: state.activeProv, fi, prov, fu }));
+      }
+    }
+    return out;
+  }
+
+  /* ---------- DOM ---------- */
+  const $ = (id) => document.getElementById(id);
+  const svg = $('atlas-svg');
+  const NS = 'http://www.w3.org/2000/svg';
+  const grpTerrain = $('grp-terrain');
+  const grpMod = $('grp-modern');
+  const grpChgis = $('grp-chgis');
+  const grpRiv = $('grp-rivers');
+  const grpLake = $('grp-lakes');
+  const grpFangyu = $('grp-fangyu');
+  const grpSizhi = $('grp-sizhi-poly');
+  const grpSizhiVec = $('grp-sizhi-vec');
+  const grpHyd = $('grp-hydro-labels');
+  const grpCounties = $('grp-counties');
+  const grpFus = $('grp-fus');
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function shortUnitLabel(name) {
+    return name
+      .replace(/軍民指揮使司$/, '衛')
+      .replace(/行都指揮使司$/, '行都司')
+      .replace(/都指揮使司$/, '都司')
+      .replace(/軍民府$/, '')
+      .replace(/宣慰使司$/, '·司')
+      .replace(/宣撫司$/, '·撫')
+      .replace(/安撫司$/, '·安')
+      .replace(/府$/, '');
+  }
+
+  function formatVolTag(fu) {
+    if (fu.is_appendix_vol && fu.appendix_vol) return `附卷${fu.appendix_vol}`;
+    if (!fu.vols || !fu.vols.length) return fu.vol ? `卷${fu.vol}` : '卷未確認';
+    if (fu.vols.length === 1) return `卷${fu.vols[0]}`;
+    return `卷${fu.vols[0]}–${fu.vols[fu.vols.length - 1]}`;
+  }
+
+  function isNarrow() {
+    return window.innerWidth < 860;
+  }
+
+  function shouldDockInSidebar() {
+    return state.dockInSidebar || isNarrow();
+  }
+
+  /* ---------- Dynamic summary chips ---------- */
+  function renderHeaderChips() {
+    const t = (RG.meta && RG.meta.totals) || {};
+    $('chip-total-parts').textContent = `方輿紀要十五部（${t.provinces || RG.provinces.length}部）`;
+    $('chip-total-units').textContent = `${t.units || 0}府州・鎮衛`;
+    $('chip-total-xian').textContent = `${t.sub_prefectures || 0}屬州・${t.counties || 0}屬縣`;
+    $('chip-total-verif').textContent = `要考証 ${t.needs_verification_coords || 0}／未確認座標 ${t.unverified_coords || 0}`;
+
+    const notice = $('public-notice-bar');
+    if (notice) {
+      notice.textContent =
+        `出典：顧祖禹『讀史方輿紀要』（底本：Wikisource 等、明代十五部・全${t.units || 0}ユニット構成）。` +
+        `本GISは原文の巻構成・属州属県・四至里程を自動解析および照合したものであり、` +
+        `底本の缺字・誤記や未確認項目（四至欠損${t.sizhi_missing || 0}件、座標未確認${t.unverified_coords || 0}件）は補完せず保持しています。` +
+        `府州の治所座標および境界ポリゴンは現代比定・四至に基づく概略表示であり、学術的引用時は必ず原典および校勘本をご確認ください。`;
+    }
+  }
+
+  /* ---------- Base layers (Modern outlines + Ming 1600 Hydrology) ---------- */
+  const hydroLabelItems = [];
+
+  function renderBase() {
+    const P = state.proj;
+    grpMod.innerHTML = '';
+    grpRiv.innerHTML = '';
+    grpLake.innerHTML = '';
+    grpHyd.innerHTML = '';
+    hydroLabelItems.length = 0;
+
+    if (PROVS) {
+      PROVS.forEach((pv) => {
+        if (pv.code === '100000_JD') return;
+        // pv.rings is a list of polygons, each polygon a list of rings
+        // ([[[lng, lat], ...], ...]).  Accept a flat ring list as fallback.
+        (pv.rings || []).forEach((poly) => {
+          const isRing = Array.isArray(poly) && poly.length && Array.isArray(poly[0]) && typeof poly[0][0] === 'number';
+          const rings = isRing ? [poly] : poly;
+          (rings || []).forEach((ring) => {
+            if (Array.isArray(ring) && ring.length >= 3) {
+              el('path', { d: P.ringPath(ring), class: 'modern-province' }, grpMod);
+            }
+          });
+        });
+      });
+    }
+
+    if (HYDRO) {
+      (HYDRO.rivers || []).forEach((r) => {
+        if (!isActiveInMing(r)) return;
+        r.lines.forEach((line) => {
+          el('path', { d: P.linePath(line), class: 'river-path river-rank-' + (r.rank || 3) }, grpRiv);
+        });
+      });
+      (HYDRO.lakes || []).forEach((l) => {
+        if (!isActiveInMing(l)) return;
+        l.rings.forEach((ring) => {
+          el('path', { d: P.ringPath(ring), class: 'lake-path' }, grpLake);
+        });
+      });
+      (HYDRO.labels || []).forEach((lb) => {
+        if (!isActiveInMing(lb)) return;
+        const [x, y] = P.toXY(lb.coord[0], lb.coord[1]);
+        const g = el('g', { transform: `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${lb.rot || 0})` }, grpHyd);
+        const inv = el('g', { class: 'inv-scale' }, g);
+        const cls = 'hydro-label' + (lb.kind === 'range' ? ' is-range' : '');
+        const txtEl = el('text', { x: 0, y: 0, class: cls, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, inv);
+        txtEl.textContent = lb.zh;
+        hydroLabelItems.push({ x, y, text: lb.zh, kind: lb.kind, el: txtEl });
+      });
+    }
+
+    // Populate layer metadata sources in panel
+    if (LAYER_META.terrain) $('lsrc-terrain').textContent = LAYER_META.terrain.source;
+    if (LAYER_META.modern_provinces) $('lsrc-modern').textContent = LAYER_META.modern_provinces.source;
+    if (LAYER_META.hydro_geometry) $('lsrc-hydro').textContent = `${LAYER_META.hydro_labels ? LAYER_META.hydro_labels.baseline : '明代1600年基準'}・繁體字統一（外域非表示）`;
+    applyLayerVisibility();
+  }
+
+  function applyLayerVisibility() {
+    grpTerrain.classList.toggle('is-hidden', !state.layers.terrain);
+    grpMod.classList.toggle('is-hidden', !state.layers.modern);
+    grpChgis.classList.toggle('is-hidden', !state.layers.chgis || !state.chgisData);
+    grpRiv.classList.toggle('is-hidden', !state.layers.hydro);
+    grpLake.classList.toggle('is-hidden', !state.layers.hydro);
+    grpHyd.classList.toggle('is-hidden', !state.layers.hydro);
+    grpFangyu.classList.toggle('is-hidden', !state.layers.fangyu);
+    grpSizhi.classList.toggle('is-hidden', !state.layers.sizhi);
+    grpSizhiVec.classList.toggle('is-hidden', !state.layers.sizhiVec);
+    if (grpCounties) grpCounties.classList.toggle('is-hidden', !state.layers.counties || camera.k < COUNTY_MIN_ZOOM);
+  }
+
+  /* ---------- Dedicated zoom-gated 1,171 County Points layer ---------- */
+  const countiesByProv = new Map();
+  if (CP && Array.isArray(CP.counties)) {
+    CP.counties.forEach((c) => {
+      if (!countiesByProv.has(c.province)) countiesByProv.set(c.province, []);
+      countiesByProv.get(c.province).push(c);
+    });
+  }
+
+  function countyClickToFu(c) {
+    const pi = RG.provinces.findIndex((pr) => pr.name === c.province);
+    const fi = pi !== -1 ? RG.provinces[pi].states.findIndex((s) => s.name === c.fu) : -1;
+    state.selectedCounty = c;
+    if (pi !== -1 && fi !== -1) {
+      selectFu(pi, fi, true);
+    }
+  }
+
+  function updateCountyStatusLabel(shownCount) {
+    const srcEl = $('lsrc-counties');
+    const keyItem = $('key-county-item');
+    if (!CP || !CP.meta) {
+      if (srcEl) srcEl.textContent = 'データ未読込';
+      if (keyItem) keyItem.classList.add('is-hidden');
+      return;
+    }
+    const zTxt = camera.k.toFixed(1);
+    if (!state.layers.counties) {
+      if (srcEl) srcEl.textContent = `OFF・ON時に拡大${COUNTY_MIN_ZOOM}×以上で表示（州配下${CP.meta.under_zhou_count}県含む／配置済${CP.meta.placed_count}件）`;
+      if (keyItem) keyItem.classList.add('is-hidden');
+    } else if (camera.k < COUNTY_MIN_ZOOM) {
+      if (srcEl) srcEl.textContent = `ON・拡大${COUNTY_MIN_ZOOM}×以上で表示（現在 ${zTxt}×）`;
+      if (keyItem) keyItem.classList.add('is-hidden');
+    } else {
+      const scopeName = isAllProv() ? '全国' : (RG.provinces[state.activeProv] ? RG.provinces[state.activeProv].name : '');
+      if (srcEl) srcEl.textContent = `表示中：${scopeName} ${shownCount}県（現在 ${zTxt}×／県名${COUNTY_LABEL_ZOOM}×以上）`;
+      if (keyItem) keyItem.classList.remove('is-hidden');
+    }
+  }
+
+  function renderCounties() {
+    if (!grpCounties) return;
+    grpCounties.innerHTML = '';
+    if (!state.layers.counties || !CP || camera.k < COUNTY_MIN_ZOOM) {
+      updateCountyStatusLabel(0);
+      applyLayerVisibility();
+      return;
+    }
+    const allMode = isAllProv();
+    const p = allMode ? null : RG.provinces[state.activeProv];
+    if (!allMode && !p) { updateCountyStatusLabel(0); return; }
+    const sel = getSelectedEntry();
+    const rawList = allMode ? CP.counties : (countiesByProv.get(p.name) || []);
+    const P = state.proj;
+
+    // Viewport culling in ALL_PROV mode for crisp pan/zoom across 1,018 counties
+    let minX = -Infinity, maxX = Infinity, minY = -Infinity, maxY = Infinity;
+    if (allMode) {
+      const safeK = Math.max(camera.k, 1);
+      const pad = 150 / safeK;
+      minX = -camera.x / camera.k - pad;
+      maxX = (1000 - camera.x) / camera.k + pad;
+      minY = -camera.y / camera.k - pad;
+      maxY = (760 - camera.y) / camera.k + pad;
+    }
+
+    const list = [];
+    rawList.forEach((c) => {
+      if (c.lng == null || c.lat == null) return; // Never fabricate unverified coordinates
+      const [bx, by] = P.toXY(c.lng, c.lat);
+      if (allMode && (bx < minX || bx > maxX || by < minY || by > maxY)) return;
+      list.push({ c, bx, by });
+    });
+
+    // Slight radial offset for co-located 附郭 counties so both markers stay visible
+    const coLocCounts = {};
+    const coLocSeen = {};
+    list.forEach(({ c }) => {
+      const key = `${c.lng.toFixed(3)},${c.lat.toFixed(3)}`;
+      coLocCounts[key] = (coLocCounts[key] || 0) + 1;
+    });
+
+    let shown = 0;
+    const showAllLabels = camera.k >= COUNTY_LABEL_ZOOM;
+
+    list.forEach(({ c, bx, by }) => {
+      const ck = `${c.lng.toFixed(3)},${c.lat.toFixed(3)}`;
+      const tot = coLocCounts[ck] || 1;
+      const idx = coLocSeen[ck] || 0;
+      coLocSeen[ck] = idx + 1;
+
+      let ox = bx, oy = by;
+      if (tot > 1) {
+        const ang = (idx / tot) * Math.PI * 2;
+        const off = 5 / Math.max(camera.k, 1);
+        ox += Math.cos(ang) * off;
+        oy += Math.sin(ang) * off;
+      }
+
+      const isParentSel = Boolean(sel && sel.prov.name === c.province && sel.fu.name === c.fu);
+      const isUnderZhou = Boolean(c.parent_zhou);
+      const cls = 'county-point' +
+        (isParentSel ? ' is-parent-selected' : '') +
+        (c.needs_verification ? ' is-needs-verif' : '');
+
+      const g = el('g', {
+        class: cls,
+        transform: `translate(${ox.toFixed(2)},${oy.toFixed(2)})`,
+      }, grpCounties);
+      const invGeom = el('g', { class: 'inv-scale-geom' }, g);
+
+      if (isUnderZhou) {
+        el('circle', { r: 4.8, class: 'county-ring-zhou' }, invGeom);
+      }
+      if (c.needs_verification) {
+        const sz = isParentSel ? 3.8 : 3.0;
+        el('polygon', {
+          points: `0,${-sz} ${sz},0 0,${sz} ${-sz},0`,
+          class: 'county-dot is-needs-verif',
+        }, invGeom);
+      } else {
+        el('circle', {
+          r: isParentSel ? 3.4 : 2.7,
+          class: 'county-dot is-verified',
+        }, invGeom);
+      }
+
+      if (showAllLabels || isParentSel) {
+        const invTxt = el('g', { class: 'inv-scale' }, g);
+        const lbl = el('text', {
+          x: 5, y: 0, class: 'county-label', 'dominant-baseline': 'central',
+        }, invTxt);
+        lbl.textContent = c.name.replace(/縣$/, '');
+      }
+
+      const tt = el('title', {}, g);
+      tt.textContent = `${c.name}（${c.fu}${c.parent_zhou ? '・' + c.parent_zhou : ''}）— ${c.coords_verified ? '照合済' : '要考証'}${c.rel_raw ? '／' + c.rel_raw : ''}`;
+
+      g.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        countyClickToFu(c);
+      });
+
+      shown++;
+    });
+
+    updateCountyStatusLabel(shown);
+    applyLayerVisibility();
+  }
+
+  /* ---------- Geo helpers & Unit lookup for sizhi vectors ---------- */
+  const DIR_ANGLES = { '北': 0, '東北': 45, '東': 90, '東南': 135, '南': 180, '西南': 225, '西': 270, '西北': 315 };
+  const LI_TO_KM = (RG.meta && RG.meta.li_to_km_approx) || 0.576;
+
+  function haversineKm(lng1, lat1, lng2, lat2) {
+    const r = 6371, p1 = lat1 * RAD, p2 = lat2 * RAD;
+    const dp = (lat2 - lat1) * RAD, dl = (lng2 - lng1) * RAD;
+    const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+    return 2 * r * Math.asin(Math.sqrt(a));
+  }
+
+  function projectOffset(lng, lat, km, brgDeg) {
+    const rad = brgDeg * RAD;
+    const dlat = (km * Math.cos(rad)) / 111.32;
+    const dlng = (km * Math.sin(rad)) / (111.32 * Math.max(0.15, Math.cos(lat * RAD)));
+    return [lng + dlng, lat + dlat];
+  }
+
+  const unitLookup = new Map();
+  RG.provinces.forEach((p) => {
+    p.states.forEach((u) => {
+      if (u.lng == null || u.lat == null) return;
+      if (!unitLookup.has(u.name)) unitLookup.set(u.name, []);
+      unitLookup.get(u.name).push({ prov: p.name, unit: u });
+    });
+  });
+
+  function resolveSizhiTarget(dest, fromProv, fromUnit) {
+    if (!dest) return null;
+    const clean = dest.replace(/^.*?(?:省|布政司)/, '').replace(/界$/, '').trim();
+    const candidates = [dest.trim(), clean];
+    for (const c of candidates) {
+      const list = unitLookup.get(c) || unitLookup.get(c.replace(/府$/, '軍民府'));
+      if (!list || !list.length) continue;
+      const valid = list.filter((it) => it.unit.name !== fromUnit.name);
+      if (!valid.length) continue;
+      const same = valid.filter((it) => it.prov === fromProv);
+      const pool = same.length ? same : valid;
+      pool.sort((a, b) =>
+        haversineKm(fromUnit.lng, fromUnit.lat, a.unit.lng, a.unit.lat) -
+        haversineKm(fromUnit.lng, fromUnit.lat, b.unit.lng, b.unit.lat)
+      );
+      const best = pool[0];
+      const km = haversineKm(fromUnit.lng, fromUnit.lat, best.unit.lng, best.unit.lat);
+      if (km >= 10 && km <= 1200) return best.unit;
+    }
+    return null;
+  }
+
+  /* ---------- Primary: Original sizhi direction vectors ---------- */
+  function renderSizhiVectors(fu, provName) {
+    grpSizhiVec.innerHTML = '';
+    if (!fu || fu.lng == null || fu.lat == null || !fu.sizhi || !fu.sizhi.length) return;
+    const P = state.proj;
+    const [ox, oy] = P.toXY(fu.lng, fu.lat);
+
+    // Count items per direction for slight fan-out to prevent overlapping labels
+    const dirSeen = {};
+    const dirTotal = {};
+    fu.sizhi.forEach((s) => { dirTotal[s.direction] = (dirTotal[s.direction] || 0) + 1; });
+
+    fu.sizhi.forEach((s) => {
+      if (!(s.direction in DIR_ANGLES)) return;
+      const target = resolveSizhiTarget(s.destination, provName, fu);
+      let tx, ty, isLinked = false;
+
+      if (target) {
+        const [rx, ry] = P.toXY(target.lng, target.lat);
+        const dx = rx - ox, dy = ry - oy;
+        const len = Math.hypot(dx, dy);
+        // Stop arrow at a constant screen distance (~10px) before the destination marker dot
+        const trim = Math.min(len * 0.25, 10 / Math.max(camera.k, 0.5));
+        tx = len > trim ? rx - (dx / len) * trim : rx;
+        ty = len > trim ? ry - (dy / len) * trim : ry;
+        isLinked = true;
+      } else {
+        const tot = dirTotal[s.direction] || 1;
+        const idx = dirSeen[s.direction] || 0;
+        dirSeen[s.direction] = idx + 1;
+        const spread = tot > 1 ? (idx - (tot - 1) / 2) * 14 : 0;
+        const brg = DIR_ANGLES[s.direction] + spread;
+        const km = s.distance_value ? Math.min(s.distance_value * LI_TO_KM, 420) : 130;
+        const [plng, plat] = projectOffset(fu.lng, fu.lat, km, brg);
+        [tx, ty] = P.toXY(plng, plat);
+      }
+
+      const angleDeg = Math.atan2(ty - oy, tx - ox) * (180 / Math.PI);
+
+      const lineEl = el('line', {
+        x1: ox.toFixed(2),
+        y1: oy.toFixed(2),
+        x2: tx.toFixed(2),
+        y2: ty.toFixed(2),
+        class: 'sizhi-vec-line ' + (isLinked ? 'is-linked' : 'is-projected'),
+      }, grpSizhiVec);
+      const tt = el('title', {}, lineEl);
+      tt.textContent = `${s.raw_clause}（${isLinked ? '収録治所へ連結' : '方位角投影'}）`;
+
+      // Inverse-scaled arrowhead (stays a crisp ~8px regardless of zoom level 0.55x..24x)
+      const headWrap = el('g', {
+        transform: `translate(${tx.toFixed(2)},${ty.toFixed(2)}) rotate(${angleDeg.toFixed(2)})`,
+      }, grpSizhiVec);
+      const headInv = el('g', { class: 'inv-scale-geom' }, headWrap);
+      el('polygon', {
+        points: '0,0 -8,-3.2 -6.2,0 -8,3.2',
+        class: 'sizhi-arrow-head ' + (isLinked ? 'is-linked' : 'is-projected'),
+      }, headInv);
+
+      const mx = ox + (tx - ox) * 0.58;
+      const my = oy + (ty - oy) * 0.58;
+      const destShort = (s.destination || '').replace(/^(?:山東|山西|河南|陝西|四川|湖廣|江西|浙江|福建|廣東|廣西|雲南|貴州|北直|南直|直隸|江南)/, '').slice(0, 8);
+      const distShort = s.distance_value != null ? `${s.distance_value}${s.unit || '里'}` : '';
+      const lblTxt = [s.direction + '：' + (destShort || '—'), distShort].filter(Boolean).join(' ');
+
+      const g = el('g', { transform: `translate(${mx.toFixed(1)},${my.toFixed(1)})` }, grpSizhiVec);
+      const inv = el('g', { class: 'inv-scale' }, g);
+      const tEl = el('text', {
+        x: 0, y: 0,
+        class: 'sizhi-vec-label' + (isLinked ? '' : ' is-projected'),
+        'text-anchor': 'middle',
+        'dominant-baseline': 'central',
+      }, inv);
+      tEl.textContent = lblTxt;
+    });
+  }
+
+  /* ---------- Open-licensed Ming Province Boundary Layer (CC BY-SA 4.0) ----------
+   * Built-in data comes from window.CHGIS_MING_LAYER (js/chgis_ming_layer.js):
+   * 15 province polygons georeferenced from Wikimedia Commons
+   * "China Ming-Dynastie zh-Hant.svg" by Furfur (CC BY-SA 4.0).
+   * A local GeoJSON file can override the built-in layer at runtime. */
+  function normChgisName(s) {
+    return (s || '').replace(/鎮/g, '镇').replace(/衛/g, '卫').replace(/縣/g, '县')
+      .replace(/廣/g, '广').replace(/東/g, '东').replace(/雲/g, '云').replace(/貴/g, '贵')
+      .replace(/臨/g, '临').replace(/寧/g, '宁').replace(/開/g, '开').replace(/順/g, '顺')
+      .replace(/慶/g, '庆').replace(/鳳/g, '凤').replace(/陽/g, '阳').replace(/懷/g, '怀')
+      .replace(/澤/g, '泽').replace(/遼/g, '辽').replace(/兗/g, '兖').replace(/黃/g, '黄')
+      .replace(/萬/g, '万').replace(/眞/g, '真').replace(/軍民府$/g, '府');
+  }
+
+  function renderChgisLayer() {
+    grpChgis.innerHTML = '';
+    const srcEl = $('lsrc-chgis');
+    const clearBtn = $('btn-clear-chgis');
+    const keyItem = $('key-chgis-item');
+
+    const data = state.chgisData;
+    if (!data || !data.features || !data.features.length) {
+      if (srcEl) srcEl.textContent = '未読込（「ローカルGeoJSONで上書き」から任意のGeoJSONを重ね表示できます）';
+      if (clearBtn) clearBtn.classList.add('is-hidden');
+      if (keyItem) keyItem.classList.add('is-hidden');
+      applyLayerVisibility();
+      return;
+    }
+
+    const P = state.proj;
+    const sel = getSelectedEntry();
+    const selProvKey = sel ? sel.prov.name : null;
+    const selKey = sel ? `${sel.prov.name}|${sel.fu.name}` : null;
+    const selNorm = sel ? normChgisName(sel.fu.name) : null;
+
+    let renderedCount = 0;
+    data.features.forEach((feat) => {
+      const geom = feat.geometry || {};
+      const props = feat.properties || {};
+      const fname = props.name || props.NAME_FT || props.NAME_ZH || props.NAME_CH || props.NAME || '未詳';
+      const mkey = props.matched_unit_key || null;
+      const pkey = props.province_key || props.matched_province || props.matched_province_key || null;
+      const isMatch = sel && (
+        (pkey && pkey === selProvKey) ||
+        (mkey && mkey === selKey) ||
+        normChgisName(fname) === selNorm
+      );
+
+      const polys = geom.type === 'Polygon' ? [geom.coordinates]
+        : geom.type === 'MultiPolygon' ? geom.coordinates
+        : [];
+      if (!polys.length) return;
+
+      let dAll = '';
+      polys.forEach((poly) => {
+        if (!poly || !poly.length) return;
+        poly.forEach((ring) => {
+          if (ring && ring.length >= 3) dAll += P.ringPath(ring);
+        });
+      });
+      if (!dAll) return;
+
+      const pathEl = el('path', {
+        d: dAll,
+        'fill-rule': 'evenodd',
+        class: 'chgis-poly' + (isMatch ? ' is-matched-selected' : ''),
+        'data-chgis-name': fname,
+        'data-boundary-kind': props.boundary_kind || (props.kind === 'ming_province' ? 'open_license_ming_province' : 'external_chgis'),
+      }, grpChgis);
+      const tt = el('title', {}, pathEl);
+      if (props.kind === 'ming_province') {
+        tt.textContent = `${fname}（明代両京十三省 概略境界／${props.license || 'CC BY-SA 4.0'}・原図1407–1428年頃）`;
+      } else {
+        const yrTxt = (props.beg_yr || props.BEG_YR || '?') + '–' + (props.end_yr || props.END_YR || '?');
+        tt.textContent = `${fname}（外部GeoJSON史料／${yrTxt}）`;
+      }
+      renderedCount++;
+    });
+
+    const m = data.meta || {};
+    if (srcEl) {
+      const srcLabel = m.source_short || m.source || 'ローカルGeoJSON';
+      const period = m.period_label ? `${m.period_label}・` : (m.baseline_year ? `${m.baseline_year}年基準・` : '');
+      srcEl.textContent = `読込済：${renderedCount}件（${period}${srcLabel}）`;
+    }
+    if (clearBtn) clearBtn.classList.toggle('is-hidden', data === CHGIS_BUILTIN);
+    if (keyItem) keyItem.classList.remove('is-hidden');
+    applyLayerVisibility();
+  }
+
+  /* ---------- Province provisional convex-hull region ---------- */
+  function cross(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+  function convexHull(pts) {
+    const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (p.length < 3) return p;
+    const lo = [], hi = [];
+    for (const pt of p) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], pt) <= 0) lo.pop(); lo.push(pt); }
+    for (const pt of p.reverse()) { while (hi.length >= 2 && cross(hi[hi.length - 2], hi[hi.length - 1], pt) <= 0) hi.push(pt); hi.pop(); lo.pop(); }
+    return lo.concat(hi);
+  }
+  // Safe convex hull without mutating lo/hi inside loop
+  function safeConvexHull(pts) {
+    const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (p.length < 3) return p;
+    const lo = [], hi = [];
+    for (const pt of p) {
+      while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], pt) <= 0) lo.pop();
+      lo.push(pt);
+    }
+    for (let i = p.length - 1; i >= 0; i--) {
+      const pt = p[i];
+      while (hi.length >= 2 && cross(hi[hi.length - 2], hi[hi.length - 1], pt) <= 0) hi.pop();
+      hi.push(pt);
+    }
+    lo.pop(); hi.pop();
+    return lo.concat(hi);
+  }
+
+  function renderAllProvinceRegions() {
+    grpFangyu.innerHTML = '';
+    const P = state.proj;
+    RG.provinces.forEach((p, idx) => {
+      const validPts = p.states
+        .filter((s) => s.lng != null && s.lat != null)
+        .map((s) => P.toXY(s.lng, s.lat));
+      const hull = safeConvexHull(validPts);
+      if (hull.length < 3) return;
+      let d = '';
+      hull.forEach((pt, i) => { d += (i ? 'L' : 'M') + pt[0].toFixed(1) + ' ' + pt[1].toFixed(1); });
+      const bkind = (p.boundary_meta && p.boundary_meta.kind) || 'auto_convex_hull_seats';
+      const pathEl = el('path', {
+        d: d + 'Z',
+        class: 'fangyu-poly' + (idx === state.activeProv ? ' is-active-prov' : ''),
+        'data-prov': p.name,
+        'data-prov-idx': idx,
+        'data-boundary-kind': bkind,
+      }, grpFangyu);
+      const titleEl = el('title', {}, pathEl);
+      titleEl.textContent = `${p.name}方輿紀要 — ${(p.boundary_meta && p.boundary_meta.label) || '仮領域（治所凸包）'}`;
+    });
+  }
+
+  function highlightActiveProvinceRegion() {
+    const sel = getSelectedEntry();
+    const allMode = isAllProv();
+    const polys = grpFangyu.querySelectorAll('.fangyu-poly');
+    polys.forEach((poly) => {
+      const idx = parseInt(poly.getAttribute('data-prov-idx'), 10);
+      const active = allMode ? Boolean(sel && idx === sel.pi) : idx === state.activeProv;
+      poly.classList.toggle('is-active-prov', active);
+    });
+  }
+
+  /* ---------- Selected unit provisional sizhi polygon ---------- */
+  function renderSizhiPolygon(fu) {
+    grpSizhi.innerHTML = '';
+    if (!fu || !fu.sizhi_polygon || fu.sizhi_polygon.length < 3 || fu.lng == null || fu.lat == null) return;
+    const P = state.proj;
+    const [ox, oy] = P.toXY(fu.lng, fu.lat);
+    const polyPts = fu.sizhi_polygon.map((c) => P.toXY(c[0], c[1]));
+    let d = '';
+    polyPts.forEach(([x, y], i) => { d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); });
+    const polyEl = el('path', {
+      d: d + 'Z',
+      class: 'sizhi-poly',
+      'data-boundary-kind': (fu.sizhi_polygon_meta && fu.sizhi_polygon_meta.kind) || 'auto_from_sizhi',
+    }, grpSizhi);
+    const tEl = el('title', {}, polyEl);
+    tEl.textContent = (fu.sizhi_polygon_meta && fu.sizhi_polygon_meta.label) || '原文四至里程からの自動生成仮ポリゴン';
+
+    const dirs = (fu.sizhi_polygon_meta && fu.sizhi_polygon_meta.directions_used) || [];
+    polyPts.forEach(([vx, vy], i) => {
+      el('line', { x1: ox.toFixed(1), y1: oy.toFixed(1), x2: vx.toFixed(1), y2: vy.toFixed(1), class: 'sizhi-ray' }, grpSizhi);
+      if (dirs[i]) {
+        const g = el('g', { transform: `translate(${vx.toFixed(1)},${vy.toFixed(1)})` }, grpSizhi);
+        const inv = el('g', { class: 'inv-scale' }, g);
+        const lb = el('text', { x: 0, y: 0, class: 'sizhi-dir-badge', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, inv);
+        lb.textContent = dirs[i];
+      }
+    });
+  }
+
+  /* ---------- Units (府州・鎮衛) markers + 2D collision avoidance ---------- */
+  const fuRenderItems = [];
+
+  function renderFus() {
+    grpFus.innerHTML = '';
+    fuRenderItems.length = 0;
+
+    const isAll = isAllProv();
+    const entries = getActiveEntries();
+    // Render non-selected first, selected on top
+    const ordered = [];
+    let selEntry = null;
+    entries.forEach((e) => {
+      if (isSelected(e.pi, e.fi)) selEntry = e;
+      else ordered.push(e);
+    });
+    if (selEntry) ordered.push(selEntry);
+
+    ordered.forEach(({ pi, fi, prov, fu }) => {
+      if (fu.lng == null || fu.lat == null) return; // Never fabricate coordinates!
+      const [x, y] = state.proj.toXY(fu.lng, fu.lat);
+      const isSel = isSelected(pi, fi);
+      const needsVerif = fu.coord_meta && fu.coord_meta.needs_verification;
+      const showVerifStyle = needsVerif && state.layers.verif;
+      const key = `${pi}:${fi}`;
+
+      const g = el('g', {
+        class: 'fu-point' + (isSel ? ' is-selected' : '') + (showVerifStyle ? ' is-needs-verif' : ''),
+        'data-pi': pi,
+        'data-idx': fi,
+        transform: `translate(${x.toFixed(2)},${y.toFixed(2)})`,
+      }, grpFus);
+
+      const inv = el('g', { class: 'inv-scale' }, g);
+
+      // Marker shape: Diamond for needs_verification, Circle for modern_approx
+      if (showVerifStyle) {
+        const sz = isSel ? 7.5 : (isAll ? 4.6 : 5.5);
+        el('polygon', {
+          points: `0,${-sz} ${sz},0 0,${sz} ${-sz},0`,
+          fill: isSel ? '#b5452f' : '#d2951e',
+          stroke: '#fff',
+          'stroke-width': isSel ? 1.8 : 1.2,
+          class: 'dot',
+        }, inv);
+      } else {
+        el('circle', {
+          r: isSel ? 6.8 : (isAll ? 3.9 : 4.8),
+          fill: isSel ? '#b5452f' : '#7a3b2a',
+          stroke: '#fff',
+          'stroke-width': isSel ? 1.8 : 1.1,
+          class: 'dot',
+        }, inv);
+      }
+
+      const leader = el('line', { x1: 0, y1: 0, x2: 0, y2: 0, class: 'leader-line', visibility: 'hidden' }, inv);
+      const lblText = shortUnitLabel(fu.name);
+      const txtEl = el('text', { x: 8, y: 0, class: 'fu-label', 'dominant-baseline': 'central' }, inv);
+      txtEl.textContent = lblText;
+
+      const tt = el('title', {}, g);
+      tt.textContent = `${isAll ? prov.name + '・' : ''}${fu.name}（${formatVolTag(fu)}）— ${fu.coord_meta ? fu.coord_meta.modern_place : '未確認'}${needsVerif ? '【要考証】' : ''}`;
+
+      g.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        selectFu(pi, fi);
+      });
+
+      fuRenderItems.push({ key, pi, idx: fi, fu, x, y, text: lblText, isSel, g, txtEl, leader });
+    });
+
+    resolveLabelCollisions();
+  }
+
+  /* 8-direction label placement & collision check in screen pixel space */
+  function estimateTextWidthPx(str, pxSize) {
+    let w = 0;
+    for (const ch of str) {
+      w += ch.charCodeAt(0) > 127 ? pxSize * 1.02 : pxSize * 0.58;
+    }
+    return w;
+  }
+
+  function boxesOverlap(a, b, pad) {
+    return !(a.x2 + pad < b.x1 || b.x2 + pad < a.x1 || a.y2 + pad < b.y1 || b.y2 + pad < a.y1);
+  }
+
+  const LABEL_CANDIDATES = [
+    { dx: 9, dy: 0, anchor: 'start', lead: false },
+    { dx: 8, dy: -13, anchor: 'start', lead: true },
+    { dx: 8, dy: 13, anchor: 'start', lead: true },
+    { dx: -9, dy: 0, anchor: 'end', lead: false },
+    { dx: 0, dy: -16, anchor: 'middle', lead: true },
+    { dx: 0, dy: 16, anchor: 'middle', lead: true },
+    { dx: -8, dy: -13, anchor: 'end', lead: true },
+    { dx: -8, dy: 13, anchor: 'end', lead: true },
+  ];
+
+  function resolveLabelCollisions() {
+    const fs = state.fontScale || 0.9;
+    const placed = []; // array of screen-space boxes {x1,y1,x2,y2}
+
+    function toScreen(vx, vy) {
+      return [vx * camera.k + camera.x, vy * camera.k + camera.y];
+    }
+
+    // Reserve marker dots first so labels never sit on dots
+    fuRenderItems.forEach((it) => {
+      const [sx, sy] = toScreen(it.x, it.y);
+      const r = (it.isSel ? 8 : 6) * fs;
+      placed.push({ x1: sx - r, y1: sy - r, x2: sx + r, y2: sy + r, kind: 'dot', key: it.key });
+    });
+
+    // Sort priority: selected first, then regular units
+    const sorted = fuRenderItems.slice().sort((a, b) => (b.isSel ? 1 : 0) - (a.isSel ? 1 : 0));
+
+    sorted.forEach((it) => {
+      const [sx, sy] = toScreen(it.x, it.y);
+      const px = (it.isSel ? 16.5 : 15) * fs;
+      const w = estimateTextWidthPx(it.text, px);
+      const h = px * 1.15;
+
+      let chosen = null;
+      let chosenBox = null;
+
+      for (const c of LABEL_CANDIDATES) {
+        const dx = c.dx * fs;
+        const dy = c.dy * fs;
+        let x1, x2;
+        if (c.anchor === 'start') { x1 = sx + dx; x2 = x1 + w; }
+        else if (c.anchor === 'end') { x2 = sx + dx; x1 = x2 - w; }
+        else { x1 = sx + dx - w * 0.5; x2 = x1 + w; }
+        const y1 = sy + dy - h * 0.5;
+        const y2 = y1 + h;
+        const box = { x1, y1, x2, y2 };
+
+        const hit = placed.some((b) => !(b.kind === 'dot' && b.key === it.key) && boxesOverlap(box, b, 2));
+        if (!hit) {
+          chosen = c;
+          chosenBox = box;
+          break;
+        }
+      }
+
+      if (chosen) {
+        it.g.classList.remove('is-hidden-label');
+        it.txtEl.setAttribute('x', chosen.dx);
+        it.txtEl.setAttribute('y', chosen.dy);
+        it.txtEl.setAttribute('text-anchor', chosen.anchor);
+        if (chosen.lead) {
+          it.leader.setAttribute('x2', (chosen.dx * 0.72).toFixed(1));
+          it.leader.setAttribute('y2', (chosen.dy * 0.72).toFixed(1));
+          it.leader.setAttribute('visibility', 'visible');
+        } else {
+          it.leader.setAttribute('visibility', 'hidden');
+        }
+        placed.push({ ...chosenBox, kind: 'fu' });
+      } else if (it.isSel) {
+        // Always keep selected unit label visible
+        const c = LABEL_CANDIDATES[0];
+        it.g.classList.remove('is-hidden-label');
+        it.txtEl.setAttribute('x', c.dx);
+        it.txtEl.setAttribute('y', c.dy);
+        it.txtEl.setAttribute('text-anchor', c.anchor);
+        it.leader.setAttribute('visibility', 'hidden');
+      } else {
+        // Still allow visibility with slight shift if zoomed in tightly
+        it.g.classList.add('is-hidden-label');
+      }
+    });
+
+    // Dim / hide hydro labels that collide with placed unit labels
+    hydroLabelItems.forEach((hl) => {
+      const [sx, sy] = toScreen(hl.x, hl.y);
+      const px = (hl.kind === 'range' ? 12 : 13) * fs;
+      const w = estimateTextWidthPx(hl.text, px);
+      const h = px * 1.1;
+      const box = { x1: sx - w * 0.5, y1: sy - h * 0.5, x2: sx + w * 0.5, y2: sy + h * 0.5 };
+      const collides = placed.some((b) => b.kind === 'fu' && boxesOverlap(box, b, 3));
+      hl.el.classList.toggle('is-dimmed', collides);
+    });
+  }
+
+  /* ---------- Sidebar ---------- */
+  function createFuListItem(pi, fi, fu) {
+    const it = document.createElement('div');
+    it.className = 'fu-list-item' + (isSelected(pi, fi) ? ' is-selected' : '');
+
+    const zCount = (fu.sub_prefectures || []).length;
+    const cCount = (fu.counties || []).length;
+    const wCount = (fu.garrisons || []).length;
+    const tCount = (fu.jimi_tusi || []).length;
+
+    const countParts = [];
+    if (zCount) countParts.push(`${zCount}州`);
+    if (cCount) countParts.push(`${cCount}縣`);
+    if (wCount) countParts.push(`${wCount}衛`);
+    if (tCount) countParts.push(`${tCount}土司`);
+    const countText = countParts.length ? countParts.join('・') : '（縣記載なし）';
+
+    const flags = [];
+    if (fu.lng == null || fu.lat == null) flags.push('<span class="badge-unverif">座標未確認</span>');
+    else if (fu.coord_meta && fu.coord_meta.needs_verification) flags.push('<span class="badge-warn">要考証</span>');
+    if (fu.count_verification && fu.count_verification.status === 'mismatch') flags.push('<span class="badge-warn">数差異</span>');
+    if (fu.sizhi_status === 'partial_no_distance') flags.push('<span class="badge-warn">里数なし</span>');
+    else if (fu.sizhi_status === '未確認') flags.push('<span class="badge-unverif">四至未確認</span>');
+
+    it.innerHTML =
+      `<div class="fu-list-left">` +
+        `<span class="fu-list-name">${esc(fu.name)}</span>` +
+        `<span class="unit-type-badge">${esc(fu.unit_type || '府')}</span>` +
+        flags.join('') +
+      `</div>` +
+      `<div class="fu-list-right">` +
+        `<span class="fu-list-n">${esc(countText)}</span>` +
+        `<span class="fu-list-vol">${esc(formatVolTag(fu))}</span>` +
+      `</div>`;
+
+    it.addEventListener('click', () => selectFu(pi, fi));
+    return it;
+  }
+
+  function renderSidebar() {
+    const box = $('fu-list-container');
+    box.innerHTML = '';
+
+    if (isAllProv()) {
+      const t = (RG.meta && RG.meta.totals) || {};
+      $('dynasty-title').textContent = '全国（方輿紀要十五部）';
+      $('dynasty-span').textContent = '卷10–123';
+      $('dynasty-seat').textContent =
+        `${t.provinces || RG.provinces.length}部・${t.units || 0}ユニット・${t.sub_prefectures || 0}屬州・${(t.counties || 0).toLocaleString()}屬縣` +
+        (t.garrisons ? `・${t.garrisons}衛所` : '');
+      $('dynasty-summary').textContent =
+        '明代十五部（北直〜貴州）の全ユニットを表示しています。下部の各部ボタン、一覧の見出し、または検索から個別の部・府州へ絞り込めます。';
+
+      RG.provinces.forEach((p, pi) => {
+        const hdr = document.createElement('div');
+        hdr.className = 'fu-list-prov-header';
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = `${p.name}方輿紀要（封域卷${p.overview_vol || '—'}・${p.states.length}件）`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fu-list-prov-filter';
+        btn.textContent = '絞り込み';
+        btn.addEventListener('click', () => setProvince(pi));
+        hdr.appendChild(titleSpan);
+        hdr.appendChild(btn);
+        box.appendChild(hdr);
+        p.states.forEach((fu, fi) => box.appendChild(createFuListItem(pi, fi, fu)));
+      });
+
+      $('lbl-active-prov').textContent = '全国';
+      return;
+    }
+
+    const pi = state.activeProv;
+    const p = RG.provinces[pi];
+    const nU = p.states.length;
+    const nZ = p.states.reduce((a, s) => a + (s.sub_prefectures ? s.sub_prefectures.length : 0), 0);
+    const nC = p.states.reduce((a, s) => a + (s.counties ? s.counties.length : 0), 0);
+    const nW = p.states.reduce((a, s) => a + (s.garrisons ? s.garrisons.length : 0), 0);
+
+    $('dynasty-title').textContent = p.name + '方輿紀要';
+    $('dynasty-span').textContent = `封域卷${p.overview_vol || '—'}`;
+    $('dynasty-seat').textContent = `${nU}ユニット・${nZ}屬州・${nC}屬縣` + (nW ? `・${nW}衛所` : '');
+
+    $('dynasty-summary').textContent =
+      `${p.ja || ''} 網目ポリゴン種別：${(p.boundary_meta && p.boundary_meta.label) || '仮領域（治所凸包）'}。`;
+
+    p.states.forEach((fu, fi) => box.appendChild(createFuListItem(pi, fi, fu)));
+
+    $('lbl-active-prov').textContent = p.name;
+  }
+
+  /* ---------- Build structured detail HTML (shared by floating card & sidebar slot) ---------- */
+  function buildDetailContent(p, fu) {
+    const frag = document.createDocumentFragment();
+
+    // 0. Selected county highlight card (when clicked from county points layer)
+    if (state.selectedCounty && state.selectedCounty.fu === fu.name && state.selectedCounty.province === p.name) {
+      const sc = state.selectedCounty;
+      const box = document.createElement('div');
+      box.className = 'county-highlight-box' + (sc.needs_verification ? ' is-warn' : '');
+      const statusBadge = sc.coords_verified
+        ? '<span class="badge-ok">coords_verified</span>'
+        : '<span class="badge-warn">needs_verification</span>';
+      box.innerHTML =
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px;">` +
+          `<strong>属県：${esc(sc.name)}${sc.parent_zhou ? `（${esc(sc.parent_zhou)}配下）` : '（府直轄）'}</strong>` +
+          statusBadge +
+        `</div>` +
+        `<div>現代比定：${esc(sc.modern_label || '未確認')}${sc.wikidata_qid ? ` (<code>${esc(sc.wikidata_qid)}</code>)` : ''}</div>` +
+        `<div>根拠：${esc(sc.coord_basis)}${sc.rel_raw ? ` ／ 原文：${esc(sc.rel_raw)}` : ''}</div>` +
+        (sc.verification_note ? `<div>⚠ ${esc(sc.verification_note)}</div>` : '');
+      frag.appendChild(box);
+    }
+
+    // 1. Capital distances (京師・南京・布政司)
+    const capTitle = document.createElement('div');
+    capTitle.className = 'fu-sec-title';
+    capTitle.innerHTML = '<span>京師・南京・布政司里程（原文照合）</span>';
+    frag.appendChild(capTitle);
+
+    const capGrid = document.createElement('div');
+    capGrid.className = 'cap-grid';
+    const cd = fu.capital_distances || {};
+    [
+      { key: 'to_jingshi', label: '至京師（北京）', full: false },
+      { key: 'to_nanjing', label: '至南京（應天府）', full: false },
+      { key: 'to_buzhengsi', label: '至布政司', full: true },
+    ].forEach(({ key, label, full }) => {
+      const rec = cd[key];
+      const cell = document.createElement('div');
+      cell.className = 'cap-card' + (full ? ' is-full' : '');
+      let valHtml = '';
+      if (!rec || rec.status === '未確認') {
+        valHtml = '<span class="muted-note">未確認（原文未記載）</span>';
+      } else if (rec.status === 'self_capital') {
+        valHtml = `<strong>都城所在地</strong>`;
+      } else if (rec.distance_value != null) {
+        valHtml = `${rec.distance_value.toLocaleString()} ${esc(rec.unit || '里')}${rec.is_approx ? '（餘）' : ''}`;
+      } else {
+        valHtml = `<span class="badge-unverif">${esc(rec.flag || rec.status || '未確認')}</span>`;
+      }
+      let extra = '';
+      if (rec && rec.raw_clause) {
+        extra += `<div class="cap-card-raw">原文：${esc(rec.raw_clause)}</div>`;
+      }
+      if (rec && rec.flag && rec.flag !== '原文未記載') {
+        extra += `<div class="cap-card-flag">⚠ ${esc(rec.flag)}${rec.flag_note ? '：' + esc(rec.flag_note) : ''}</div>`;
+      }
+      if (rec && rec.status === 'self_capital' && rec.flag_note) {
+        extra += `<div class="cap-card-raw">${esc(rec.flag_note)}</div>`;
+      }
+      cell.innerHTML = `<div class="cap-card-label">${esc(label)}</div><div class="cap-card-val">${valHtml}</div>${extra}`;
+      capGrid.appendChild(cell);
+    });
+    frag.appendChild(capGrid);
+
+    // 2. 四至・隅角 table
+    const szTitle = document.createElement('div');
+    szTitle.className = 'fu-sec-title';
+    const szBadge =
+      fu.sizhi_status === 'verified' ? `<span class="badge-ok">照合済 ${fu.sizhi.length}方位</span>` :
+      fu.sizhi_status === 'partial_no_distance' ? `<span class="badge-warn">至先のみ（里数なし）</span>` :
+      fu.sizhi_status === 'partial' ? `<span class="badge-warn">一部未確認</span>` :
+      `<span class="badge-unverif">未確認</span>`;
+    szTitle.innerHTML = `<span>四至・隅角</span>${szBadge}`;
+    frag.appendChild(szTitle);
+
+    if (fu.sizhi && fu.sizhi.length) {
+      const tbl = document.createElement('table');
+      tbl.className = 'sizhi-table';
+      tbl.innerHTML = '<thead><tr><th>方角</th><th>至先</th><th>正規化里程</th><th>原文表記</th></tr></thead>';
+      const tb = document.createElement('tbody');
+      fu.sizhi.forEach((s) => {
+        const tr = document.createElement('tr');
+        const distTxt = s.distance_value != null
+          ? `${s.distance_value.toLocaleString()} ${s.unit || '里'}${s.is_approx ? '餘' : ''}`
+          : `<span class="badge-unverif">${esc(s.parse_status || '未確認')}</span>`;
+        const destTxt = (s.destination || '—') + (s.route_note ? `（${s.route_note}）` : '');
+        tr.innerHTML =
+          `<td class="sizhi-dir">${esc(s.direction)}</td>` +
+          `<td>${esc(destTxt)}</td>` +
+          `<td class="sizhi-dist">${distTxt}</td>` +
+          `<td class="sizhi-raw-cell">${esc(s.raw_clause)}</td>`;
+        tb.appendChild(tr);
+      });
+      tbl.appendChild(tb);
+      frag.appendChild(tbl);
+    } else {
+      const pEmpty = document.createElement('p');
+      pEmpty.className = 'muted-note';
+      pEmpty.textContent = '四至八到：未確認（Wikisource該当巻に独立した四至記述を確認できず）。';
+      frag.appendChild(pEmpty);
+    }
+
+    // 3. Subdivisions strictly separated
+    // 3a) 所屬縣
+    const cv = fu.count_verification || {};
+    const cvBadge =
+      cv.status === 'matched' ? '<span class="badge-ok">原文記載数一致</span>' :
+      cv.status === 'mismatch' ? `<span class="badge-warn" title="${esc(cv.note || '')}">記載差あり</span>` :
+      '<span class="badge-unverif">記載数未確認</span>';
+
+    const cTitle = document.createElement('div');
+    cTitle.className = 'fu-sec-title';
+    cTitle.innerHTML = `<span>所屬縣（${(fu.counties || []).length}）</span>${cvBadge}`;
+    frag.appendChild(cTitle);
+
+    if (cv.status === 'mismatch' && cv.note) {
+      const noteP = document.createElement('p');
+      noteP.className = 'cap-card-flag';
+      noteP.style.margin = '2px 0 4px';
+      noteP.textContent = `⚠ 封域注記（${(fu.declared_counts && fu.declared_counts.raw) || ''}）との差異：${cv.note}`;
+      frag.appendChild(noteP);
+    }
+    if (fu.counties && fu.counties.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'fu-tag-list';
+      fu.counties.forEach((c) => {
+        const tag = document.createElement('span');
+        tag.className = 'tag-county' + (c.is_fuguo ? ' is-fuguo' : '');
+        let sub = '';
+        if (c.is_fuguo) sub += '附郭';
+        if (c.parent_zhou) sub += (sub ? '・' : '') + c.parent_zhou;
+        tag.innerHTML = esc(c.name) + (sub ? `<span class="tag-subnote">(${esc(sub)})</span>` : '');
+        if (c.note) tag.title = c.note;
+        wrap.appendChild(tag);
+      });
+      frag.appendChild(wrap);
+    } else {
+      const m = document.createElement('p');
+      m.className = 'muted-note';
+      m.textContent = '（屬縣なし／封域巻に記載なし）';
+      frag.appendChild(m);
+    }
+
+    // 3b) 屬州
+    if (fu.sub_prefectures && fu.sub_prefectures.length) {
+      const zTitle = document.createElement('div');
+      zTitle.className = 'fu-sec-title';
+      zTitle.innerHTML = `<span>屬州（${fu.sub_prefectures.length}）※屬縣とは別集計</span>`;
+      frag.appendChild(zTitle);
+      const wrap = document.createElement('div');
+      wrap.className = 'fu-tag-list';
+      fu.sub_prefectures.forEach((z) => {
+        const tag = document.createElement('span');
+        tag.className = 'tag-zhou';
+        const sub = z.counties && z.counties.length ? `領縣${z.counties.length}` : (z.jimi_tusi && z.jimi_tusi.length ? `土司${z.jimi_tusi.length}` : '');
+        tag.innerHTML = esc(z.name) + (sub ? `<span class="tag-subnote">(${esc(sub)})</span>` : '');
+        if (z.note) tag.title = z.note;
+        wrap.appendChild(tag);
+      });
+      frag.appendChild(wrap);
+    }
+
+    // 3c) 衛所
+    if (fu.garrisons && fu.garrisons.length) {
+      const wTitle = document.createElement('div');
+      wTitle.className = 'fu-sec-title';
+      wTitle.innerHTML = `<span>衛所（${fu.garrisons.length}）※屬縣とは別集計</span>`;
+      frag.appendChild(wTitle);
+      const wrap = document.createElement('div');
+      wrap.className = 'fu-tag-list';
+      fu.garrisons.forEach((w) => {
+        const tag = document.createElement('span');
+        tag.className = 'tag-wei';
+        tag.textContent = w.name;
+        if (w.note) tag.title = w.note;
+        wrap.appendChild(tag);
+      });
+      frag.appendChild(wrap);
+    }
+
+    // 3d) 羈縻・土司
+    if (fu.jimi_tusi && fu.jimi_tusi.length) {
+      const tTitle = document.createElement('div');
+      tTitle.className = 'fu-sec-title';
+      tTitle.innerHTML = `<span>羈縻・土司（${fu.jimi_tusi.length}）※屬縣とは別集計</span>`;
+      frag.appendChild(tTitle);
+      const wrap = document.createElement('div');
+      wrap.className = 'fu-tag-list';
+      fu.jimi_tusi.forEach((t) => {
+        const tag = document.createElement('span');
+        tag.className = 'tag-tusi';
+        tag.textContent = t.name;
+        if (t.note) tag.title = t.note;
+        wrap.appendChild(tag);
+      });
+      frag.appendChild(wrap);
+    }
+
+    // 4. Coordinate & boundary metadata
+    const cm = fu.coord_meta || {};
+    const mTitle = document.createElement('div');
+    mTitle.className = 'fu-sec-title';
+    mTitle.innerHTML = `<span>座標・境界ポリゴン信頼度</span>` +
+      (cm.confidence === 'unverified' ? '<span class="badge-unverif">座標未確認</span>' :
+       cm.needs_verification ? '<span class="badge-warn">要考証</span>' :
+       '<span class="badge-ok">現代比定地（概略）</span>');
+    frag.appendChild(mTitle);
+
+    const mBox = document.createElement('div');
+    mBox.className = 'meta-box' + (cm.needs_verification ? ' is-warn' : '');
+    const coordStr = (fu.lng != null && fu.lat != null)
+      ? `${fu.lat.toFixed(2)}°N, ${fu.lng.toFixed(2)}°E（${esc(cm.basis || '現代比定地（概略）')}）`
+      : '未確認（推測配置なし）';
+    const polyStr = fu.sizhi_polygon_meta
+      ? esc(fu.sizhi_polygon_meta.label)
+      : '未生成（検証済み四至里程が3方位未満または座標未確認）';
+    mBox.innerHTML =
+      `<div class="meta-row"><span class="meta-key">現代比定地</span><span class="meta-val">${esc(cm.modern_place || '未確認')}</span></div>` +
+      `<div class="meta-row"><span class="meta-key">経緯度</span><span class="meta-val">${coordStr}</span></div>` +
+      (cm.shift_note ? `<div class="meta-row"><span class="meta-key">乖離・考証</span><span class="meta-val">${esc(cm.shift_note)}</span></div>` : '') +
+      `<div class="meta-row"><span class="meta-key">部網目</span><span class="meta-val">${esc((p.boundary_meta && p.boundary_meta.label) || '仮領域（自動生成・非外部史料）')}</span></div>` +
+      `<div class="meta-row"><span class="meta-key">四至ポリゴン</span><span class="meta-val">${polyStr}</span></div>`;
+    frag.appendChild(mBox);
+
+    // 5. Wikisource raw text (collapsible)
+    if (fu.sizhi_raw) {
+      const oTitle = document.createElement('div');
+      oTitle.className = 'fu-sec-title';
+      oTitle.innerHTML = `<span>Wikisource 漢文原文（卷${esc(fu.sizhi_source_vol || fu.vol || '—')}）</span>`;
+      frag.appendChild(oTitle);
+      const det = document.createElement('details');
+      det.className = 'fu-orig';
+      det.open = false;
+      const sum = document.createElement('summary');
+      sum.textContent = '冒頭四至・里程の原文を表示';
+      const pre = document.createElement('p');
+      pre.className = 'fu-orig-text';
+      pre.textContent = fu.sizhi_raw;
+      det.appendChild(sum);
+      det.appendChild(pre);
+      frag.appendChild(det);
+    }
+
+    // 6. Verified Wikisource link (uses exact URL from TOC, never guessed numToZh!)
+    if (fu.wikisource_url) {
+      const a = document.createElement('a');
+      a.className = 'fu-vol-link';
+      a.href = fu.wikisource_url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = `→ Wikisource ${fu.wikisource_page || ('卷' + (fu.vol_zh || fu.vol))} を開く ↗`;
+      frag.appendChild(a);
+    }
+
+    return frag;
+  }
+
+  /* ---------- Smart popup placement (never hides selected seat or search bar) ---------- */
+  function positionFloatingCard(fu) {
+    const card = $('fu-card');
+    if (!fu || shouldDockInSidebar()) return;
+
+    const frame = $('viewport-frame');
+    const rect = frame.getBoundingClientRect();
+    let side = 'right';
+
+    if (fu.lng != null && fu.lat != null && rect.width > 0) {
+      const [vx, vy] = state.proj.toXY(fu.lng, fu.lat);
+      const sx = vx * camera.k + camera.x;
+      // Place popup on the OPPOSITE horizontal side from the selected point
+      side = sx > 500 ? 'left' : 'right';
+
+      // Gently pan camera if selected point would sit behind the popup
+      const cardSvgW = Math.min(375, rect.width - 24) * (1000 / Math.max(rect.width, 1));
+      const safeMin = side === 'left' ? cardSvgW + 45 : 40;
+      const safeMax = side === 'right' ? 1000 - cardSvgW - 45 : 960;
+      let dx = 0;
+      if (sx < safeMin) dx = safeMin - sx;
+      else if (sx > safeMax) dx = safeMax - sx;
+      if (Math.abs(dx) > 4) {
+        camera.x += dx;
+        applyCamera();
+      }
+      // Check vertical bounds softly
+      const sy = vy * camera.k + camera.y;
+      if (sy < 90) {
+        camera.y += (90 - sy);
+        applyCamera();
+      } else if (sy > 650) {
+        camera.y += (650 - sy);
+        applyCamera();
+      }
+    }
+
+    card.classList.toggle('dock-left', side === 'left');
+    card.classList.toggle('dock-right', side === 'right');
+  }
+
+  function renderFuCard() {
+    const card = $('fu-card');
+    const slot = $('sidebar-fu-slot');
+    const sel = getSelectedEntry();
+
+    if (!sel) {
+      card.classList.add('is-hidden');
+      slot.classList.add('is-hidden');
+      slot.innerHTML = '';
+      renderSizhiPolygon(null);
+      renderSizhiVectors(null, null);
+      if (state.chgisData) renderChgisLayer();
+      return;
+    }
+
+    const p = sel.prov;
+    const fu = sel.fu;
+
+    renderSizhiPolygon(fu);
+    renderSizhiVectors(fu, p.name);
+    if (state.chgisData) renderChgisLayer();
+
+    const kickerTxt = `${p.name}方輿紀要 · ${formatVolTag(fu)} · 府治考証`;
+    const bodyFrag = buildDetailContent(p, fu);
+
+    if (shouldDockInSidebar()) {
+      card.classList.add('is-hidden');
+      slot.classList.remove('is-hidden');
+      slot.innerHTML = '';
+
+      const hdr = document.createElement('div');
+      hdr.className = 'fu-card-header';
+      hdr.innerHTML =
+        `<div class="fu-card-head-text">` +
+          `<div class="fu-card-kicker">${esc(kickerTxt)}</div>` +
+          `<div class="fu-card-title-row">` +
+            `<span class="fu-card-title">${esc(fu.name)}</span>` +
+            `<span class="unit-type-badge">${esc(fu.unit_type || '府')}</span>` +
+          `</div>` +
+        `</div>` +
+        `<div class="fu-card-actions">` +
+          (!isNarrow() ? '<button id="act-undock-card" class="card-dock-btn" type="button">地図上に戻す</button>' : '') +
+          '<button id="act-close-slot" class="icon-close" type="button" title="閉じる">✕</button>' +
+        `</div>`;
+      slot.appendChild(hdr);
+      const bodyWrap = document.createElement('div');
+      bodyWrap.className = 'fu-card-body';
+      bodyWrap.appendChild(bodyFrag);
+      slot.appendChild(bodyWrap);
+
+      const ubtn = $('act-undock-card');
+      if (ubtn) ubtn.addEventListener('click', () => { state.dockInSidebar = false; renderFuCard(); });
+      $('act-close-slot').addEventListener('click', () => {
+        state.selectedFu = null;
+        state.selectedCounty = null;
+        highlightActiveProvinceRegion();
+        renderFus();
+        renderCounties();
+        renderSidebar();
+        renderFuCard();
+      });
+      slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+      slot.classList.add('is-hidden');
+      slot.innerHTML = '';
+      card.classList.remove('is-hidden');
+      $('fu-card-kicker').textContent = kickerTxt;
+      $('fu-card-title').textContent = fu.name;
+      $('fu-card-type').textContent = fu.unit_type || '府';
+      const body = $('fu-card-body');
+      body.innerHTML = '';
+      body.appendChild(bodyFrag);
+      positionFloatingCard(fu);
+    }
+  }
+
+  function selectFu(pi, fi, keepCounty) {
+    if (!keepCounty) state.selectedCounty = null;
+    state.selectedFu = { pi, fi };
+    highlightActiveProvinceRegion();
+    renderFus();
+    renderCounties();
+    renderSidebar();
+    renderFuCard();
+  }
+
+  /* ---------- Nav dock ---------- */
+  function renderDock() {
+    const dock = $('prov-dock-list');
+    dock.innerHTML = '';
+
+    const allBtn = document.createElement('button');
+    allBtn.className = 'prov-pill prov-pill-all' + (isAllProv() ? ' is-active' : '');
+    allBtn.textContent = '全国';
+    const totalUnits = (RG.meta && RG.meta.totals && RG.meta.totals.units) || 0;
+    allBtn.title = `全国表示（方輿紀要十五部・全${totalUnits}ユニット）`;
+    allBtn.addEventListener('click', () => setProvince(ALL_PROV));
+    dock.appendChild(allBtn);
+
+    RG.provinces.forEach((p, idx) => {
+      const b = document.createElement('button');
+      b.className = 'prov-pill' + (idx === state.activeProv ? ' is-active' : '');
+      b.textContent = p.name;
+      b.title = `${p.name}方輿紀要（${p.states.length}ユニット）`;
+      b.addEventListener('click', () => setProvince(idx));
+      dock.appendChild(b);
+    });
+  }
+
+  function setProvince(idx) {
+    if (idx < ALL_PROV || idx >= RG.provinces.length) return;
+    state.activeProv = idx;
+    state.selectedFu = null;
+    state.selectedCounty = null;
+    const prevBtn = $('act-prov-prev');
+    const nextBtn = $('act-prov-next');
+    if (prevBtn) prevBtn.disabled = (idx <= ALL_PROV);
+    if (nextBtn) nextBtn.disabled = (idx >= RG.provinces.length - 1);
+    highlightActiveProvinceRegion();
+    renderDock();
+    renderFus();
+    renderCounties();
+    renderSidebar();
+    renderFuCard();
+    const activePill = $('prov-dock-list').querySelector('.is-active');
+    if (activePill && activePill.scrollIntoView) {
+      activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }
+
+  /* ---------- Search (府州・直隸州・屬州・屬縣・衛所・羈縻) ---------- */
+  function buildIndex() {
+    const idx = [];
+    RG.provinces.forEach((p, pi) => {
+      idx.push({ name: p.name + '方輿紀要', type: '部', pi, fi: null });
+      p.states.forEach((s, fi) => {
+        idx.push({ name: s.name, type: s.unit_type || '府州', pi, fi, vol: formatVolTag(s) });
+        (s.sub_prefectures || []).forEach((z) => {
+          idx.push({ name: z.name, type: '屬州', pi, fi, parent: s.name });
+        });
+        (s.counties || []).forEach((c) => {
+          idx.push({ name: c.name, type: '屬縣', pi, fi, parent: s.name });
+        });
+        (s.garrisons || []).forEach((w) => {
+          idx.push({ name: w.name, type: '衛所', pi, fi, parent: s.name });
+        });
+        (s.jimi_tusi || []).forEach((t) => {
+          idx.push({ name: t.name, type: '羈縻', pi, fi, parent: s.name });
+        });
+      });
+    });
+    return idx;
+  }
+
+  function normSearch(s) {
+    return (s || '').replace(/鎮/g, '镇').replace(/衛/g, '卫').replace(/縣/g, '县')
+      .replace(/廣/g, '广').replace(/東/g, '东').replace(/雲/g, '云').replace(/貴/g, '贵')
+      .replace(/臨/g, '临').replace(/寧/g, '宁').replace(/開/g, '开').replace(/順/g, '顺')
+      .replace(/慶/g, '庆').replace(/鳳/g, '凤').replace(/陽/g, '阳').replace(/懷/g, '怀')
+      .replace(/澤/g, '泽').replace(/遼/g, '辽').replace(/兗/g, '兖').replace(/黃/g, '黄')
+      .replace(/萬/g, '万').replace(/眞/g, '真').replace(/鎭/g, '镇').replace(/衞/g, '卫');
+  }
+
+  function setupSearch() {
+    const idx = buildIndex();
+    const inp = $('inp-map-search');
+    const box = $('map-search-results');
+
+    inp.addEventListener('input', () => {
+      const qRaw = inp.value.trim();
+      if (!qRaw) { box.classList.add('is-hidden'); return; }
+      const q = normSearch(qRaw);
+      const hits = idx.filter((e) => normSearch(e.name).includes(q)).slice(0, 14);
+      box.innerHTML = '';
+      if (!hits.length) {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="muted-note">「${esc(qRaw)}」に一致する項目なし</span>`;
+        box.appendChild(li);
+        box.classList.remove('is-hidden');
+        return;
+      }
+      hits.forEach((e) => {
+        const li = document.createElement('li');
+        const sub = `${e.type}・${RG.provinces[e.pi].name}` +
+          (e.vol ? `・${e.vol}` : e.parent ? `・${e.parent}` : '');
+        li.innerHTML = `<span>${esc(e.name)}</span><span class="sres-sub">${esc(sub)}</span>`;
+        li.addEventListener('click', () => {
+          if (e.fi == null) {
+            setProvince(e.pi);
+          } else {
+            if (!isAllProv() && state.activeProv !== e.pi) setProvince(e.pi);
+            selectFu(e.pi, e.fi);
+          }
+          inp.value = '';
+          box.classList.add('is-hidden');
+        });
+        box.appendChild(li);
+      });
+      box.classList.remove('is-hidden');
+    });
+
+    document.addEventListener('click', (ev) => {
+      if (!ev.target.closest('#map-search-box')) box.classList.add('is-hidden');
+    });
+  }
+
+  /* ---------- Camera / zoom / pan ---------- */
+  const camera = { k: 1, x: 0, y: 0 };
+  let lastVectorScale = 1;
+  let lastCountyVisible = false;
+  let lastCountyLabelVisible = false;
+  function applyScale() {
+    const safeK = Math.max(camera.k, 0.0001);
+    const inv = (state.fontScale || 1) / safeK;
+    const invGeom = 1 / safeK;
+    svg.style.setProperty('--inv-k', inv.toFixed(4));
+    svg.style.setProperty('--inv-k-geom', invGeom.toFixed(4));
+  }
+  function applyCamera() {
+    const rig = $('camera-rig');
+    if (!rig) return;
+    rig.setAttribute('transform', `translate(${camera.x.toFixed(2)},${camera.y.toFixed(2)}) scale(${camera.k.toFixed(4)})`);
+    applyScale();
+    const zoomChanged = Math.abs(camera.k - lastVectorScale) > 0.001;
+    if (zoomChanged) {
+      lastVectorScale = camera.k;
+      const sel = getSelectedEntry();
+      if (sel) renderSizhiVectors(sel.fu, sel.prov.name);
+    }
+    const cVis = state.layers.counties && camera.k >= COUNTY_MIN_ZOOM;
+    const cLblVis = state.layers.counties && camera.k >= COUNTY_LABEL_ZOOM;
+    if (cVis !== lastCountyVisible || cLblVis !== lastCountyLabelVisible) {
+      lastCountyVisible = cVis;
+      lastCountyLabelVisible = cLblVis;
+      renderCounties();
+    } else if (zoomChanged && state.layers.counties && camera.k >= COUNTY_MIN_ZOOM && isAllProv()) {
+      renderCounties();
+    } else if (state.layers.counties && camera.k < COUNTY_MIN_ZOOM) {
+      updateCountyStatusLabel(0);
+    } else if (state.layers.counties) {
+      // Update displayed zoom ratio label smoothly
+      const shown = grpCounties ? grpCounties.childElementCount : 0;
+      updateCountyStatusLabel(shown);
+    }
+    resolveLabelCollisions();
+  }
+  function zoomBy(factor, cx, cy) {
+    const prevK = camera.k;
+    const nk = Math.max(0.55, Math.min(24, camera.k * factor));
+    const ax = cx != null ? cx : 500;
+    const ay = cy != null ? cy : 380;
+    camera.x = ax - (ax - camera.x) * (nk / prevK);
+    camera.y = ay - (ay - camera.y) * (nk / prevK);
+    camera.k = nk;
+    applyCamera();
+  }
+  function resetCamera() {
+    camera.k = 1; camera.x = 0; camera.y = 0;
+    applyCamera();
+  }
+  function setupZoom() {
+    $('act-zoom-in').addEventListener('click', () => zoomBy(1.3));
+    $('act-zoom-out').addEventListener('click', () => zoomBy(1 / 1.3));
+    $('act-reset-camera').addEventListener('click', () => {
+      state.fontScale = 0.9;
+      $('inp-font-scale').value = '90';
+      $('lbl-font-scale').textContent = '90%';
+      resetCamera();
+    });
+
+    svg.addEventListener('wheel', (ev) => {
+      ev.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      const cx = ((ev.clientX - rect.left) / rect.width) * 1000;
+      const cy = ((ev.clientY - rect.top) / rect.height) * 760;
+      zoomBy(ev.deltaY > 0 ? 1 / 1.13 : 1.13, cx, cy);
+    }, { passive: false });
+
+    let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    svg.addEventListener('mousedown', (ev) => {
+      if (ev.button !== 0 || ev.target.closest('.fu-point')) return;
+      dragging = true; sx = ev.clientX; sy = ev.clientY; ox = camera.x; oy = camera.y;
+      svg.style.cursor = 'grabbing';
+      ev.preventDefault();
+    });
+    window.addEventListener('mousemove', (ev) => {
+      if (!dragging) return;
+      const rect = svg.getBoundingClientRect();
+      camera.x = ox + ((ev.clientX - sx) / rect.width) * 1000;
+      camera.y = oy + ((ev.clientY - sy) / rect.height) * 760;
+      applyCamera();
+    });
+    window.addEventListener('mouseup', () => {
+      if (!dragging) return;
+      dragging = false;
+      svg.style.cursor = '';
+      if (state.layers.counties && camera.k >= COUNTY_MIN_ZOOM && isAllProv()) {
+        renderCounties();
+      }
+    });
+    svg.addEventListener('dblclick', (ev) => {
+      const rect = svg.getBoundingClientRect();
+      const cx = ((ev.clientX - rect.left) / rect.width) * 1000;
+      const cy = ((ev.clientY - rect.top) / rect.height) * 760;
+      zoomBy(1.55, cx, cy);
+      ev.preventDefault();
+    });
+  }
+
+  /* ---------- Layer Panel ---------- */
+  function setupLayerPanel() {
+    const btn = $('btn-toggle-layers');
+    const body = $('layer-panel-body');
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const open = body.classList.toggle('is-hidden') === false;
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (ev) => {
+      if (!ev.target.closest('#layer-panel')) {
+        body.classList.add('is-hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const binds = [
+      ['chk-layer-terrain', 'terrain'],
+      ['chk-layer-modern', 'modern'],
+      ['chk-layer-hydro', 'hydro'],
+      ['chk-layer-sizhi-vec', 'sizhiVec'],
+      ['chk-layer-chgis', 'chgis'],
+      ['chk-layer-fangyu', 'fangyu'],
+      ['chk-layer-sizhi', 'sizhi'],
+      ['chk-layer-verif', 'verif'],
+      ['chk-layer-counties', 'counties'],
+    ];
+    binds.forEach(([id, key]) => {
+      const chk = $(id);
+      if (!chk) return;
+      chk.addEventListener('change', () => {
+        state.layers[key] = chk.checked;
+        applyLayerVisibility();
+        if (key === 'verif') {
+          renderFus();
+        } else if (key === 'counties') {
+          lastCountyVisible = state.layers.counties && camera.k >= COUNTY_MIN_ZOOM;
+          lastCountyLabelVisible = state.layers.counties && camera.k >= COUNTY_LABEL_ZOOM;
+          renderCounties();
+        }
+      });
+    });
+
+    // Optional local GeoJSON override (browser-side only; never uploaded)
+    const fileInp = $('inp-chgis-file');
+    const clearBtn = $('btn-clear-chgis');
+    if (fileInp) {
+      fileInp.addEventListener('change', () => {
+        const f = fileInp.files && fileInp.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const features = parsed.features || [];
+            if (!features.length) throw new Error('FeatureCollection に features がありません');
+            state.chgisData = {
+              meta: Object.assign({ loaded: true, source: f.name, baseline_year: null }, parsed.meta || {}),
+              features,
+            };
+            state.layers.chgis = true;
+            if ($('chk-layer-chgis')) $('chk-layer-chgis').checked = true;
+            renderChgisLayer();
+            renderDataModal();
+          } catch (err) {
+            alert('GeoJSON の読込に失敗しました: ' + err.message);
+          } finally {
+            fileInp.value = '';
+          }
+        };
+        reader.readAsText(f, 'utf-8');
+      });
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        state.chgisData = CHGIS_BUILTIN;
+        renderChgisLayer();
+        renderDataModal();
+      });
+    }
+  }
+
+  /* ---------- Font scale widget ---------- */
+  function setupFontWidget() {
+    const inp = $('inp-font-scale'), lbl = $('lbl-font-scale');
+    inp.addEventListener('input', () => {
+      state.fontScale = parseInt(inp.value, 10) / 100;
+      lbl.textContent = inp.value + '%';
+      applyScale();
+      resolveLabelCollisions();
+    });
+  }
+  function stepFont(delta) {
+    const inp = $('inp-font-scale'), lbl = $('lbl-font-scale');
+    let v = Math.max(60, Math.min(170, parseInt(inp.value, 10) + (delta || 0)));
+    inp.value = v;
+    state.fontScale = v / 100;
+    lbl.textContent = v + '%';
+    applyScale();
+    resolveLabelCollisions();
+  }
+
+  /* ---------- Source & Verification Modal (with synced detailed notice & missing_directions_breakdown) ---------- */
+  function renderDataModal() {
+    const t = (RG.meta && RG.meta.totals) || {};
+    const mdb = (RG.meta && RG.meta.missing_directions_breakdown) || null;
+    const lm = LAYER_META || {};
+    const body = $('data-modal-body');
+
+    let breakdownHtml = '';
+    if (mdb) {
+      const ov = mdb.overlap_with_unverified_coords || {};
+      const cd = mdb.core_vol_vs_sizhi_diff || {};
+      const rs = mdb.reason_structural || {};
+      const rp = mdb.reason_parser_review || {};
+      const rows = []
+        .concat((mdb.legacy_5 || []).map((x) => ({ ...x, group: '旧5件' })))
+        .concat((mdb.restored_7 || []).map((x) => ({ ...x, group: '新規7件' })));
+
+      const rowHtml = rows.map((r) => {
+        const vlabel = r.vol ? `卷${r.vol}` : (r.appendix_vol ? `附卷${r.appendix_vol}` : '—');
+        const stLabel = r.source_status === 'partial_no_distance' ? '至先・程のみ（里数なし）' : '独立四至なし';
+        return `<tr><td>${esc(r.group)}</td><td>${esc(r.province)}／${esc(r.unit)}</td><td>${esc(vlabel)}</td><td>${esc(stLabel)}</td><td>${esc(r.note || '—')}</td></tr>`;
+      }).join('');
+
+      breakdownHtml =
+        `<h3 style="color:var(--vermilion);font-size:13px;margin:12px 0 4px;">四至欠損 ${mdb.total}件の内訳（<code>missing_directions_breakdown</code> 自動同期）</h3>` +
+        `<p class="muted-note" style="margin:2px 0 6px;">` +
+          `旧171府州側：<strong>${mdb.legacy_5_count}件</strong> ／ 新規復元42側：<strong>${mdb.restored_7_count}件</strong> ｜ ` +
+          `構造的欠損：<strong>${rs.count || 0}件</strong>（独立四至なし ${rs.no_sizhi_same_city_or_ref_count || 0}・土司里数なし ${rs.tusi_boundary_no_li_count || 0}） ／ パーサー要確認：<strong>${rp.count || 0}件</strong><br/>` +
+          `本巻照合済（${cd.core_vol_count || 0}）と四至数値照合済（${cd.sizhi_verified_count || 0}）の差分：<strong>${cd.diff_count || 0}件</strong> ｜ ` +
+          `座標未確認（${ov.unverified_coords_count || 0}）との重複：<strong>${ov.intersection_count || 0}件</strong>（四至欠損のみ ${ov.missing_sizhi_only_count || 0}件）` +
+        `</p>` +
+        `<table class="audit-table"><thead><tr><th>区分</th><th>部／ユニット</th><th>巻</th><th>状態</th><th>Wikisource原文根拠</th></tr></thead><tbody>${rowHtml}</tbody></table>`;
+    }
+
+    const cm = CHGIS_BUILTIN ? (CHGIS_BUILTIN.meta || {}) : {};
+    let chgisNoteHtml = '';
+    if (state.chgisData && state.chgisData === CHGIS_BUILTIN) {
+      chgisNoteHtml =
+        `<strong>明代両京十三省 概略境界（オープンライセンス・デフォルトON）</strong>：` +
+        `読込済 <strong>${state.chgisData.features.length}省</strong>（北直隷・南直隷・山東・山西・河南・陝西・四川・湖廣・江西・浙江・福建・廣東・廣西・雲南・貴州）。` +
+        `出典：<a href="${esc(cm.source_url || 'https://commons.wikimedia.org/wiki/File:China_Ming-Dynastie_zh-Hant.svg')}" target="_blank" rel="noopener noreferrer">Wikimedia Commons「China Ming-Dynastie zh-Hant」</a>` +
+        `（Furfur 作、<a href="${esc(cm.license_url || 'https://creativecommons.org/licenses/by-sa/4.0/')}" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>。` +
+        `Jason22「Ming Dynasty Administrative division.jpg」CC BY 2.5 に基づく原図を、両京十三省の面抽出・30制御点による緯経度へのジオリファレンス・簡略化により改変した派生データです）。` +
+        `原図の年代表示は${esc(cm.source_period || '1407–1428年頃')}で、交州・奴兒干都司・遼陽都司・哈密・烏斯藏都司・朵甘都司は除外しています。` +
+        `1600年時点の厳密な境界を示すものではなく、概略境界としてご利用ください。`;
+    } else if (state.chgisData) {
+      chgisNoteHtml =
+        `<strong>外部GeoJSONレイヤー（ローカル読込で上書き中）</strong>：読込済 ${state.chgisData.features.length}件` +
+        `（${esc((state.chgisData.meta && state.chgisData.meta.source) || 'ローカルGeoJSON')}）。` +
+        `「出典レイヤー」→「既定に戻す」で同梱の明代両京十三省レイヤーに戻せます。`;
+    } else {
+      chgisNoteHtml =
+        `<strong>明代両京十三省 概略境界</strong>：未読込。「出典レイヤー」→「ローカルGeoJSONで上書き」から任意のGeoJSONを重ね表示できます。`;
+    }
+
+    body.innerHTML =
+      `<h3 style="color:var(--vermilion);font-size:13px;margin:0 0 6px;">出典・データ処理に関する注記</h3>` +
+      `<ul style="margin:0 0 10px;padding-left:18px;">` +
+        `<li><strong>底本・対象範囲：</strong>顧祖禹『讀史方輿紀要』に基づく明代天下輿図（<a href="${esc((RG.meta && RG.meta.source_url) || 'https://zh.wikisource.org/wiki/讀史方輿紀要')}" target="_blank" rel="noopener noreferrer">Wikisource</a> 目次 revid: <code>${esc(RG.meta && RG.meta.source_toc_revid)}</code>）。旧171府州に直隸州・太平府・鎮衛等42ユニットを加えた全<strong>${t.units || 0}ユニット</strong>（本巻${t.core_vol_units || 0}・附巻${t.appendix_vol_units || 0}、屬州${t.sub_prefectures || 0}・屬縣${(t.counties || 0).toLocaleString()}・衛所${t.garrisons || 0}・羈縻土司${t.jimi_tusi || 0}）。</li>` +
+        `<li><strong>解析・監査方針：</strong>巻番号のズレ修正、屬州・屬縣・衛所の分離、四至と里程の抽出を行ったうえで、原文にない数値の推測補完は行っていません。底本側の缺字・誤記疑い（京師・南京里程フラグ<strong>${t.capital_flags || 0}件</strong>、封域記載差<strong>${t.count_mismatches || 0}件</strong>）、および独立した四至里数記述のない項目（全${t.units || 0}中<strong>${t.sizhi_missing || 0}件</strong>）は未確認・要照合フラグとして保持しています。</li>` +
+        `<li><strong>位置・境界の信頼度：</strong>座標は現代地名等へ投影した概略値を含むため、遷治・ダム水没・羈縻土司等に該当する<strong>${t.needs_verification_coords || 0}件</strong>は要考証（◈）とし、座標未確定の<strong>${t.unverified_coords || 0}件</strong>は地図上へ非表示としています。境界線（部の凸包・四至里程ポリゴン）は可視化用の参考表示（自動生成仮ポリゴン・非外部史料）であり、厳密な史料境界を確定するものではありません。</li>` +
+        `<li><strong>免責事項：</strong>本ページの解析結果・集計値・地図描画の正確性や完全性は保証しません。研究・刊行等に利用される場合は、必ず各巻の原文および校勘記と突き合わせてください。</li>` +
+      `</ul>` +
+      `<div class="stat-grid">` +
+        `<div class="stat-cell"><div class="stat-num">${t.provinces || 15}</div><div class="stat-lbl">方輿紀要（部）</div></div>` +
+        `<div class="stat-cell"><div class="stat-num">${t.units || 0}</div><div class="stat-lbl">府州・鎮衛</div></div>` +
+        `<div class="stat-cell"><div class="stat-num">${t.sub_prefectures || 0}</div><div class="stat-lbl">屬州（分離）</div></div>` +
+        `<div class="stat-cell"><div class="stat-num">${(t.counties || 0).toLocaleString()}</div><div class="stat-lbl">屬縣（分離）</div></div>` +
+        `<div class="stat-cell"><div class="stat-num">${t.garrisons || 0}</div><div class="stat-lbl">衛所（分離）</div></div>` +
+        `<div class="stat-cell"><div class="stat-num">${t.jimi_tusi || 0}</div><div class="stat-lbl">羈縻・土司</div></div>` +
+        `<div class="stat-cell"><div class="stat-num">${t.sizhi_verified || 0}</div><div class="stat-lbl">四至照合済</div></div>` +
+        `<div class="stat-cell"><div class="stat-num">${t.sizhi_missing || 0}</div><div class="stat-lbl">四至欠損</div></div>` +
+      `</div>` +
+      breakdownHtml +
+      `<h3 style="color:var(--vermilion);font-size:13px;margin:10px 0 4px;">背景レイヤー出典</h3>` +
+      `<ul style="margin:0;padding-left:18px;">` +
+        `<li><strong>地形陰影</strong>：${esc(lm.terrain ? lm.terrain.source : 'assets/terrain_relief.webp')}</li>` +
+        `<li><strong>現代省界</strong>：${esc(lm.modern_provinces ? lm.modern_provinces.source : '現代省界データ')}</li>` +
+        `<li><strong>明代水系</strong>：${esc(lm.hydro_geometry ? lm.hydro_geometry.source : '1600年基準')}</li>` +
+        `<li><strong>山川ラベル</strong>：${esc(lm.hydro_labels ? lm.hydro_labels.source : '繁體字統一')}</li>` +
+        `<li><strong>原文四至ベクトル（デフォルトON）</strong>：『讀史方輿紀要』の点・方位・里数を忠実に描画（実線＝収録治所へ連結、破線＝方位角投影）。</li>` +
+        `<li>${chgisNoteHtml}</li>` +
+        (CP && CP.meta ? `<li><strong>属県ポイントレイヤー（デフォルトOFF・拡大${COUNTY_MIN_ZOOM}×以上で表示）</strong>：全<strong>${CP.meta.total.toLocaleString()}</strong>属県（府直轄${CP.meta.direct_fu_count}・州配下${CP.meta.under_zhou_count}）／配置済<strong>${CP.meta.placed_count.toLocaleString()}</strong>・<code>coords_verified</code> <strong>${CP.meta.coords_verified}</strong>・<code>needs_verification</code> <strong>${CP.meta.needs_verification}</strong>（うち未確認非表示 <strong>${CP.meta.unverified_null}</strong>）。出典：${esc(CP.meta.source)}</li>` : '') +
+      `</ul>`;
+  }
+
+  function setupModal() {
+    renderDataModal();
+    $('act-data-modal').addEventListener('click', () => $('data-modal').classList.remove('is-hidden'));
+    $('act-close-modal').addEventListener('click', () => $('data-modal').classList.add('is-hidden'));
+    $('data-modal').addEventListener('click', (ev) => { if (ev.target.id === 'data-modal') $('data-modal').classList.add('is-hidden'); });
+  }
+
+  /* ---------- Init ---------- */
+  function init() {
+    renderHeaderChips();
+    renderBase();
+    renderChgisLayer();
+    renderAllProvinceRegions();
+    setProvince(ALL_PROV);
+    setupSearch();
+    setupZoom();
+    setupLayerPanel();
+    setupFontWidget();
+    setupModal();
+
+    $('act-prov-prev').addEventListener('click', () => setProvince(state.activeProv - 1));
+    $('act-prov-next').addEventListener('click', () => setProvince(state.activeProv + 1));
+    $('act-close-card').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      state.selectedFu = null;
+      state.selectedCounty = null;
+      highlightActiveProvinceRegion();
+      renderFus();
+      renderCounties();
+      renderSidebar();
+      renderFuCard();
+    });
+    $('act-dock-card').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      state.dockInSidebar = true;
+      renderFuCard();
+    });
+    $('act-font-dec').addEventListener('click', () => stepFont(-5));
+    $('act-font-inc').addEventListener('click', () => stepFont(5));
+
+    window.addEventListener('resize', () => {
+      if (state.selectedFu != null) renderFuCard();
+      resolveLabelCollisions();
+    });
+
+    applyCamera();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

@@ -1,0 +1,859 @@
+{
+  "generated_at": "2026-12-25T02:20:08.441316+00:00",
+  "source_url": "https://zh.wikisource.org/wiki/讀史方輿紀要",
+  "toc_revid": 8730435,
+  "totals": {
+    "provinces": 15,
+    "units": 213,
+    "core_vol_units": 206,
+    "appendix_vol_units": 7,
+    "sub_prefectures": 217,
+    "counties": 1171,
+    "garrisons": 59,
+    "jimi_tusi": 127,
+    "sizhi_verified": 201,
+    "sizhi_partial_no_distance": 6,
+    "sizhi_partial": 0,
+    "sizhi_missing": 12,
+    "needs_verification_coords": 55,
+    "unverified_coords": 7,
+    "count_mismatches": 4,
+    "capital_flags": 15
+  },
+  "missing_coords": [
+    "雲南|南甸宣撫司",
+    "雲南|干崖宣撫司",
+    "雲南|隴川宣撫司",
+    "雲南|孟定府",
+    "雲南|耿馬安撫司",
+    "雲南|孟艮府",
+    "雲南|孟密宣撫司"
+  ],
+  "missing_sizhi": [
+    {
+      "province": "雲南",
+      "unit": "瀾滄衛軍民指揮使司",
+      "vols": [
+        117
+      ],
+      "appendix_vol": null,
+      "is_legacy_171": true,
+      "source_status": "structural_missing",
+      "reason": "structural_no_sizhi",
+      "note": "卷117に「與北勝州同城。」のみ記載（独立四至なし）"
+    },
+    {
+      "province": "雲南",
+      "unit": "南甸宣撫司",
+      "vols": [],
+      "appendix_vol": 119,
+      "is_legacy_171": false,
+      "source_status": "partial_no_distance",
+      "reason": "structural_tusi_no_li",
+      "note": "卷119に至先4方位と布政司「二十二程」のみ記載（里数なし）"
+    },
+    {
+      "province": "雲南",
+      "unit": "干崖宣撫司",
+      "vols": [],
+      "appendix_vol": 119,
+      "is_legacy_171": false,
+      "source_status": "partial_no_distance",
+      "reason": "structural_tusi_no_li",
+      "note": "卷119に至先3記述と布政司「二十三程」のみ記載（里数なし）"
+    },
+    {
+      "province": "雲南",
+      "unit": "隴川宣撫司",
+      "vols": [],
+      "appendix_vol": 119,
+      "is_legacy_171": false,
+      "source_status": "partial_no_distance",
+      "reason": "structural_tusi_no_li",
+      "note": "卷119に至先4方位と布政司「六十六程」のみ記載（里数なし）"
+    },
+    {
+      "province": "雲南",
+      "unit": "孟定府",
+      "vols": [],
+      "appendix_vol": 119,
+      "is_legacy_171": true,
+      "source_status": "partial_no_distance",
+      "reason": "structural_tusi_no_li",
+      "note": "卷119（原文：孟定禦夷府）に至先4方位と布政司「一十八程」のみ記載（里数なし）"
+    },
+    {
+      "province": "雲南",
+      "unit": "耿馬安撫司",
+      "vols": [],
+      "appendix_vol": 119,
+      "is_legacy_171": false,
+      "source_status": "structural_missing",
+      "reason": "structural_no_sizhi",
+      "note": "卷119（孟定府附見）に「府北百里。」のみ記載（独立四至なし）"
+    },
+    {
+      "province": "雲南",
+      "unit": "孟艮府",
+      "vols": [],
+      "appendix_vol": 119,
+      "is_legacy_171": true,
+      "source_status": "partial_no_distance",
+      "reason": "structural_tusi_no_li",
+      "note": "卷119（原文：孟艮禦夷府）に至先4方位と布政司「三十八程」のみ記載（里数なし）"
+    },
+    {
+      "province": "雲南",
+      "unit": "孟密宣撫司",
+      "vols": [],
+      "appendix_vol": 119,
+      "is_legacy_171": false,
+      "source_status": "partial_no_distance",
+      "reason": "structural_tusi_no_li",
+      "note": "卷119に至先3方位と布政司「三十三程」のみ記載（里数なし）"
+    },
+    {
+      "province": "貴州",
+      "unit": "普安衛",
+      "vols": [
+        121
+      ],
+      "appendix_vol": null,
+      "is_legacy_171": true,
+      "source_status": "structural_missing",
+      "reason": "structural_no_sizhi",
+      "note": "卷121に「州治西南。洪武二十二年建…領守御所四。」のみ記載（独立四至なし）"
+    },
+    {
+      "province": "貴州",
+      "unit": "五開衛",
+      "vols": [
+        121
+      ],
+      "appendix_vol": null,
+      "is_legacy_171": true,
+      "source_status": "structural_missing",
+      "reason": "structural_no_sizhi",
+      "note": "卷121に「在府治北。洪武十八年建，隸湖廣都司。」のみ記載（独立四至なし）"
+    },
+    {
+      "province": "貴州",
+      "unit": "烏撒衛",
+      "vols": [
+        123
+      ],
+      "appendix_vol": null,
+      "is_legacy_171": false,
+      "source_status": "structural_missing",
+      "reason": "structural_no_sizhi",
+      "note": "卷123に「在烏撒府治南。…今詳見四川烏撒軍民府。」のみ記載（他府参照）"
+    },
+    {
+      "province": "貴州",
+      "unit": "永寧衛",
+      "vols": [
+        123
+      ],
+      "appendix_vol": null,
+      "is_legacy_171": false,
+      "source_status": "structural_missing",
+      "reason": "structural_no_sizhi",
+      "note": "卷123に「在永寧司治西南。…今詳見四川永寧宣慰司。」のみ記載（他司参照）"
+    }
+  ],
+  "count_mismatches": [
+    {
+      "province": "山東",
+      "unit": "東昌府",
+      "note": "縣: 原文記載16 / 抽出15、州: 原文記載2 / 抽出3",
+      "decl_raw": "屬州二，縣十六。",
+      "extracted_xian": 15,
+      "extracted_zhou": 3
+    },
+    {
+      "province": "山東",
+      "unit": "遼東都指揮使司",
+      "note": "州: 原文記載2 / 抽出0",
+      "decl_raw": "屬衛二十五，州二。",
+      "extracted_xian": 0,
+      "extracted_zhou": 0
+    },
+    {
+      "province": "湖廣",
+      "unit": "衡州府",
+      "note": "縣: 原文記載8 / 抽出9",
+      "decl_raw": "屬州一，縣八。",
+      "extracted_xian": 9,
+      "extracted_zhou": 1
+    },
+    {
+      "province": "廣西",
+      "unit": "柳州府",
+      "note": "縣: 原文記載7 / 抽出10",
+      "decl_raw": "屬州二，縣七。",
+      "extracted_xian": 10,
+      "extracted_zhou": 2
+    }
+  ],
+  "capital_flags": [
+    {
+      "province": "南直",
+      "unit": "鎮江府",
+      "which": "to_nanjing",
+      "flag": "他項参照",
+      "raw_clause": "自府治至應天府見上",
+      "note": "原文記載：見上"
+    },
+    {
+      "province": "陝西",
+      "unit": "西安府",
+      "which": "to_nanjing",
+      "flag": "原文缺字",
+      "raw_clause": "至南京□□□□□□里",
+      "note": "Wikisource原文が缺字（□）"
+    },
+    {
+      "province": "陝西",
+      "unit": "岷州衛",
+      "which": "to_nanjing",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "至江南江寧府四十里",
+      "note": "直線距離約1395km に対し原文40里（換算約23km、比0.02）。底本誤記・迂回経路・比定地差異を要確認。"
+    },
+    {
+      "province": "四川",
+      "unit": "成都府",
+      "which": "to_jingshi",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "自府治至京師一萬四百五十里",
+      "note": "直線距離約1517km に対し原文10450里（換算約6019km、比3.97）。底本誤記・迂回経路・比定地差異を要確認。"
+    },
+    {
+      "province": "四川",
+      "unit": "保寧府",
+      "which": "to_jingshi",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "至京師一萬三百里",
+      "note": "直線距離約1320km に対し原文10300里（換算約5933km、比4.50）。底本誤記・迂回経路・比定地差異を要確認。"
+    },
+    {
+      "province": "四川",
+      "unit": "順慶府",
+      "which": "to_jingshi",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "至京師八千八百二十五里",
+      "note": "直線距離約1375km に対し原文8825里（換算約5083km、比3.70）。底本誤記・迂回経路・比定地差異を要確認。"
+    },
+    {
+      "province": "四川",
+      "unit": "潼川州",
+      "which": "to_jingshi",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "至京師一萬二百六十五里",
+      "note": "直線距離約1414km に対し原文10265里（換算約5913km、比4.18）。底本誤記・迂回経路・比定地差異を要確認。"
+    },
+    {
+      "province": "四川",
+      "unit": "眉州",
+      "which": "to_jingshi",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "至京師一萬四百一十里",
+      "note": "直線距離約1582km に対し原文10410里（換算約5996km、比3.79）。底本誤記・迂回経路・比定地差異を要確認。"
+    },
+    {
+      "province": "四川",
+      "unit": "邛州",
+      "which": "to_jingshi",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "至京師一萬五百七十里",
+      "note": "直線距離約1577km に対し原文10570里（換算約6088km、比3.86）。底本誤記・迂回経路・比定地差異を要確認。"
+    },
+    {
+      "province": "四川",
+      "unit": "雅州",
+      "which": "to_jingshi",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "至京師一萬一千二百里",
+      "note": "直線距離約1642km に対し原文11200里（換算約6451km、比3.93）。底本誤記・迂回経路・比定地差異を要確認。"
+    },
+    {
+      "province": "四川",
+      "unit": "龍安府",
+      "which": "to_jingshi",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "至京師一萬二千二百四十里",
+      "note": "直線距離約1350km に対し原文12240里（換算約7050km、比5.22）。底本誤記・迂回経路・比定地差異を要確認。"
+    },
+    {
+      "province": "四川",
+      "unit": "四川行都指揮使司",
+      "which": "to_jingshi",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "至京師一萬一千五百里",
+      "note": "直線距離約1861km に対し原文11500里（換算約6624km、比3.56）。底本誤記・迂回経路・比定地差異を要確認。"
+    },
+    {
+      "province": "湖廣",
+      "unit": "襄陽府",
+      "which": "to_jingshi",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "至京師六千七百六十里",
+      "note": "直線距離約957km に対し原文6760里（換算約3894km、比4.07）。底本誤記・迂回経路・比定地差異を要確認。"
+    },
+    {
+      "province": "湖廣",
+      "unit": "鄖陽府",
+      "which": "to_jingshi",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "至京師七千二百五十里",
+      "note": "直線距離約931km に対し原文7250里（換算約4176km、比4.49）。底本誤記・迂回経路・比定地差異を要確認。"
+    },
+    {
+      "province": "雲南",
+      "unit": "永寧府",
+      "which": "to_jingshi",
+      "flag": "要照合（距離比異常）",
+      "raw_clause": "自府治至京師一萬二千一百里",
+      "note": "直線距離約1978km に対し原文12100里（換算約6970km、比3.52）。底本誤記・迂回経路・比定地差異を要確認。"
+    }
+  ],
+  "needs_verification_seats": [
+    {
+      "province": "北直",
+      "unit": "真定府",
+      "modern_place": "河北省石家莊市正定縣",
+      "shift_note": "明代府治は現・正定古城。現代の石家莊市中心（南西約15km）とは別地点。"
+    },
+    {
+      "province": "北直",
+      "unit": "廣平府",
+      "modern_place": "河北省邯鄲市永年區廣府古城",
+      "shift_note": "明代府治（永年縣）は現・廣府古城。現邯鄲市街および永年新城区（臨洺關）から乖離（旧データ114.49, 36.61は邯鄲寄り）。"
+    },
+    {
+      "province": "北直",
+      "unit": "保安州",
+      "modern_place": "河北省張家口市涿鹿縣（舊保安州城）",
+      "shift_note": "明代保安州治は現・涿鹿縣城。現代の「新保安」鎮（懷來縣）や下花園區と混同注意。"
+    },
+    {
+      "province": "北直",
+      "unit": "萬全都指揮使司",
+      "modern_place": "河北省張家口市宣化區",
+      "shift_note": "明代司治（宣府鎮）は現・宣化古城。現張家口市中心（橋東/橋西區、北西約25km）と乖離（旧データ114.88, 40.84を修正）。"
+    },
+    {
+      "province": "南直",
+      "unit": "淮安府",
+      "modern_place": "江蘇省淮安市淮安區（楚州古城）",
+      "shift_note": "明代府治は現・淮安區（旧楚州・山陽縣城）。現淮安市中心（清江浦區、北西約15km）と乖離。"
+    },
+    {
+      "province": "南直",
+      "unit": "太平府",
+      "modern_place": "安徽省馬鞍山市當塗縣（姑孰城）",
+      "shift_note": "明代府治は現・當塗縣城。現代の馬鞍山市中心（雨山・花山區）から南へ約15km。"
+    },
+    {
+      "province": "南直",
+      "unit": "徽州府",
+      "modern_place": "安徽省黃山市歙縣（徽州古城）",
+      "shift_note": "明代府治は歙縣古城。現黃山市中心（屯溪區）から東へ約25km。"
+    },
+    {
+      "province": "山東",
+      "unit": "遼東都指揮使司",
+      "modern_place": "遼寧省遼陽市（明遼陽城）",
+      "shift_note": "明代遼東都司の治所は遼陽。旧データ(123.43, 41.80)は瀋陽（明瀋陽中衛）を指しており約60km誤配置だったため遼陽へ修正。"
+    },
+    {
+      "province": "河南",
+      "unit": "衛輝府",
+      "modern_place": "河南省新鄉市衛輝市（汲縣古城）",
+      "shift_note": "明代府治は現・衛輝市。旧データ(113.93, 35.40)は新鄉市街寄りへ約12kmズレていたため衛輝市へ修正。"
+    },
+    {
+      "province": "河南",
+      "unit": "汝寧府",
+      "modern_place": "河南省駐馬店市汝南縣",
+      "shift_note": "明代府治は現・汝南縣城。現代の駐馬店市中心（驛城區）から東へ約30km。"
+    },
+    {
+      "province": "陝西",
+      "unit": "慶陽府",
+      "modern_place": "甘肅省慶陽市慶城縣",
+      "shift_note": "明代慶陽府治は現・慶城縣（舊安化縣城）。現代の慶陽市中心（西峰區、南西約35km）と乖離（旧データ107.64, 35.71を慶城縣へ修正）。"
+    },
+    {
+      "province": "陝西",
+      "unit": "臨洮府",
+      "modern_place": "甘肅省定西市臨洮縣（狄道縣城）",
+      "shift_note": "明代臨洮府治（狄道縣）は現・臨洮縣城。旧データ緯度35.55は北へ約19kmズレていたため35.38へ修正。"
+    },
+    {
+      "province": "陝西",
+      "unit": "洮州衛",
+      "modern_place": "甘肅省甘南州臨潭縣（旧洮州新城）",
+      "shift_note": "明代洮州衛は新城（現・臨潭縣新城鎮）と舊城の別あり。要考証。"
+    },
+    {
+      "province": "四川",
+      "unit": "保寧府",
+      "modern_place": "四川省南充市閬中市（閬中古城）",
+      "shift_note": "舊データ(106.08, 31.67)は閬中古城から北東へ約16kmズレていたため閬中古城付近へ修正。"
+    },
+    {
+      "province": "四川",
+      "unit": "夔州府",
+      "modern_place": "重慶市奉節縣（舊永安城・三峽ダム水没）",
+      "shift_note": "明代夔州府治（旧奉節縣城）は三峽ダム建設に伴い水没・高地移転。現代の奉節縣城と約5km乖離。"
+    },
+    {
+      "province": "四川",
+      "unit": "龍安府",
+      "modern_place": "四川省綿陽市平武縣（龍安古城）",
+      "shift_note": "明代龍安府治は平武縣古城（江油・平武の境付近）。旧データ104.68から微修正。"
+    },
+    {
+      "province": "四川",
+      "unit": "馬湖府",
+      "modern_place": "四川省宜賓市屏山縣（舊縣城・向家壩ダム水没）",
+      "shift_note": "舊データ(103.53, 28.43)は屏山県西端・馬邊寄りへ約65km誤配置。明代治所（舊屏山縣城）は向家壩ダムで水没・移転。"
+    },
+    {
+      "province": "四川",
+      "unit": "鎮雄軍民府",
+      "modern_place": "雲南省昭通市鎮雄縣",
+      "shift_note": "羈縻土府（改土歸流の時期により治所変動あり）。"
+    },
+    {
+      "province": "四川",
+      "unit": "烏蒙軍民府",
+      "modern_place": "雲南省昭通市昭陽區",
+      "shift_note": "羈縻土府。現代の昭通市街付近に概略比定。"
+    },
+    {
+      "province": "四川",
+      "unit": "烏撒軍民府",
+      "modern_place": "貴州省畢節市威寧縣",
+      "shift_note": "羈縻土府（明代は烏撒衛と同城）。"
+    },
+    {
+      "province": "四川",
+      "unit": "東川軍民府",
+      "modern_place": "雲南省曲靖市會澤縣",
+      "shift_note": "明代東川府治は現・會澤縣。現代の昆明市東川區（舊湯丹、南西約45km）とは別地点（旧データ103.19, 26.08は東川區寄りの誤配置）。"
+    },
+    {
+      "province": "湖廣",
+      "unit": "承天府",
+      "modern_place": "湖北省荊門市鍾祥市",
+      "shift_note": "明代承天府治は現・鍾祥市（舊安陸州城）。現代の荊門市中心（東寶區）から東へ約45km。"
+    },
+    {
+      "province": "湖廣",
+      "unit": "德安府",
+      "modern_place": "湖北省孝感市安陸市",
+      "shift_note": "明代德安府治は現・安陸市。舊データ(113.93, 31.92)は約75km北（隨州・信陽境）の誤配置だったため安陸市へ修正。"
+    },
+    {
+      "province": "湖廣",
+      "unit": "永州府",
+      "modern_place": "湖南省永州市零陵區",
+      "shift_note": "明代永州府治は零陵古城（旧データ緯度26.42は現代の冷水灘區中心、北へ約22kmズレ）。"
+    },
+    {
+      "province": "湖廣",
+      "unit": "辰州府",
+      "modern_place": "湖南省懷化市沅陵縣",
+      "shift_note": "明代辰州府治は現・沅陵縣城。舊データ経度110.00は西へ約40km誤配置だったため修正。"
+    },
+    {
+      "province": "江西",
+      "unit": "瑞州府",
+      "modern_place": "江西省宜春市高安市",
+      "shift_note": "舊データ緯度28.17は高安市街から南へ約28kmズレていたため修正。"
+    },
+    {
+      "province": "江西",
+      "unit": "南康府",
+      "modern_place": "江西省九江市廬山市（舊星子縣城）",
+      "shift_note": "明代南康府治は鄱陽湖西岸の星子（現・廬山市）。舊データ(115.99, 29.31)から微修正。"
+    },
+    {
+      "province": "江西",
+      "unit": "建昌府",
+      "modern_place": "江西省撫州市南城縣",
+      "shift_note": "舊データ緯度27.98は撫州市街と混同（約46km北）していたため南城縣へ修正。"
+    },
+    {
+      "province": "江西",
+      "unit": "臨江府",
+      "modern_place": "江西省宜春市樟樹市臨江鎮",
+      "shift_note": "明代臨江府治は現・樟樹市臨江鎮（清江縣城）。現樟樹市街（贛江東岸）と対岸で乖離。舊データ緯度27.81は約28km南の誤配置。"
+    },
+    {
+      "province": "浙江",
+      "unit": "嚴州府",
+      "modern_place": "浙江省杭州市建德市梅城鎮",
+      "shift_note": "明代嚴州府治は梅城鎮（建德古城）。現代の建德市中心（新安江街道、舊データ119.28, 29.48）から東へ約22km乖離。"
+    },
+    {
+      "province": "浙江",
+      "unit": "台州府",
+      "modern_place": "浙江省台州市臨海市（台州府城）",
+      "shift_note": "明代台州府治は現・臨海古城。現代の台州市中心（椒江區、舊データ121.42, 28.66）から北西へ約35km乖離。"
+    },
+    {
+      "province": "廣西",
+      "unit": "慶遠府",
+      "modern_place": "廣西河池市宜州區",
+      "shift_note": "舊データ緯度24.69は北へ約22kmズレていたため宜州區（舊慶遠府治）へ修正。"
+    },
+    {
+      "province": "廣西",
+      "unit": "思恩軍民府",
+      "modern_place": "廣西南寧市武鳴區府城鎮（明嘉靖遷治）",
+      "shift_note": "明代に治所が遷治（舊治は馬山縣喬利郷、嘉靖7年より武鳴縣荒田＝現・府城鎮へ移転）。要考証（旧データ108.17, 23.73は舊治付近）。"
+    },
+    {
+      "province": "廣西",
+      "unit": "鎮安府",
+      "modern_place": "廣西百色市德保縣（舊鎮安土府）",
+      "shift_note": "羈縻土府（明末清初に治所変動あり）。旧データ(106.42, 23.12)は南へ約30kmズレていたため德保付近へ修正・要考証。"
+    },
+    {
+      "province": "廣西",
+      "unit": "思明府",
+      "modern_place": "廣西崇左市寧明縣（明江鎮）",
+      "shift_note": "羈縻土府。舊データ(106.73, 22.13)は西へ約35kmズレていたため明江鎮へ修正・要考証。"
+    },
+    {
+      "province": "廣西",
+      "unit": "田州",
+      "modern_place": "廣西百色市田陽區（舊田州古城）",
+      "shift_note": "羈縻土州（明代に改土歸流・遷治の経緯あり）。"
+    },
+    {
+      "province": "雲南",
+      "unit": "臨安府",
+      "modern_place": "雲南省紅河州建水縣（建水古城）",
+      "shift_note": "舊データ(102.55, 23.73)は石屏寄りへ約30km西にズレていたため建水古城へ修正。"
+    },
+    {
+      "province": "雲南",
+      "unit": "廣西府",
+      "modern_place": "雲南省紅河州瀘西縣",
+      "shift_note": "明代廣西府治は現・瀘西縣（清代に師宗方面へ変遷あり）。旧データ緯度24.44から微修正。"
+    },
+    {
+      "province": "雲南",
+      "unit": "景東府",
+      "modern_place": "雲南省普洱市景東彝族自治縣",
+      "shift_note": "羈縻土府。"
+    },
+    {
+      "province": "雲南",
+      "unit": "鎮沅府",
+      "modern_place": "雲南省普洱市鎮沅縣（按板鎮方面）",
+      "shift_note": "羈縻土府（清代に治所を恩樂へ移転）。要考証。"
+    },
+    {
+      "province": "雲南",
+      "unit": "大理府",
+      "modern_place": "雲南省大理市大理古城",
+      "shift_note": "明代大理府治は大理古城。現代の下關市區（舊データ100.27, 25.61）から北西へ約14km乖離。"
+    },
+    {
+      "province": "雲南",
+      "unit": "永寧府",
+      "modern_place": "雲南省麗江市寧蒗縣永寧鎮（瀘沽湖畔）",
+      "shift_note": "舊データ(100.85, 26.15)は永勝縣付近（南へ約180km！）の重大な誤配置。明代永寧府は現・永寧鎮付近。"
+    },
+    {
+      "province": "雲南",
+      "unit": "瀾滄衛軍民指揮使司",
+      "modern_place": "雲南省麗江市永勝縣（北勝州同城）",
+      "shift_note": "明代瀾滄衛は北勝州と同城。舊データ(99.98, 26.55)は約75km西の誤配置。"
+    },
+    {
+      "province": "雲南",
+      "unit": "南甸宣撫司",
+      "modern_place": "未確認",
+      "shift_note": "座標データ未登録（推測配置を禁止）"
+    },
+    {
+      "province": "雲南",
+      "unit": "干崖宣撫司",
+      "modern_place": "未確認",
+      "shift_note": "座標データ未登録（推測配置を禁止）"
+    },
+    {
+      "province": "雲南",
+      "unit": "隴川宣撫司",
+      "modern_place": "未確認",
+      "shift_note": "座標データ未登録（推測配置を禁止）"
+    },
+    {
+      "province": "雲南",
+      "unit": "孟定府",
+      "modern_place": "未確認",
+      "shift_note": "座標データ未登録（推測配置を禁止）"
+    },
+    {
+      "province": "雲南",
+      "unit": "耿馬安撫司",
+      "modern_place": "未確認",
+      "shift_note": "座標データ未登録（推測配置を禁止）"
+    },
+    {
+      "province": "雲南",
+      "unit": "孟艮府",
+      "modern_place": "未確認",
+      "shift_note": "座標データ未登録（推測配置を禁止）"
+    },
+    {
+      "province": "雲南",
+      "unit": "孟密宣撫司",
+      "modern_place": "未確認",
+      "shift_note": "座標データ未登録（推測配置を禁止）"
+    },
+    {
+      "province": "貴州",
+      "unit": "思州府",
+      "modern_place": "貴州省黔東南州岑鞏縣",
+      "shift_note": "明代思州府治は現・岑鞏縣城（旧データ108.79, 27.34は北へ約19kmズレていたため修正）。"
+    },
+    {
+      "province": "貴州",
+      "unit": "普安衛",
+      "modern_place": "貴州省黔西南州普安縣（盤州城関付近）",
+      "shift_note": "明代普安衛は普安州と同城（現・盤州市城関鎮付近か要考証）。"
+    },
+    {
+      "province": "貴州",
+      "unit": "普定軍民衛",
+      "modern_place": "貴州省安順市西秀區（安順府同城）",
+      "shift_note": "明代普定衛は安順府と同城（現代の普定縣城とは別地点）。"
+    },
+    {
+      "province": "貴州",
+      "unit": "安莊衛",
+      "modern_place": "貴州省安順市鎮寧縣（舊安莊衛城）",
+      "shift_note": "舊データ(105.66, 25.93)を鎮寧付近へ微修正。要考証。"
+    },
+    {
+      "province": "貴州",
+      "unit": "赤水衛",
+      "modern_place": "四川省瀘州市敘永縣赤水鎮",
+      "shift_note": "明代赤水衛は現・敘永縣赤水鎮（舊データ105.05, 27.90は約55km北西の誤配置）。現代の赤水市とも別地点。"
+    }
+  ],
+  "missing_directions_breakdown": {
+    "total": 12,
+    "legacy_5": [
+      {
+        "province": "雲南",
+        "unit": "瀾滄衛軍民指揮使司",
+        "vol": 117,
+        "appendix_vol": null,
+        "source_status": "structural_missing",
+        "missing_sizhi_reason": "structural_no_sizhi",
+        "note": "卷117に「與北勝州同城。」のみ記載（独立四至なし）"
+      },
+      {
+        "province": "雲南",
+        "unit": "孟定府",
+        "vol": null,
+        "appendix_vol": 119,
+        "source_status": "partial_no_distance",
+        "missing_sizhi_reason": "structural_tusi_no_li",
+        "note": "卷119（原文：孟定禦夷府）に至先4方位と布政司「一十八程」のみ記載（里数なし）"
+      },
+      {
+        "province": "雲南",
+        "unit": "孟艮府",
+        "vol": null,
+        "appendix_vol": 119,
+        "source_status": "partial_no_distance",
+        "missing_sizhi_reason": "structural_tusi_no_li",
+        "note": "卷119（原文：孟艮禦夷府）に至先4方位と布政司「三十八程」のみ記載（里数なし）"
+      },
+      {
+        "province": "貴州",
+        "unit": "普安衛",
+        "vol": 121,
+        "appendix_vol": null,
+        "source_status": "structural_missing",
+        "missing_sizhi_reason": "structural_no_sizhi",
+        "note": "卷121に「州治西南。洪武二十二年建…領守御所四。」のみ記載（独立四至なし）"
+      },
+      {
+        "province": "貴州",
+        "unit": "五開衛",
+        "vol": 121,
+        "appendix_vol": null,
+        "source_status": "structural_missing",
+        "missing_sizhi_reason": "structural_no_sizhi",
+        "note": "卷121に「在府治北。洪武十八年建，隸湖廣都司。」のみ記載（独立四至なし）"
+      }
+    ],
+    "legacy_5_count": 5,
+    "restored_7": [
+      {
+        "province": "雲南",
+        "unit": "南甸宣撫司",
+        "vol": null,
+        "appendix_vol": 119,
+        "source_status": "partial_no_distance",
+        "missing_sizhi_reason": "structural_tusi_no_li",
+        "note": "卷119に至先4方位と布政司「二十二程」のみ記載（里数なし）"
+      },
+      {
+        "province": "雲南",
+        "unit": "干崖宣撫司",
+        "vol": null,
+        "appendix_vol": 119,
+        "source_status": "partial_no_distance",
+        "missing_sizhi_reason": "structural_tusi_no_li",
+        "note": "卷119に至先3記述と布政司「二十三程」のみ記載（里数なし）"
+      },
+      {
+        "province": "雲南",
+        "unit": "隴川宣撫司",
+        "vol": null,
+        "appendix_vol": 119,
+        "source_status": "partial_no_distance",
+        "missing_sizhi_reason": "structural_tusi_no_li",
+        "note": "卷119に至先4方位と布政司「六十六程」のみ記載（里数なし）"
+      },
+      {
+        "province": "雲南",
+        "unit": "耿馬安撫司",
+        "vol": null,
+        "appendix_vol": 119,
+        "source_status": "structural_missing",
+        "missing_sizhi_reason": "structural_no_sizhi",
+        "note": "卷119（孟定府附見）に「府北百里。」のみ記載（独立四至なし）"
+      },
+      {
+        "province": "雲南",
+        "unit": "孟密宣撫司",
+        "vol": null,
+        "appendix_vol": 119,
+        "source_status": "partial_no_distance",
+        "missing_sizhi_reason": "structural_tusi_no_li",
+        "note": "卷119に至先3方位と布政司「三十三程」のみ記載（里数なし）"
+      },
+      {
+        "province": "貴州",
+        "unit": "烏撒衛",
+        "vol": 123,
+        "appendix_vol": null,
+        "source_status": "structural_missing",
+        "missing_sizhi_reason": "structural_no_sizhi",
+        "note": "卷123に「在烏撒府治南。…今詳見四川烏撒軍民府。」のみ記載（他府参照）"
+      },
+      {
+        "province": "貴州",
+        "unit": "永寧衛",
+        "vol": 123,
+        "appendix_vol": null,
+        "source_status": "structural_missing",
+        "missing_sizhi_reason": "structural_no_sizhi",
+        "note": "卷123に「在永寧司治西南。…今詳見四川永寧宣慰司。」のみ記載（他司参照）"
+      }
+    ],
+    "restored_7_count": 7,
+    "reason_structural": {
+      "count": 12,
+      "no_sizhi_same_city_or_ref_count": 6,
+      "no_sizhi_same_city_or_ref": [
+        "雲南/瀾滄衛軍民指揮使司",
+        "雲南/耿馬安撫司",
+        "貴州/普安衛",
+        "貴州/五開衛",
+        "貴州/烏撒衛",
+        "貴州/永寧衛"
+      ],
+      "tusi_boundary_no_li_count": 6,
+      "tusi_boundary_no_li": [
+        "雲南/南甸宣撫司",
+        "雲南/干崖宣撫司",
+        "雲南/隴川宣撫司",
+        "雲南/孟定府",
+        "雲南/孟艮府",
+        "雲南/孟密宣撫司"
+      ]
+    },
+    "reason_parser_review": {
+      "count": 0,
+      "units": []
+    },
+    "core_vol_vs_sizhi_diff": {
+      "core_vol_count": 206,
+      "sizhi_verified_count": 201,
+      "diff_count": 5,
+      "units": [
+        {
+          "province": "雲南",
+          "unit": "瀾滄衛軍民指揮使司",
+          "vol": 117,
+          "source_status": "structural_missing",
+          "note": "卷117に「與北勝州同城。」のみ記載（独立四至なし）"
+        },
+        {
+          "province": "貴州",
+          "unit": "普安衛",
+          "vol": 121,
+          "source_status": "structural_missing",
+          "note": "卷121に「州治西南。洪武二十二年建…領守御所四。」のみ記載（独立四至なし）"
+        },
+        {
+          "province": "貴州",
+          "unit": "五開衛",
+          "vol": 121,
+          "source_status": "structural_missing",
+          "note": "卷121に「在府治北。洪武十八年建，隸湖廣都司。」のみ記載（独立四至なし）"
+        },
+        {
+          "province": "貴州",
+          "unit": "烏撒衛",
+          "vol": 123,
+          "source_status": "structural_missing",
+          "note": "卷123に「在烏撒府治南。…今詳見四川烏撒軍民府。」のみ記載（他府参照）"
+        },
+        {
+          "province": "貴州",
+          "unit": "永寧衛",
+          "vol": 123,
+          "source_status": "structural_missing",
+          "note": "卷123に「在永寧司治西南。…今詳見四川永寧宣慰司。」のみ記載（他司参照）"
+        }
+      ]
+    },
+    "overlap_with_unverified_coords": {
+      "unverified_coords_count": 7,
+      "intersection_count": 7,
+      "intersection_units": [
+        "雲南/南甸宣撫司",
+        "雲南/孟定府",
+        "雲南/孟密宣撫司",
+        "雲南/孟艮府",
+        "雲南/干崖宣撫司",
+        "雲南/耿馬安撫司",
+        "雲南/隴川宣撫司"
+      ],
+      "missing_sizhi_only_count": 5,
+      "missing_sizhi_only_units": [
+        "貴州/五開衛",
+        "貴州/普安衛",
+        "貴州/永寧衛",
+        "貴州/烏撒衛",
+        "雲南/瀾滄衛軍民指揮使司"
+      ],
+      "unverified_coords_only_count": 0,
+      "unverified_coords_only_units": []
+    }
+  }
+}

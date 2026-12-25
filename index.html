@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>讀史方輿紀要 · 明代天下輿図（方輿紀要十五部・府州・四至沿革GIS）</title>
+  <meta name="description" content="清・顧祖禹撰『讀史方輿紀要』のWikisource原文と1対1照合して再検証・構造化した歴史地理情報システム。方輿紀要十五部の府州・直隸州・屬州・屬縣・衛所・羈縻、四至八到・京師里程・座標信頼度・仮ポリゴン区分を明示。" />
+  <meta name="theme-color" content="#f3eee4" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=20261225b" />
+</head>
+<body>
+  <div id="atlas-shell">
+    <header id="nav-bar">
+      <div class="brand-group">
+        <a href="../史書.html" class="back-to-portal-btn" title="中国史書ポータルへ戻る">
+          <span>← 史書ポータル</span>
+        </a>
+        <h1 id="site-heading">
+          <a class="home-link" href="./" title="全体表示にリセット">
+            <span class="seal-mark">讀史方輿紀要</span>
+            <span class="subtitle-mark">明代天下輿図（方輿紀要十五部）</span>
+          </a>
+        </h1>
+      </div>
+
+      <!-- 検索バーをヘッダー内へ移設し、地図上ポップアップ・ラベルとの衝突を構造的に解消 -->
+      <div id="map-search-box" role="search" aria-label="府州・屬州・縣・衛所を検索">
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.7 10.7L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input id="inp-map-search" type="search" autocomplete="off" placeholder="府州・州・縣・衛所を検索（例: 真定, 開封, 宣府）" />
+        </div>
+        <ul id="map-search-results" class="search-results-list is-hidden" role="listbox"></ul>
+      </div>
+
+      <div class="control-strip" role="toolbar">
+        <div class="font-scale-widget" title="地図文字サイズ調整">
+          <button type="button" id="act-font-dec" class="font-step-btn" aria-label="文字を小さく">A-</button>
+          <input type="range" id="inp-font-scale" min="60" max="170" step="5" value="90" aria-label="文字サイズ調整" />
+          <button type="button" id="act-font-inc" class="font-step-btn" aria-label="文字を大きく">A+</button>
+          <span id="lbl-font-scale" class="font-scale-pct">90%</span>
+        </div>
+        <span class="toolbar-divider"></span>
+        <button id="act-data-modal" class="action-btn subtle" type="button" title="収録データ・検証結果・出典レイヤー">
+          <svg class="btn-svg" viewBox="0 0 16 16" width="13" height="13"><path d="M2.5 13.5h11M8 2v8.5M4.8 7.5L8 10.7l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>出典・検証</span>
+        </button>
+        <a href="https://zh.wikisource.org/wiki/讀史方輿紀要" target="_blank" rel="noopener noreferrer" class="action-btn subtle action-link" title="Wikisource 原文">
+          <span>Wikisource ↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="workspace-body">
+      <div id="viewport-frame">
+        <div id="svg-stage-wrap">
+          <svg id="atlas-svg" viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="讀史方輿紀要 明代天下輿図">
+            <defs>
+              <linearGradient id="terrain-fade-h" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" class="terrain-edge-stop" />
+                <stop offset="4.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="94.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="100%" class="terrain-edge-stop" />
+              </linearGradient>
+              <linearGradient id="terrain-fade-v" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" class="terrain-edge-stop" />
+                <stop offset="4.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="94.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="100%" class="terrain-edge-stop" />
+              </linearGradient>
+            </defs>
+            <rect id="ocean" class="ocean-bg" x="-2000" y="-2000" width="6000" height="6000" />
+            <g id="camera-rig">
+              <g id="grp-terrain">
+                <image id="terrain-relief-img" href="assets/terrain_relief.webp" x="-80" y="-40" width="1160" height="740" preserveAspectRatio="none" class="terrain-img" />
+                <rect x="-80" y="-40" width="1160" height="740" fill="url(#terrain-fade-h)" />
+                <rect x="-80" y="-40" width="1160" height="740" fill="url(#terrain-fade-v)" />
+              </g>
+              <g id="grp-modern"></g>
+              <g id="grp-chgis"></g>
+              <g id="grp-rivers"></g>
+              <g id="grp-lakes"></g>
+              <g id="grp-fangyu"></g>
+              <g id="grp-sizhi-poly"></g>
+              <g id="grp-hydro-labels"></g>
+              <g id="grp-counties"></g>
+              <g id="grp-sizhi-vec"></g>
+              <g id="grp-fus"></g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 左上集計チップ（実データから動的生成） -->
+        <div id="cfg-dock" class="cfg-dock">
+          <span class="cfg-chip" id="chip-total-parts">方輿紀要十五部</span>
+          <span class="cfg-chip" id="chip-total-units">読込中…</span>
+          <span class="cfg-chip" id="chip-total-xian">読込中…</span>
+          <span class="cfg-chip chip-warn" id="chip-total-verif">要考証</span>
+        </div>
+
+        <!-- 出典レイヤー切替パネル -->
+        <div id="layer-panel" class="layer-panel">
+          <button type="button" id="btn-toggle-layers" class="layer-toggle-btn" aria-expanded="false">
+            <span>出典レイヤー</span>
+            <span class="layer-chevron">▾</span>
+          </button>
+          <div id="layer-panel-body" class="layer-panel-body is-hidden">
+            <label class="layer-item">
+              <input type="checkbox" id="chk-layer-terrain" checked />
+              <div>
+                <div class="layer-name">地形陰影</div>
+                <div class="layer-src" id="lsrc-terrain"></div>
+              </div>
+            </label>
+            <label class="layer-item">
+              <input type="checkbox" id="chk-layer-modern" checked />
+              <div>
+                <div class="layer-name">現代省界（参考背景）</div>
+                <div class="layer-src" id="lsrc-modern"></div>
+              </div>
+            </label>
+            <label class="layer-item">
+              <input type="checkbox" id="chk-layer-hydro" checked />
+              <div>
+                <div class="layer-name">明代水系・山川ラベル</div>
+                <div class="layer-src" id="lsrc-hydro"></div>
+              </div>
+            </label>
+            <label class="layer-item">
+              <input type="checkbox" id="chk-layer-sizhi-vec" checked />
+              <div>
+                <div class="layer-name">原文四至ベクトル（方位線・里程）</div>
+                <div class="layer-src">原文の点・方位・里数を忠実表示（実線＝収録治所へ連結／破線＝方位角投影）</div>
+              </div>
+            </label>
+            <div class="layer-item layer-item-block">
+              <label class="layer-item-check-row">
+                <input type="checkbox" id="chk-layer-chgis" checked />
+                <div>
+                  <div class="layer-name">明代両京十三省 概略境界（オープンライセンス）</div>
+                  <div class="layer-src" id="lsrc-chgis">読込済：15件（明代両京十三省・Wikimedia Commons「China Ming-Dynastie zh-Hant」Furfur作・CC BY-SA 4.0）</div>
+                </div>
+              </label>
+              <div class="layer-upload-row">
+                <label class="layer-file-btn" for="inp-chgis-file">ローカルGeoJSONで上書き</label>
+                <input type="file" id="inp-chgis-file" accept=".geojson,.json" class="is-hidden" />
+                <button type="button" id="btn-clear-chgis" class="layer-clear-btn is-hidden">既定に戻す</button>
+              </div>
+            </div>
+            <label class="layer-item">
+              <input type="checkbox" id="chk-layer-fangyu" />
+              <div>
+                <div class="layer-name">部仮領域（凸包網目・参考）</div>
+                <div class="layer-src">収録治所座標からの自動生成・非外部史料（デフォルトOFF）</div>
+              </div>
+            </label>
+            <label class="layer-item">
+              <input type="checkbox" id="chk-layer-sizhi" />
+              <div>
+                <div class="layer-name">選択府州の四至仮ポリゴン（参考）</div>
+                <div class="layer-src">原文四至里程からの自動生成（1明里≈0.576km・デフォルトOFF）</div>
+              </div>
+            </label>
+            <label class="layer-item">
+              <input type="checkbox" id="chk-layer-verif" checked />
+              <div>
+                <div class="layer-name">要考証治所ハイライト</div>
+                <div class="layer-src">現代市中心と乖離・遷治・水没等を◈で表示</div>
+              </div>
+            </label>
+            <label class="layer-item">
+              <input type="checkbox" id="chk-layer-counties" />
+              <div>
+                <div class="layer-name">属県ポイント（明代1,171属県）</div>
+                <div class="layer-src" id="lsrc-counties">OFF・ON時に拡大2.5×以上で表示（州配下299県含む）</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 左下ドック：凡例と操作ガイドを縦積み統合（重複解消） -->
+        <div id="canvas-bl-dock">
+          <div id="map-keybox">
+            <span class="key-item"><i class="key-dot"></i>現代比定地（概略）</span>
+            <span class="key-item"><i class="key-diamond"></i>要考証治所</span>
+            <span class="key-item"><i class="key-vec"></i>原文四至ベクトル</span>
+            <span class="key-item" id="key-chgis-item"><i class="key-chgis"></i>明代両京十三省 概略境界（CC BY-SA 4.0）</span>
+            <span class="key-item is-hidden" id="key-county-item"><i class="key-county"></i>属県（照合済／◇要考証）</span>
+            <span class="key-item"><i class="key-river"></i>明代水系（1600年基準）</span>
+          </div>
+          <div id="gesture-guide">ドラッグで移動 ／ ホイールで拡大縮小 ／ 府州クリックで四至・管轄・Wikisource原文</div>
+        </div>
+
+        <div id="canvas-br-dock">
+          <div class="zoom-btn-row">
+            <button id="act-zoom-in" class="canvas-reset-btn" type="button" title="拡大">＋</button>
+            <button id="act-zoom-out" class="canvas-reset-btn" type="button" title="縮小">－</button>
+            <button id="act-reset-camera" class="canvas-reset-btn" type="button" title="全体表示にリセット">⤢ 全体表示</button>
+          </div>
+          <div class="scale-bar-box" id="scale-bar-label">1明里 ≈ 0.576 km（参考換算）</div>
+        </div>
+
+        <!-- 選択中府州考証ポップアップ（選択点の反対側へ自動配置／サイドバー固定可） -->
+        <div id="fu-card" class="is-hidden" role="dialog" aria-label="府州考証詳細">
+          <div class="fu-card-header">
+            <div class="fu-card-head-text">
+              <div class="fu-card-kicker" id="fu-card-kicker"></div>
+              <div class="fu-card-title-row">
+                <span class="fu-card-title" id="fu-card-title"></span>
+                <span class="unit-type-badge" id="fu-card-type"></span>
+              </div>
+            </div>
+            <div class="fu-card-actions">
+              <button id="act-dock-card" class="card-dock-btn" type="button" title="サイドバー内に固定表示">右欄へ</button>
+              <button id="act-close-card" class="icon-close" type="button" title="閉じる">✕</button>
+            </div>
+          </div>
+          <div class="fu-card-body" id="fu-card-body"></div>
+        </div>
+      </div>
+
+      <aside id="chronicle-pane" aria-label="方輿紀要詳細">
+        <div class="dynasty-banner">
+          <div class="dynasty-title-row">
+            <h2 id="dynasty-title"></h2>
+            <span id="dynasty-span" class="span-label"></span>
+          </div>
+          <div class="seat-row">
+            <span class="seat-tag" id="txt-seat-label">方輿</span>
+            <span id="dynasty-seat"></span>
+          </div>
+        </div>
+        <p id="dynasty-summary" class="dynasty-desc"></p>
+
+        <!-- サイドバー固定モード時に府州考証詳細を表示するスロット -->
+        <div id="sidebar-fu-slot" class="is-hidden"></div>
+
+        <div class="milestone-section">
+          <h3>所屬府州・直隸州・鎮衛一覧</h3>
+          <div id="fu-list-container"></div>
+        </div>
+        <div class="disclaimer-box" id="sidebar-disclaimer">
+          ※本図は維基文庫（Wikisource）所収『讀史方輿紀要』の目次・封域巻・各詳細巻と1対1照合して構築しています。推測や穴埋めは行わず、照合できない項目は「未確認」と表示します。座標は現代比定地（概略）であり、部領域および四至ポリゴンは自動生成の仮ポリゴン（非外部史料）です。
+        </div>
+      </aside>
+    </main>
+
+    <footer id="scrubber-dock" aria-label="方輿紀要ナビゲーション">
+      <div class="prov-dock-list" id="prov-dock-list"></div>
+      <div class="prov-step-controls">
+        <button id="act-prov-prev" class="step-nav-btn" title="前の方輿紀要へ">‹</button>
+        <span class="unit-label" id="lbl-active-prov"></span>
+        <button id="act-prov-next" class="step-nav-btn" title="次の方輿紀要へ">›</button>
+      </div>
+    </footer>
+    <div id="public-notice-bar" role="note" aria-label="出典・免責注記"></div>
+  </div>
+
+  <!-- 出典・検証モーダル -->
+  <div id="data-modal" class="modal-backdrop is-hidden" role="dialog" aria-label="収録データと出典・検証サマリー">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>『讀史方輿紀要』GIS 出典・検証サマリー</h2>
+        <button id="act-close-modal" class="icon-close" type="button">✕</button>
+      </div>
+      <div class="modal-body" id="data-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/china_geo_data.js?v=20261225a"></script>
+  <script src="js/chgis_ming_layer.js?v=20261225a"></script>
+  <script src="js/readshi_data.js?v=20261225a"></script>
+  <script src="js/county_points_data.js?v=20261225a"></script>
+  <script src="js/app.js?v=20261225b"></script>
+</body>
+</html>

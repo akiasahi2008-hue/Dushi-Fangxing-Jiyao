@@ -1,0 +1,477 @@
+{
+  "meta": {
+    "total": 1171,
+    "under_zhou_count": 299,
+    "direct_fu_count": 872,
+    "fuguo_count": 148,
+    "placed_count": 1018,
+    "coords_verified": 738,
+    "needs_verification": 433,
+    "unverified_null": 153,
+    "rejected_spatial_count": 47,
+    "min_zoom_default": 2.5,
+    "label_zoom_default": 4.0,
+    "built_at": "2026-12-25T04:23:56.105390+00:00",
+    "source": "Wikidata (CC0 1.0) / zh.wikipedia (CC BY-SA 4.0) ＋ Wikisource『讀史方輿紀要』方位距離照合",
+    "note": "全属県は現代比定地（概略）。親府から260km超の同名異県は棄却し、未比定県はnullとして非表示。"
+  },
+  "unverified_null_samples": [
+    {
+      "province": "北直",
+      "fu": "順天府",
+      "parent_zhou": null,
+      "name": "東安縣",
+      "note": "同名候補4件が親府から260km超のため棄却（推測配置なし）"
+    },
+    {
+      "province": "北直",
+      "fu": "大名府",
+      "parent_zhou": null,
+      "name": "濬縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "南直",
+      "fu": "鳳陽府",
+      "parent_zhou": null,
+      "name": "虹縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "南直",
+      "fu": "鳳陽府",
+      "parent_zhou": "壽州",
+      "name": "霍丘縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "南直",
+      "fu": "淮安府",
+      "parent_zhou": null,
+      "name": "安東縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "南直",
+      "fu": "淮安府",
+      "parent_zhou": null,
+      "name": "桃源縣",
+      "note": "同名候補5件が親府から260km超のため棄却（推測配置なし）"
+    },
+    {
+      "province": "南直",
+      "fu": "揚州府",
+      "parent_zhou": null,
+      "name": "儀真縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "南直",
+      "fu": "揚州府",
+      "parent_zhou": "泰州",
+      "name": "如臯縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "南直",
+      "fu": "廬州府",
+      "parent_zhou": "無爲州",
+      "name": "巢縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "南直",
+      "fu": "池州府",
+      "parent_zhou": null,
+      "name": "石埭縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "南直",
+      "fu": "寧國府",
+      "parent_zhou": null,
+      "name": "太平縣",
+      "note": "同名候補51件が親府から260km超のため棄却（推測配置なし）"
+    },
+    {
+      "province": "山東",
+      "fu": "濟南府",
+      "parent_zhou": null,
+      "name": "齊東縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "山東",
+      "fu": "濟南府",
+      "parent_zhou": "武定州",
+      "name": "海豐縣",
+      "note": "同名候補1件が親府から260km超のため棄却（推測配置なし）"
+    },
+    {
+      "province": "山東",
+      "fu": "濟南府",
+      "parent_zhou": "濱州",
+      "name": "蒲台縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "山東",
+      "fu": "兗州府",
+      "parent_zhou": null,
+      "name": "鄒縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "山東",
+      "fu": "兗州府",
+      "parent_zhou": null,
+      "name": "滕縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "山東",
+      "fu": "兗州府",
+      "parent_zhou": null,
+      "name": "城武縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "山東",
+      "fu": "東昌府",
+      "parent_zhou": "高唐州",
+      "name": "恩縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "山東",
+      "fu": "青州府",
+      "parent_zhou": null,
+      "name": "高苑縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "山東",
+      "fu": "青州府",
+      "parent_zhou": null,
+      "name": "樂安縣",
+      "note": "同名候補5件が親府から260km超のため棄却（推測配置なし）"
+    },
+    {
+      "province": "山東",
+      "fu": "萊州府",
+      "parent_zhou": "平度州",
+      "name": "濰縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "山西",
+      "fu": "太原府",
+      "parent_zhou": "代州",
+      "name": "崞縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "山西",
+      "fu": "平陽府",
+      "parent_zhou": null,
+      "name": "太平縣",
+      "note": "同名候補51件が親府から260km超のため棄却（推測配置なし）"
+    },
+    {
+      "province": "山西",
+      "fu": "平陽府",
+      "parent_zhou": "蒲州",
+      "name": "萬泉縣",
+      "note": "同名候補2件が親府から260km超のため棄却（推測配置なし）"
+    },
+    {
+      "province": "山西",
+      "fu": "平陽府",
+      "parent_zhou": "解州",
+      "name": "安邑縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "山西",
+      "fu": "大同府",
+      "parent_zhou": "朔州",
+      "name": "馬邑縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "山西",
+      "fu": "大同府",
+      "parent_zhou": "蔚州",
+      "name": "廣昌縣",
+      "note": "同名候補1件が親府から260km超のため棄却（推測配置なし）"
+    },
+    {
+      "province": "河南",
+      "fu": "開封府",
+      "parent_zhou": null,
+      "name": "陽武縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "河南",
+      "fu": "開封府",
+      "parent_zhou": null,
+      "name": "蘭陽縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "河南",
+      "fu": "開封府",
+      "parent_zhou": "禹州",
+      "name": "密縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "河南",
+      "fu": "開封府",
+      "parent_zhou": "鄭州",
+      "name": "滎澤縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "河南",
+      "fu": "開封府",
+      "parent_zhou": "鄭州",
+      "name": "河陰縣",
+      "note": "同名候補2件が親府から260km超のため棄却（推測配置なし）"
+    },
+    {
+      "province": "河南",
+      "fu": "河南府",
+      "parent_zhou": null,
+      "name": "鞏縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "河南",
+      "fu": "河南府",
+      "parent_zhou": null,
+      "name": "永寧縣",
+      "note": "同名候補13件が親府から260km超のため棄却（推測配置なし）"
+    },
+    {
+      "province": "河南",
+      "fu": "河南府",
+      "parent_zhou": "陝州",
+      "name": "閿鄉縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "河南",
+      "fu": "懷慶府",
+      "parent_zhou": null,
+      "name": "孟縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "河南",
+      "fu": "衛輝府",
+      "parent_zhou": null,
+      "name": "胙城縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "河南",
+      "fu": "衛輝府",
+      "parent_zhou": null,
+      "name": "輝縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "河南",
+      "fu": "彰德府",
+      "parent_zhou": null,
+      "name": "林縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    },
+    {
+      "province": "河南",
+      "fu": "汝寧府",
+      "parent_zhou": null,
+      "name": "真陽縣",
+      "note": "Wikidata/Wikipediaに該当座標なし（未確認）"
+    }
+  ],
+  "needs_verification_placed_samples": [
+    {
+      "province": "北直",
+      "fu": "順天府",
+      "name": "良鄉縣",
+      "modern_label": "良鄉鎮",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "順天府",
+      "name": "三河縣",
+      "modern_label": "三河市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "順天府",
+      "name": "漷縣",
+      "modern_label": "漷縣鎮",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "順天府",
+      "name": "保定縣",
+      "modern_label": "保定市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "順天府",
+      "name": "遵化縣",
+      "modern_label": "遵化縣",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "保定府",
+      "name": "安肅縣",
+      "modern_label": "安肅鎮",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "保定府",
+      "name": "新城縣",
+      "modern_label": "高碑店市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "保定府",
+      "name": "束鹿縣",
+      "modern_label": "辛集市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "河間府",
+      "name": "任丘縣",
+      "modern_label": "任丘市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "河間府",
+      "name": "交河縣",
+      "modern_label": "交河鎮",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "河間府",
+      "name": "興濟縣",
+      "modern_label": "興濟鎮",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "真定府",
+      "name": "真定縣",
+      "modern_label": "河北省石家莊市正定縣",
+      "note": "明代府治は現・正定古城。現代の石家莊市中心（南西約15km）とは別地点。"
+    },
+    {
+      "province": "北直",
+      "fu": "真定府",
+      "name": "獲鹿縣",
+      "modern_label": "獲鹿鎮",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "真定府",
+      "name": "新樂縣",
+      "modern_label": "新樂市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "真定府",
+      "name": "南宮縣",
+      "modern_label": "南宮市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "真定府",
+      "name": "衡水縣",
+      "modern_label": "衡水市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "順德府",
+      "name": "沙河縣",
+      "modern_label": "沙河市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "廣平府",
+      "name": "永年縣",
+      "modern_label": "河北省邯鄲市永年區廣府古城",
+      "note": "明代府治（永年縣）は現・廣府古城。現邯鄲市街および永年新城区（臨洺關）から乖離（旧データ114.49, 36.61は邯鄲寄り）。"
+    },
+    {
+      "province": "北直",
+      "fu": "廣平府",
+      "name": "邯鄲縣",
+      "modern_label": "邯鄲市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "大名府",
+      "name": "長垣縣",
+      "modern_label": "長垣市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "永平府",
+      "name": "遷安縣",
+      "modern_label": "遷安市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "北直",
+      "fu": "延慶州",
+      "name": "永寧縣",
+      "modern_label": "永寧鎮",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "南直",
+      "fu": "應天府",
+      "name": "句容縣",
+      "modern_label": "句容市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "南直",
+      "fu": "應天府",
+      "name": "溧陽縣",
+      "modern_label": "溧陽市",
+      "note": "補完ソース由来（鎮・Wikipedia等）"
+    },
+    {
+      "province": "南直",
+      "fu": "鳳陽府",
+      "name": "臨淮縣",
+      "modern_label": "臨淮鎮",
+      "note": "補完ソース由来（鎮・Wikipedia等）；原文里程（20里）と直線比0.13"
+    }
+  ]
+}
