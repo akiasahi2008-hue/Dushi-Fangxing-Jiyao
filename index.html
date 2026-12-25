@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261226f" />
+  <link rel="stylesheet" href="css/style.css?v=20261226g" />
 </head>
 <body>
   <div id="atlas-shell">
@@ -105,6 +105,7 @@
           <span class="cfg-chip" id="chip-total-units">読込中…</span>
           <span class="cfg-chip" id="chip-total-xian">読込中…</span>
           <span class="cfg-chip chip-warn" id="chip-total-verif">要考証</span>
+          <button type="button" id="chip-strategy-toggle" class="cfg-chip cfg-chip-btn" aria-pressed="false" title="形勢・戦史レイヤー（史跡・戦役ルート）をON/OFF">⚔ 戦役 14件</button>
         </div>
 
         <!-- 出典レイヤー切替パネル -->
@@ -286,6 +287,9 @@
         </div>
         <p id="dynasty-summary" class="dynasty-desc"></p>
 
+        <!-- 戦役選択時に右パネルへ自動表示する簡易解説カード -->
+        <section id="sg-side-brief" class="sg-brief is-hidden" aria-label="戦役の簡易解説"></section>
+
         <!-- サイドバー固定モード時に府州考証詳細を表示するスロット -->
         <div id="sidebar-fu-slot" class="is-hidden"></div>
 
@@ -325,7 +329,7 @@
   <script src="js/chgis_ming_layer.js?v=20261225a"></script>
   <script src="js/readshi_data.js?v=20261225a"></script>
   <script src="js/county_points_data.js?v=20261225a"></script>
-  <script src="js/strategy_data.js?v=20261226f"></script>
-  <script src="js/app.js?v=20261226f"></script>
+  <script src="js/strategy_data.js?v=20261226g"></script>
+  <script src="js/app.js?v=20261226g"></script>
 </body>
 </html>

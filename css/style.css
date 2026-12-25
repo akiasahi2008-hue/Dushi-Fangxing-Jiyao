@@ -351,6 +351,18 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
   border-color: rgba(184, 130, 24, 0.45);
   color: #7c520a;
 }
+/* 左上ステータスバーの「戦役 14件」クイックバッジ（クリックで歴史レイヤーをON） */
+.cfg-chip-btn {
+  pointer-events: auto; cursor: pointer; font-family: inherit; font-weight: 600; line-height: 1.35;
+  display: inline-flex; align-items: center; gap: 3px;
+  background: rgba(255, 248, 238, 0.96); border-color: rgba(181, 69, 47, 0.46); color: #8c2e1c;
+  box-shadow: 0 1px 3px rgba(43, 38, 34, 0.08);
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
+}
+.cfg-chip-btn:hover { background: var(--vermilion-soft); border-color: var(--vermilion); box-shadow: 0 2px 6px rgba(43, 38, 34, 0.14); }
+.cfg-chip-btn:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
+.cfg-chip-btn.is-active { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
+.cfg-chip-btn.is-active:hover { background: #9a3a28; }
 
 /* Top-right Layer panel */
 #layer-panel {
@@ -694,7 +706,43 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
  * ================================================================ */
 /* レイヤーパネル：歴史レイヤーのコントロール */
 .layer-panel-body { max-height: calc(100vh - 150px); overflow-y: auto; }
-.sg-layer-block { border-top: 1px dashed rgba(181,69,47,0.3); padding-top: 7px; }
+.sg-layer-block { border-top: 1px dashed rgba(181,69,47,0.3); padding-top: 7px; border-radius: 6px; }
+.sg-layer-block.is-attn { animation: sg-attn 1.8s ease-out; }
+@keyframes sg-attn {
+  0% { background: rgba(181, 69, 47, 0.16); box-shadow: 0 0 0 0 rgba(181, 69, 47, 0.5); }
+  55% { background: rgba(181, 69, 47, 0.08); }
+  100% { background: transparent; box-shadow: 0 0 0 9px rgba(181, 69, 47, 0); }
+}
+
+/* 右パネル：戦役の簡易解説カード（戦役選択時に自動切替） */
+.sg-brief {
+  margin: 8px 0 11px; padding: 9px 11px 10px;
+  background: linear-gradient(180deg, rgba(255, 252, 244, 0.98), rgba(250, 244, 232, 0.96));
+  border: 1px solid rgba(181, 69, 47, 0.34); border-left: 4px solid var(--vermilion);
+  border-radius: 9px; box-shadow: 0 3px 10px rgba(43, 38, 34, 0.08);
+}
+.sg-brief.is-enter { animation: sg-brief-in .3s ease-out; }
+@keyframes sg-brief-in {
+  from { opacity: 0.25; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sg-brief-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+.sg-brief-head-main { min-width: 0; }
+.sg-brief-kicker { display: block; font-size: 9.5px; font-weight: 700; color: var(--vermilion); letter-spacing: .05em; margin-bottom: 1px; }
+.sg-brief-title { display: block; font-family: var(--serif-stack); font-size: 16px; line-height: 1.35; color: var(--text-main); }
+.sg-brief-list { margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.sg-brief-row {
+  display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 6px; align-items: baseline;
+  padding: 4px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.62);
+  border-left: 2px solid rgba(43, 38, 34, 0.14);
+}
+.sg-brief-row dt { font-size: 10px; font-weight: 700; color: var(--text-secondary); letter-spacing: .02em; }
+.sg-brief-row dd { margin: 0; font-size: 11.5px; line-height: 1.62; color: var(--text-main); }
+.sg-brief-era-span { font-size: 10px; color: var(--text-muted); font-weight: 400; }
+.sg-brief-water { border-left-color: #1f7680; background: rgba(31, 118, 128, 0.07); }
+.sg-brief-water dt { color: #17616a; }
+.sg-brief-lesson { border-left-color: var(--vermilion); background: rgba(181, 69, 47, 0.055); }
+.sg-brief-lesson dt { color: var(--vermilion); }
 .sg-controls { width: 100%; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
 .sg-controls-label { font-size: 10px; font-weight: 600; color: var(--text-secondary); margin-top: 2px; }
 .sg-controls-sub { font-weight: 400; color: var(--text-muted); margin-left: 3px; }
@@ -959,6 +1007,8 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
   .sg-campaign-panel { top: 42px; left: 8px; width: 282px; max-height: calc(100% - 150px); }
   .sg-site-card { bottom: 36px; max-height: 48%; }
   .detail-tab { font-size: 11px; padding: 5px 4px; }
+  .sg-brief-row { grid-template-columns: 66px minmax(0, 1fr); gap: 4px; }
+  .sg-brief-row dd { font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -966,4 +1016,6 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
   .sg-route.is-campaign.is-retreat.is-drawing { stroke-dasharray: 2.8 2.2; }
   .sg-arrow, .sg-step-badge { animation: none; opacity: 1; }
   .sg-route-flow { display: none; }
+  .sg-brief.is-enter { animation: none; }
+  .sg-layer-block.is-attn { animation: none; outline: 2px solid rgba(181, 69, 47, 0.45); outline-offset: 2px; }
 }

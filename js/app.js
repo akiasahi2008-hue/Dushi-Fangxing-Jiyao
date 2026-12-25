@@ -1518,6 +1518,62 @@
     layoutStrategyOverlays();
   }
 
+  /* ---------- 右パネル：戦役選択時に自動で切り替わる簡易解説カード ---------- */
+  function renderStrategyBrief() {
+    const el = $('sg-side-brief');
+    if (!el) return;
+    const camp = (SG && state.layers.battleSites) ? sgCampaignById(state.strategy.campaignId) : null;
+    if (!camp) {
+      el.classList.add('is-hidden');
+      el.classList.remove('is-enter');
+      el.innerHTML = '';
+      el.removeAttribute('data-campaign-id');
+      delete el.dataset.renderedCampaign;
+      return;
+    }
+    const era = sgEraById(camp.era);
+    el.innerHTML =
+      `<div class="sg-brief-head">` +
+        `<div class="sg-brief-head-main">` +
+          `<span class="sg-brief-kicker">戦役の簡易解説</span>` +
+          `<strong class="sg-brief-title">${esc(camp.name)}</strong>` +
+        `</div>` +
+        (era ? `<span class="sg-era-badge" style="--era-color:${esc(era.color)}">${esc(era.label)}</span>` : '') +
+      `</div>` +
+      `<dl class="sg-brief-list">` +
+        `<div class="sg-brief-row"><dt>年</dt><dd><strong>${esc(camp.years || '—')}</strong>${era ? `<span class="sg-brief-era-span">（${esc(era.span)}）</span>` : ''}</dd></div>` +
+        `<div class="sg-brief-row"><dt>背景</dt><dd>${esc(camp.summary || '')}</dd></div>` +
+        `<div class="sg-brief-row sg-brief-water"><dt>地理的要因</dt><dd>${esc(camp.water || '')}</dd></div>` +
+        `<div class="sg-brief-row sg-brief-lesson"><dt>勝敗の分かれ目</dt><dd>${esc(camp.lesson || '')}</dd></div>` +
+      `</dl>`;
+    el.classList.remove('is-hidden');
+    el.setAttribute('data-campaign-id', camp.id);
+    // 戦役が切り替わったときだけ軽いフェードインを再生
+    if (el.dataset.renderedCampaign !== camp.id) {
+      el.dataset.renderedCampaign = camp.id;
+      el.classList.remove('is-enter');
+      void el.offsetWidth;
+      el.classList.add('is-enter');
+    }
+  }
+
+  /* 右パネル内で簡易解説カードが見えない位置にあるとき、自動でそこまでスクロールする */
+  function revealStrategyBrief() {
+    const aside = $('chronicle-pane');
+    const brief = $('sg-side-brief');
+    if (!aside || !brief || brief.classList.contains('is-hidden')) return;
+    const ar = aside.getBoundingClientRect();
+    const br = brief.getBoundingClientRect();
+    if (ar.height <= 0 || br.height <= 0) return;
+    if (br.top >= ar.top + 4 && br.bottom <= ar.bottom - 4) return;
+    const target = Math.max(0, aside.scrollTop + (br.top - ar.top) - 8);
+    try {
+      aside.scrollTo({ top: target, behavior: SG_REDUCED_MOTION ? 'auto' : 'smooth' });
+    } catch (e) {
+      aside.scrollTop = target;
+    }
+  }
+
   /* 解説パネルの折りたたみ状態を DOM に反映 */
   function applyPanelCollapsedUI() {
     const panel = $('sg-campaign-panel');
@@ -1649,6 +1705,17 @@
     }
     const sel = $('sg-campaign-select');
     if (sel) sel.value = state.strategy.campaignId || '';
+    // 左上ステータスバーの戦史クイックバッジ
+    const quick = $('chip-strategy-toggle');
+    if (quick && SG) {
+      const on = Boolean(state.layers.battleSites);
+      quick.classList.toggle('is-active', on);
+      quick.setAttribute('aria-pressed', String(on));
+      quick.textContent = `⚔ 戦役 ${SG.campaigns.length}件`;
+      quick.title = on
+        ? `形勢・戦史レイヤー ON（史跡${SG.sites.length}件・戦役${SG.campaigns.length}件）— クリックでOFF`
+        : `形勢・戦史レイヤーをON（史跡${SG.sites.length}件・戦役${SG.campaigns.length}件）— 時代別フィルターと戦役ルートの選択も開きます`;
+    }
   }
 
   function refreshStrategy(opts) {
@@ -1916,7 +1983,7 @@
     const kicker = $('sg-campaign-kicker');
     const title = $('sg-campaign-title');
     const replayBtn = $('act-sg-replay');
-    if (!SG) { panel.classList.add('is-hidden'); return; }
+    if (!SG) { panel.classList.add('is-hidden'); renderStrategyBrief(); return; }
     applyPanelCollapsedUI();
 
     const camp = sgCampaignById(state.strategy.campaignId);
@@ -1977,6 +2044,7 @@
       body.innerHTML = '';
     }
     body.scrollTop = 0;
+    renderStrategyBrief();
     updateStrategyPanelVisibility();
   }
 
@@ -2023,6 +2091,9 @@
     sgCloseFloatingFuCard();
     refreshStrategy({ animate: true });
     fitCampaign(camp);
+    // 右パネルの簡易解説カードが画面外なら、表示後に自動でスクロールして見せる
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(revealStrategyBrief);
+    else revealStrategyBrief();
   }
 
   /* 地図 SVG と viewBox の対応（meet のレターボックスを含む） */
@@ -2289,12 +2360,35 @@
     return wrap;
   }
 
+  /* 出典レイヤーパネルを開き、形勢・戦史ブロックまでスクロールして注目させる */
+  function openStrategyLayerPanel() {
+    const btn = $('btn-toggle-layers');
+    const body = $('layer-panel-body');
+    if (!btn || !body) return;
+    body.classList.remove('is-hidden');
+    btn.setAttribute('aria-expanded', 'true');
+    const block = body.querySelector('.sg-layer-block');
+    if (!block) return;
+    const br = body.getBoundingClientRect();
+    const rr = block.getBoundingClientRect();
+    if (br.height > 0 && rr.height > 0 && (rr.top < br.top + 4 || rr.bottom > br.bottom - 4)) {
+      body.scrollTop += (rr.top - br.top) - 8;
+    }
+    block.classList.remove('is-attn');
+    void block.offsetWidth;
+    block.classList.add('is-attn');
+    if (block._sgAttnTimer) clearTimeout(block._sgAttnTimer);
+    block._sgAttnTimer = setTimeout(() => block.classList.remove('is-attn'), 1900);
+  }
+
   /* ---------- UI 初期化（時代チップ・戦役セレクト・パネル操作） ---------- */
   function setupStrategyUI() {
     if (!SG) {
       const chk = $('chk-layer-strategy');
       if (chk) chk.disabled = true;
       if ($('lsrc-strategy')) $('lsrc-strategy').textContent = 'データ未読込（js/strategy_data.js を確認してください）';
+      const quick = $('chip-strategy-toggle');
+      if (quick) quick.classList.add('is-hidden');
       return;
     }
     const meta = SG.meta || {};
@@ -2397,6 +2491,16 @@
     });
     const closeSite = $('act-close-site');
     if (closeSite) closeSite.addEventListener('click', closeStrategySiteCard);
+
+    // 左上ステータスバーの戦史クイックバッジ：OFF→ON（＋出典レイヤーの戦史ブロックを開く）／ON→OFF
+    const quick = $('chip-strategy-toggle');
+    if (quick) quick.addEventListener('click', (ev) => {
+      ev.stopPropagation(); // 出典レイヤーパネル外クリックによる自動閉鎖を防ぐ
+      const next = !state.layers.battleSites;
+      state.layers.battleSites = next;
+      refreshStrategy({ animate: false });
+      if (next) openStrategyLayerPanel();
+    });
 
     // 狭幅では解説パネルを折りたたんだ状態で開始
     state.strategy.panelCollapsed = isNarrow();
