@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261226g" />
+  <link rel="stylesheet" href="css/style.css?v=20261226h" />
 </head>
 <body>
   <div id="atlas-shell">
@@ -191,7 +191,7 @@
                 <input type="checkbox" id="chk-layer-strategy" />
                 <div>
                   <div class="layer-name">形勢・戦史レイヤー（史跡マーカー・戦役ルート）</div>
-                  <div class="layer-src" id="lsrc-strategy">古戦場・関隘・城塞・渡河点 37件／戦役 14件（参考データ・デフォルトOFF）</div>
+                  <div class="layer-src" id="lsrc-strategy">古戦場・関隘・城塞・渡河点 37件／戦役 14件（初期OFF・左上「戦役 14件」からもON可）</div>
                 </div>
               </label>
               <div class="sg-controls">
@@ -213,7 +213,15 @@
             <span class="key-item" id="key-chgis-item"><i class="key-chgis"></i>明代両京十三省 概略境界（CC BY-SA 4.0）</span>
             <span class="key-item is-hidden" id="key-county-item"><i class="key-county"></i>属県（照合済／◇要考証）</span>
             <span class="key-item"><i class="key-river"></i>明代水系（1600年基準）</span>
-            <span class="key-item is-hidden" id="key-sg-item"><i class="key-sg">⚔</i>史跡（古戦場・関隘・城塞・渡河点）／戦役ルート</span>
+            <span class="key-item key-sg-group is-hidden" id="key-sg-item">
+              <span class="key-sg-title">史跡</span>
+              <span class="key-sg-key"><svg class="key-sg-ico" viewBox="-11 -11 22 22" aria-hidden="true"><circle class="ks-bg ks-battlefield" r="9.2"/><path class="ks-glyph ks-battlefield" d="M-4.8 5 L4.8 -5 M4.8 5 L-4.8 -5 M-5.2 2 L-2 5.2 M5.2 2 L2 5.2"/></svg>古戦場</span>
+              <span class="key-sg-key"><svg class="key-sg-ico" viewBox="-11 -11 22 22" aria-hidden="true"><circle class="ks-bg ks-pass" r="9.2"/><path class="ks-glyph ks-pass" d="M-6 -2.8 L0 -6.2 L6 -2.8 M-4.5 -2.1 V5.4 M4.5 -2.1 V5.4 M-4.5 -0.4 H4.5 M-1.5 5.4 V2.3 H1.5 V5.4"/></svg>関隘</span>
+              <span class="key-sg-key"><svg class="key-sg-ico" viewBox="-11 -11 22 22" aria-hidden="true"><circle class="ks-bg ks-fort" r="9.2"/><path class="ks-glyph ks-fort ks-fill" d="M-5.6 4.8 V-2.6 H-3.2 V-0.8 H-1 V-2.6 H1 V-0.8 H3.2 V-2.6 H5.6 V4.8 Z"/></svg>城塞</span>
+              <span class="key-sg-key"><svg class="key-sg-ico" viewBox="-11 -11 22 22" aria-hidden="true"><circle class="ks-bg ks-crossing" r="9.2"/><path class="ks-glyph ks-crossing" d="M-5.6 2 Q-2.8 -0.8 0 2 T5.6 2 M-5.6 4.6 Q-2.8 1.8 0 4.6 T5.6 4.6 M0 -5.2 V-1.4 M-1.9 -3.1 L0 -1.2 L1.9 -3.1"/></svg>渡河点</span>
+              <span class="key-sg-key key-sg-route-key"><svg class="key-sg-route-ico" viewBox="0 0 30 12" aria-hidden="true"><path d="M2 8 C8 2 14 10 21 5" fill="none" stroke="#b5452f" stroke-width="2.3" stroke-linecap="round"/><path d="M21 5 l-4.6 -2.6 v5.2 Z" fill="#b5452f"/></svg>戦役ルート</span>
+              <span class="key-sg-hint" id="key-sg-hint">縮小時は主要のみ／拡大で全37件</span>
+            </span>
           </div>
           <div id="gesture-guide">ドラッグで移動 ／ ホイールで拡大縮小 ／ 府州クリックで四至・管轄・Wikisource原文 ／ 史跡アイコンで戦史・地形解説</div>
         </div>
@@ -255,7 +263,7 @@
             <div class="sg-campaign-actions">
               <button type="button" id="act-sg-replay" class="sg-mini-btn" title="ルートのアニメーションを再生">▶ 再生</button>
               <button type="button" id="act-sg-collapse" class="sg-mini-btn" title="解説を折りたたむ" aria-expanded="true">▴</button>
-              <button type="button" id="act-sg-close-campaign" class="icon-close" title="戦役選択を解除">✕</button>
+              <button type="button" id="act-sg-close-campaign" class="sg-mini-btn sg-mini-btn-clear" title="戦役表示を解除">× 解除</button>
             </div>
           </div>
           <div id="sg-campaign-body" class="sg-campaign-body"></div>
@@ -290,11 +298,14 @@
         <!-- 戦役選択時に右パネルへ自動表示する簡易解説カード -->
         <section id="sg-side-brief" class="sg-brief is-hidden" aria-label="戦役の簡易解説"></section>
 
+        <!-- 右パネル一覧のクイック絞り込み（形勢論あり／戦史あり） -->
+        <div id="side-quick-filters" class="side-quick-filters is-hidden" role="group" aria-label="府州一覧の絞り込み"></div>
+
         <!-- サイドバー固定モード時に府州考証詳細を表示するスロット -->
         <div id="sidebar-fu-slot" class="is-hidden"></div>
 
         <div class="milestone-section">
-          <h3>所屬府州・直隸州・鎮衛一覧</h3>
+          <h3 id="fu-list-heading">所屬府州・直隸州・鎮衛一覧</h3>
           <div id="fu-list-container"></div>
         </div>
         <div class="disclaimer-box" id="sidebar-disclaimer">
@@ -329,7 +340,7 @@
   <script src="js/chgis_ming_layer.js?v=20261225a"></script>
   <script src="js/readshi_data.js?v=20261225a"></script>
   <script src="js/county_points_data.js?v=20261225a"></script>
-  <script src="js/strategy_data.js?v=20261226g"></script>
-  <script src="js/app.js?v=20261226g"></script>
+  <script src="js/strategy_data.js?v=20261226h"></script>
+  <script src="js/app.js?v=20261226h"></script>
 </body>
 </html>

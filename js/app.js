@@ -39,6 +39,25 @@
     retreat: { label: '退却・誘引', color: '#6f6258' },
   };
   const SG_REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // 低倍率時の史跡アイコン間引き（縮小時は主要史跡のみ／拡大で全件）
+  const SG_SITE_ALL_ZOOM = 2.6;           // この倍率以上で全37件を表示
+  const SG_SITE_DECLUTTER_GAP_PX = 19;    // 低倍率時に確保するアイコン中心間の画面距離(px)
+  const SG_SITE_MIN_SCALE = 0.72;         // 全体表示付近でのアイコン縮小率
+  const SG_SITE_FULL_SCALE_ZOOM = 2.0;    // この倍率以上でアイコンを等倍に戻す
+  const SG_SITE_KIND_WEIGHT = { pass: 34, crossing: 28, fort: 24, battlefield: 20 };
+  const SG_KEY_SITES = [
+    'changping', 'guandu', 'tongguan', 'jianmen', 'shanhai', 'juyong', 'jingxing',
+    'chibi', 'feishui', 'suiyang', 'fanyang', 'xiangyang', 'yubi', 'poyang', 'yashan',
+    'mating', 'tumu', 'diaoyucheng', 'caishi', 'xiaoyaojin', 'hulao',
+  ];
+  // 古戦場・戦役が紐づく府州（右パネル「戦史あり」絞り込み用）
+  const sgHistoryStateKeys = (() => {
+    const out = new Set();
+    if (!SG) return out;
+    SG.sites.forEach((s) => { if (s.state) out.add(s.state); });
+    SG.campaigns.forEach((c) => (c.states || []).forEach((k) => out.add(k)));
+    return out;
+  })();
 
   if (!RG || !RG.provinces) {
     console.error('ReadshiData is missing!');
@@ -106,6 +125,7 @@
     proj: projector(),
     fontScale: 0.9,
     dockInSidebar: false,
+    sideFilter: null, // null=すべて / 'xingshi' / 'history'（右パネル一覧の絞り込み）
     chgisData: CHGIS_BUILTIN,
     layers: {
       terrain: true,
@@ -122,6 +142,7 @@
     detailTab: null, // null=自動（形勢論があれば形勢・戦史タブ）/ 'xingshi' / 'kaozheng'
     strategy: {
       era: ALL_ERA,          // ALL_ERA | era id
+      prevEra: null,         // 戦役選択前の時代フィルター（解除時に復帰）
       campaignId: null,      // 選択中の戦役 id
       focusSiteId: null,     // 選択中の史跡 id
       panelCollapsed: false,
@@ -190,7 +211,8 @@
 
   function shortUnitLabel(name) {
     return name
-      .replace(/軍民指揮使司$/, '衛')
+      // 「瀾滄衛軍民指揮使司」のように衛を既に冠する名称で「衛衛」と重複しないよう、衛ごと置換する
+      .replace(/衛?軍民指揮使司$/, '衛')
       .replace(/行都指揮使司$/, '行都司')
       .replace(/都指揮使司$/, '都司')
       .replace(/軍民府$/, '')
@@ -881,11 +903,25 @@
       return [vx * camera.k + camera.x, vy * camera.k + camera.y];
     }
 
+    // 同一座標（同城）の府州・衛所は、マーカー点を共有しているものとして扱い、
+    // 互いのラベル配置を点で塞がないようにする（例：北勝州と瀾滄衛）
+    const screenPos = fuRenderItems.map((it) => { const [sx, sy] = toScreen(it.x, it.y); return { sx, sy }; });
+    const samePlaceGroup = new Map();
+    fuRenderItems.forEach((it, i) => {
+      for (let j = 0; j < i; j++) {
+        if (Math.abs(screenPos[i].sx - screenPos[j].sx) < 0.75 && Math.abs(screenPos[i].sy - screenPos[j].sy) < 0.75) {
+          samePlaceGroup.set(it.key, samePlaceGroup.get(fuRenderItems[j].key));
+          return;
+        }
+      }
+      samePlaceGroup.set(it.key, it.key);
+    });
+
     // Reserve marker dots first so labels never sit on dots
-    fuRenderItems.forEach((it) => {
-      const [sx, sy] = toScreen(it.x, it.y);
+    fuRenderItems.forEach((it, i) => {
+      const { sx, sy } = screenPos[i];
       const r = (it.isSel ? 8 : 6) * fs;
-      placed.push({ x1: sx - r, y1: sy - r, x2: sx + r, y2: sy + r, kind: 'dot', key: it.key });
+      placed.push({ x1: sx - r, y1: sy - r, x2: sx + r, y2: sy + r, kind: 'dot', key: it.key, group: samePlaceGroup.get(it.key) });
     });
 
     // Sort priority: selected first, then regular units
@@ -911,7 +947,8 @@
         const y2 = y1 + h;
         const box = { x1, y1, x2, y2 };
 
-        const hit = placed.some((b) => !(b.kind === 'dot' && b.key === it.key) && boxesOverlap(box, b, 2));
+        const myGroup = samePlaceGroup.get(it.key);
+        const hit = placed.some((b) => !(b.kind === 'dot' && (b.key === it.key || b.group === myGroup)) && boxesOverlap(box, b, 2));
         if (!hit) {
           chosen = c;
           chosenBox = box;
@@ -997,9 +1034,65 @@
     return it;
   }
 
+  function sgHasXingshi(key) {
+    return Boolean(SG && SG.xingshi && SG.xingshi[key]);
+  }
+
+  function sideFilterMatches(provName, fu) {
+    if (!state.sideFilter || !SG) return true;
+    const key = `${provName}|${fu.name}`;
+    if (state.sideFilter === 'xingshi') return sgHasXingshi(key);
+    if (state.sideFilter === 'history') return sgHistoryStateKeys.has(key);
+    return true;
+  }
+
+  function sideFilterLabel() {
+    if (state.sideFilter === 'xingshi') return '形勢論あり';
+    if (state.sideFilter === 'history') return '⚔ 戦史あり';
+    return '';
+  }
+
+  function updateSideQuickFilters(entries) {
+    const box = $('side-quick-filters');
+    if (!box) return;
+    if (!SG || !SG.xingshi) {
+      box.classList.add('is-hidden');
+      box.innerHTML = '';
+      return;
+    }
+    const total = entries.length;
+    const xCount = entries.filter(({ prov, fu }) => sgHasXingshi(`${prov.name}|${fu.name}`)).length;
+    const hCount = entries.filter(({ prov, fu }) => sgHistoryStateKeys.has(`${prov.name}|${fu.name}`)).length;
+    const defs = [
+      { id: '', label: 'すべて', count: total, cls: 'is-all', title: 'すべての府州を表示' },
+      { id: 'xingshi', label: '形勢論あり', count: xCount, cls: '', title: '顧祖禹の形勢論（原文抜粋＋参考要約）がある府州に絞り込み' },
+      { id: 'history', label: '⚔ 戦史あり', count: hCount, cls: 'is-history', title: '古戦場・戦役ルートが紐づく府州に絞り込み' },
+    ];
+    box.innerHTML = `<span class="side-quick-label">読み物から探す</span>` + defs.map((d) => {
+      const active = (state.sideFilter || '') === d.id;
+      const disabled = Boolean(d.id) && d.count === 0 && !active;
+      return `<button type="button" class="side-quick-tag ${d.cls}${active ? ' is-active' : ''}" data-side-filter="${d.id}" ` +
+        `aria-pressed="${active}"${disabled ? ' disabled' : ''} title="${esc(d.title)}">${esc(d.label)} <b>${d.count}</b></button>`;
+    }).join('');
+    box.classList.remove('is-hidden');
+  }
+
+  function updateSideListHeading(shown, total) {
+    const h = $('fu-list-heading');
+    if (!h) return;
+    if (!state.sideFilter) {
+      h.textContent = '所屬府州・直隸州・鎮衛一覧';
+      return;
+    }
+    h.textContent = `所屬府州・直隸州・鎮衛一覧（${sideFilterLabel()}：${shown}件／全${total}件）`;
+  }
+
   function renderSidebar() {
     const box = $('fu-list-container');
     box.innerHTML = '';
+    const entries = getActiveEntries();
+    const filterOn = Boolean(state.sideFilter);
+    updateSideQuickFilters(entries);
 
     if (isAllProv()) {
       const t = (RG.meta && RG.meta.totals) || {};
@@ -1011,11 +1104,16 @@
       $('dynasty-summary').textContent =
         '明代十五部（北直〜貴州）の全ユニットを表示しています。下部の各部ボタン、一覧の見出し、または検索から個別の部・府州へ絞り込めます。';
 
+      let shownTotal = 0;
       RG.provinces.forEach((p, pi) => {
+        const matched = [];
+        p.states.forEach((fu, fi) => { if (sideFilterMatches(p.name, fu)) matched.push({ fu, fi }); });
+        if (!matched.length) return;
+        shownTotal += matched.length;
         const hdr = document.createElement('div');
         hdr.className = 'fu-list-prov-header';
         const titleSpan = document.createElement('span');
-        titleSpan.textContent = `${p.name}方輿紀要（封域卷${p.overview_vol || '—'}・${p.states.length}件）`;
+        titleSpan.textContent = `${p.name}方輿紀要（封域卷${p.overview_vol || '—'}・${matched.length}件${filterOn ? `／全${p.states.length}件` : ''}）`;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'fu-list-prov-filter';
@@ -1024,9 +1122,16 @@
         hdr.appendChild(titleSpan);
         hdr.appendChild(btn);
         box.appendChild(hdr);
-        p.states.forEach((fu, fi) => box.appendChild(createFuListItem(pi, fi, fu)));
+        matched.forEach(({ fu, fi }) => box.appendChild(createFuListItem(pi, fi, fu)));
       });
 
+      if (!box.children.length) {
+        const empty = document.createElement('p');
+        empty.className = 'muted-note';
+        empty.textContent = `「${sideFilterLabel()}」に該当する府州はありません。「すべて」で全件表示できます。`;
+        box.appendChild(empty);
+      }
+      updateSideListHeading(shownTotal, entries.length);
       $('lbl-active-prov').textContent = '全国';
       return;
     }
@@ -1045,8 +1150,16 @@
     $('dynasty-summary').textContent =
       `${p.ja || ''} 網目ポリゴン種別：${(p.boundary_meta && p.boundary_meta.label) || '仮領域（治所凸包）'}。`;
 
-    p.states.forEach((fu, fi) => box.appendChild(createFuListItem(pi, fi, fu)));
-
+    const matched = [];
+    p.states.forEach((fu, fi) => { if (sideFilterMatches(p.name, fu)) matched.push({ fu, fi }); });
+    matched.forEach(({ fu, fi }) => box.appendChild(createFuListItem(pi, fi, fu)));
+    if (!matched.length) {
+      const empty = document.createElement('p');
+      empty.className = 'muted-note';
+      empty.textContent = `この部に「${sideFilterLabel()}」に該当する府州はありません。「すべて」で全件表示できます。`;
+      box.appendChild(empty);
+    }
+    updateSideListHeading(matched.length, p.states.length);
     $('lbl-active-prov').textContent = p.name;
   }
 
@@ -1535,7 +1648,7 @@
     el.innerHTML =
       `<div class="sg-brief-head">` +
         `<div class="sg-brief-head-main">` +
-          `<span class="sg-brief-kicker">戦役の簡易解説</span>` +
+          `<span class="sg-brief-kicker"><span class="sg-brief-now">現在選択中</span>戦役の簡易解説</span>` +
           `<strong class="sg-brief-title">${esc(camp.name)}</strong>` +
         `</div>` +
         (era ? `<span class="sg-era-badge" style="--era-color:${esc(era.color)}">${esc(era.label)}</span>` : '') +
@@ -1545,7 +1658,11 @@
         `<div class="sg-brief-row"><dt>背景</dt><dd>${esc(camp.summary || '')}</dd></div>` +
         `<div class="sg-brief-row sg-brief-water"><dt>地理的要因</dt><dd>${esc(camp.water || '')}</dd></div>` +
         `<div class="sg-brief-row sg-brief-lesson"><dt>勝敗の分かれ目</dt><dd>${esc(camp.lesson || '')}</dd></div>` +
-      `</dl>`;
+      `</dl>` +
+      `<div class="sg-brief-foot">` +
+        `<span>地図に進軍ルートと関連史跡を表示中</span>` +
+        `<button type="button" class="sg-brief-clear" data-sg-clear-campaign="1" title="戦役の選択と進軍ルートを解除">× 戦役表示を解除</button>` +
+      `</div>`;
     el.classList.remove('is-hidden');
     el.setAttribute('data-campaign-id', camp.id);
     // 戦役が切り替わったときだけ軽いフェードインを再生
@@ -1754,19 +1871,86 @@
     }
   }
 
+  /* 低倍率時の表示優先度：選択中戦役の関連史跡 ＞ 時代フィルター該当 ＞ 主要史跡（時代順キュレーション） ＞ 戦役数・種類・時代数 */
+  function sgSitePriority(site, camp, era) {
+    if (camp && (site.campaigns || []).indexOf(camp.id) !== -1) return 1000000;
+    if (state.strategy.focusSiteId === site.id) return 900000;
+    const ki = SG_KEY_SITES.indexOf(site.id);
+    let score = ki !== -1
+      ? 100000 - ki * 1000
+      : (site.campaigns || []).length * 100 + (SG_SITE_KIND_WEIGHT[site.kind] || 10) + (site.eras || []).length * 3;
+    if (era !== ALL_ERA && (site.eras || []).indexOf(era) !== -1) score += 200000;
+    return score;
+  }
+
+  /* 現在の倍率に応じて、史跡アイコンの縮小と低倍率時の間引きを行う（拡大で全件表示） */
+  let sgSiteItems = [];
+  function updateStrategySiteVisibility() {
+    if (!grpSgSites || !SG) return null;
+    const k = camera.k;
+    const rect = svg.getBoundingClientRect();
+    const pxPerUnit = ((rect.width > 0 ? rect.width : W) / W) * k;
+    const showAll = k >= SG_SITE_ALL_ZOOM;
+    const camp = sgCampaignById(state.strategy.campaignId);
+    const showScale = k >= SG_SITE_FULL_SCALE_ZOOM
+      ? 1
+      : Math.max(SG_SITE_MIN_SCALE, SG_SITE_MIN_SCALE + (k - 0.55) * ((1 - SG_SITE_MIN_SCALE) / (SG_SITE_FULL_SCALE_ZOOM - 0.55)));
+    const scaleTxt = showScale.toFixed(3);
+
+    // 優先度の高い史跡から配置し、既に表示したアイコンと近すぎるものは低倍率では間引く
+    const ranked = sgSiteItems.slice().sort((a, b) => (b.score - a.score) || (a.id < b.id ? -1 : 1));
+    const shown = [];
+    const shownIds = new Set();
+    ranked.forEach((it) => {
+      let visible = showAll || it.id === state.strategy.focusSiteId;
+      if (!visible) {
+        visible = true;
+        for (let i = 0; i < shown.length; i++) {
+          const o = shown[i];
+          const distPx = Math.hypot(it.x - o.x, it.y - o.y) * pxPerUnit;
+          if (distPx < SG_SITE_DECLUTTER_GAP_PX) {
+            // 同じ選択中戦役に属する史跡同士は、低倍率でも両方残す（進軍ルートの要点を欠かさない）
+            const bothCamp = Boolean(camp && it.inCamp && o.inCamp);
+            if (!bothCamp) { visible = false; break; }
+          }
+        }
+      }
+      it.el.classList.toggle('is-declutter-hidden', !visible);
+      it.el.style.setProperty('--sg-site-scale', scaleTxt);
+      if (visible) { shown.push(it); shownIds.add(it.id); }
+    });
+
+    const hint = $('key-sg-hint');
+    if (hint) {
+      const total = SG.sites.length;
+      hint.textContent = shownIds.size >= total
+        ? `全${total}件を表示中`
+        : `表示中 ${shownIds.size}件／全${total}件（拡大で全件）`;
+    }
+    return shownIds;
+  }
+
   function renderStrategySites() {
     if (!grpSgSites || !SG) return;
     grpSgSites.innerHTML = '';
+    sgSiteItems = [];
     const era = state.strategy.era;
     const camp = sgCampaignById(state.strategy.campaignId);
-    SG.sites.forEach((site) => {
+    const scored = SG.sites.map((site) => ({
+      site: site,
+      matchEra: era === ALL_ERA || (site.eras || []).indexOf(era) !== -1,
+      inCamp: Boolean(camp && (site.campaigns || []).indexOf(camp.id) !== -1),
+      focus: state.strategy.focusSiteId === site.id,
+      score: sgSitePriority(site, camp, era),
+    }));
+    // 優先度の低い順に描画し、重要な史跡を DOM 上でも前面（クリックしやすい位置）に置く
+    scored.sort((a, b) => (a.score - b.score) || (a.site.id < b.site.id ? -1 : 1));
+    scored.forEach(({ site, matchEra, inCamp, focus, score }) => {
       const [x, y] = state.proj.toXY(site.lng, site.lat);
-      const matchEra = era === ALL_ERA || (site.eras || []).indexOf(era) !== -1;
-      const inCamp = Boolean(camp && (site.campaigns || []).indexOf(camp.id) !== -1);
       const cls = ['sg-site', 'sg-mk-' + site.kind];
       if (!matchEra) cls.push('is-dim');
       if (inCamp) cls.push('is-campaign');
-      if (state.strategy.focusSiteId === site.id) cls.push('is-focus');
+      if (focus) cls.push('is-focus');
       const kindLabel = (SG_KIND[site.kind] || {}).label || site.kind;
       const g = el('g', {
         class: cls.join(' '),
@@ -1787,7 +1971,9 @@
       g.addEventListener('keydown', (ev) => {
         if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); openStrategySite(site.id); }
       });
+      sgSiteItems.push({ id: site.id, x: x, y: y, el: g, score: score, inCamp: inCamp });
     });
+    updateStrategySiteVisibility();
   }
 
   /* ---------- 史跡ポップアップ ---------- */
@@ -1989,7 +2175,7 @@
     const camp = sgCampaignById(state.strategy.campaignId);
     if (camp) {
       const era = sgEraById(camp.era);
-      kicker.textContent = '戦役ルート';
+      kicker.textContent = '現在選択中：戦役ルート';
       title.textContent = camp.name;
       if (replayBtn) replayBtn.classList.remove('is-hidden');
       const stateChips = (camp.states || []).map((k) => {
@@ -2053,6 +2239,7 @@
     if (!SG) return;
     if (eraId !== ALL_ERA && !sgEraById(eraId)) return;
     const prevEra = state.strategy.era;
+    state.strategy.prevEra = null; // 時代チップの明示操作を優先
     state.strategy.era = eraId;
     if (eraId !== ALL_ERA) state.layers.battleSites = true;
     const camp = sgCampaignById(state.strategy.campaignId);
@@ -2079,11 +2266,17 @@
     if (!SG) return;
     if (!id) {
       state.strategy.campaignId = null;
+      // 戦役選択前の時代フィルターへ戻す（通常は「すべて」＝全史跡を薄く表示しない状態）
+      if (state.strategy.prevEra != null) {
+        state.strategy.era = state.strategy.prevEra;
+        state.strategy.prevEra = null;
+      }
       refreshStrategy({ animate: false });
       return;
     }
     const camp = sgCampaignById(id);
     if (!camp) return;
+    if (!state.strategy.campaignId) state.strategy.prevEra = state.strategy.era;
     state.strategy.campaignId = camp.id;
     state.strategy.era = camp.era || ALL_ERA;
     state.layers.battleSites = true;
@@ -2395,7 +2588,7 @@
     if ($('lsrc-strategy')) {
       $('lsrc-strategy').textContent =
         `史跡 ${SG.sites.length}件（古戦場・関隘・城塞・渡河点）／戦役 ${SG.campaigns.length}件・時代${SG.eras.length}区分／` +
-        `形勢論 ${meta.xingshi_extracted || Object.keys(SG.xingshi || {}).length}府州（原文抽出＋参考要約・デフォルトOFF）`;
+        `形勢論 ${meta.xingshi_extracted || Object.keys(SG.xingshi || {}).length}府州（原文抽出＋参考要約）`;
     }
 
     // 時代チップ
@@ -2492,6 +2685,13 @@
     const closeSite = $('act-close-site');
     if (closeSite) closeSite.addEventListener('click', closeStrategySiteCard);
 
+    // 右パネルの簡易解説カード内「× 戦役表示を解除」
+    const briefEl = $('sg-side-brief');
+    if (briefEl) briefEl.addEventListener('click', (ev) => {
+      const cb = ev.target.closest('[data-sg-clear-campaign]');
+      if (cb) { ev.preventDefault(); setCampaign(null); }
+    });
+
     // 左上ステータスバーの戦史クイックバッジ：OFF→ON（＋出典レイヤーの戦史ブロックを開く）／ON→OFF
     const quick = $('chip-strategy-toggle');
     if (quick) quick.addEventListener('click', (ev) => {
@@ -2540,6 +2740,11 @@
     state.activeProv = idx;
     state.selectedFu = null;
     state.selectedCounty = null;
+    // 右パネルの絞り込み中に、該当項目の無い部へ移動した場合は絞り込みを解除して空一覧を避ける
+    if (idx >= 0 && state.sideFilter) {
+      const np = RG.provinces[idx];
+      if (!np || !np.states.some((fu) => sideFilterMatches(np.name, fu))) state.sideFilter = null;
+    }
     const prevBtn = $('act-prov-prev');
     const nextBtn = $('act-prov-next');
     if (prevBtn) prevBtn.disabled = (idx <= ALL_PROV);
@@ -2677,6 +2882,7 @@
       lastVectorScale = camera.k;
       const sel = getSelectedEntry();
       if (sel) renderSizhiVectors(sel.fu, sel.prov.name);
+      updateStrategySiteVisibility();
     }
     const cVis = state.layers.counties && camera.k >= COUNTY_MIN_ZOOM;
     const cLblVis = state.layers.counties && camera.k >= COUNTY_LABEL_ZOOM;
@@ -2946,7 +3152,7 @@
         `<li><strong>原文四至ベクトル（デフォルトON）</strong>：『讀史方輿紀要』の点・方位・里数を忠実に描画（実線＝収録治所へ連結、破線＝方位角投影）。</li>` +
         `<li>${chgisNoteHtml}</li>` +
         (CP && CP.meta ? `<li><strong>属県ポイントレイヤー（デフォルトOFF・拡大${COUNTY_MIN_ZOOM}×以上で表示）</strong>：全<strong>${CP.meta.total.toLocaleString()}</strong>属県（府直轄${CP.meta.direct_fu_count}・州配下${CP.meta.under_zhou_count}）／配置済<strong>${CP.meta.placed_count.toLocaleString()}</strong>・<code>coords_verified</code> <strong>${CP.meta.coords_verified}</strong>・<code>needs_verification</code> <strong>${CP.meta.needs_verification}</strong>（うち未確認非表示 <strong>${CP.meta.unverified_null}</strong>）。出典：${esc(CP.meta.source)}</li>` : '') +
-        (SG ? `<li><strong>形勢・戦史レイヤー（デフォルトOFF）</strong>：形勢論 <strong>${(SG.meta && SG.meta.xingshi_extracted) || Object.keys(SG.xingshi || {}).length}</strong>府州（Wikisource原文から自動抽出・OpenCC s2t 正規化、日本語要約 gist は全抽出府州に人手付与）／史跡 <strong>${SG.sites.length}</strong>件（古戦場・関隘・城塞・渡河点）／戦役 <strong>${SG.campaigns.length}</strong>件（時代${SG.eras.length}区分）。${esc((SG.meta && SG.meta.note) || '')}</li>` : '') +
+        (SG ? `<li><strong>形勢・戦史レイヤー（初期表示OFF・左上「⚔ 戦役 ${SG.campaigns.length}件」からもON可）</strong>：形勢論 <strong>${(SG.meta && SG.meta.xingshi_extracted) || Object.keys(SG.xingshi || {}).length}</strong>府州（Wikisource原文から自動抽出・OpenCC s2t 正規化、日本語要約 gist は全抽出府州に人手付与）／史跡 <strong>${SG.sites.length}</strong>件（古戦場・関隘・城塞・渡河点）／戦役 <strong>${SG.campaigns.length}</strong>件（時代${SG.eras.length}区分）。低倍率では主要な史跡のみ表示し、拡大（${SG_SITE_ALL_ZOOM}×以上）で全${SG.sites.length}件を表示。${esc((SG.meta && SG.meta.note) || '')}</li>` : '') +
       `</ul>`;
   }
 
@@ -2970,6 +3176,23 @@
     setupStrategyUI();
     setupFontWidget();
     setupModal();
+
+    // 右パネル上部のクイック絞り込み（すべて／形勢論あり／戦史あり）
+    const sideFilters = $('side-quick-filters');
+    if (sideFilters) sideFilters.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('[data-side-filter]');
+      if (!btn || btn.disabled) return;
+      const id = btn.getAttribute('data-side-filter') || '';
+      state.sideFilter = id === '' ? null : (state.sideFilter === id ? null : id);
+      renderSidebar();
+      if (state.sideFilter) {
+        const aside = $('chronicle-pane');
+        if (aside) {
+          try { aside.scrollTo({ top: 0, behavior: SG_REDUCED_MOTION ? 'auto' : 'smooth' }); }
+          catch (e) { aside.scrollTop = 0; }
+        }
+      }
+    });
 
     $('act-prov-prev').addEventListener('click', () => setProvince(state.activeProv - 1));
     $('act-prov-next').addEventListener('click', () => setProvince(state.activeProv + 1));
@@ -2995,6 +3218,7 @@
       if (state.selectedFu != null) renderFuCard();
       else layoutStrategyOverlays();
       resolveLabelCollisions();
+      updateStrategySiteVisibility();
     });
 
     applyCamera();
