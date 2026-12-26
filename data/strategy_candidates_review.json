@@ -53,6 +53,23 @@
           "banjing"
         ],
         "note": "春秋・三国・東晋・五代・宋元・元末の時代と遼東・浙江・福建の初出地域を補う10件。鴨淥江は原文の至正二十年と通説の至正二十四年（1364）が異なるため注記付き。"
+      },
+      {
+        "batch": "batch04",
+        "date": "2026-12-26",
+        "site_ids": [
+          "juzhou",
+          "shenqiao",
+          "wenchengzha",
+          "zhongweiqiao",
+          "jieqiao",
+          "hongchiling",
+          "changningshan",
+          "baichuying",
+          "dulangshan",
+          "leishuipu"
+        ],
+        "note": "スコア上位から時代・地域を補う10件。廣西（都狼山）・雲南（壘水舖）・貴州（白杵營）・陝西行都司（洪池嶺）の初出地域と明代後期（sym_wanming）の局地戦を補う。界橋は原文の初平三年（192）と通説の191年が異なり、長寧山・都狼山・白杵營・壘水舖は位置比定が不確実なため confidence 低。"
       }
     ]
   },
@@ -86,6 +103,16 @@
     "c0527f88a": {"name": "樊港", "status": "approved", "batch": "batch03", "linked_site_id": "fangang", "note": "乾寧四年（897）汴将朱友恭が樊港に浮橋を架けて武昌寨を抜く。建安十三年の劉備樊口屯も同地。武昌府武昌県西北五里、樊山南麓。"},
     "c4b163a0c": {"name": "潭飛漈", "status": "approved", "batch": "batch03", "linked_site_id": "tanfeiji", "note": "紹定三年（1230）晏頭陀の乱で劉純らが連城県南郷の潭飛漈を破り連城七十二砦を降す。原文は「紹定間」とのみ。宋は後に南平寨を置く。"},
     "cfbef81b5": {"name": "雲頂山", "status": "approved", "batch": "batch03", "linked_site_id": "yundingshan", "note": "寶祐六年（1258）蒙古の紐璘が雲頂山城を降し成都・彭・漢州を陥す。淳祐三年余玠が築城した金堂県南五十里の石城山。"},
-    "c5e2f3ba5": {"name": "半涇", "status": "approved", "batch": "batch03", "linked_site_id": "banjing", "note": "至正十四年（1354）董搏霄が方國珍を半涇で撃退、十七年（1357）張士誠将呂珍が方國珍を大破。蘇州府太倉州東三里の潮水の咽。"}
+    "c5e2f3ba5": {"name": "半涇", "status": "approved", "batch": "batch03", "linked_site_id": "banjing", "note": "至正十四年（1354）董搏霄が方國珍を半涇で撃退、十七年（1357）張士誠将呂珍が方國珍を大破。蘇州府太倉州東三里の潮水の咽。"},
+    "cff37e650": {"name": "橘洲", "status": "approved", "batch": "batch04", "linked_site_id": "juzhou", "note": "太清三年（549）湘東王繹の将鮑泉が湘州の河東王蕭譽を攻め、石槨寺に次いで橘洲でも敗れ長沙に退保。長沙府善化県西四里の湘江中洲で、現在の橘子洲。"},
+    "cd570c714": {"name": "深橋", "status": "approved", "batch": "batch04", "linked_site_id": "shenqiao", "note": "永明五年（487）荒人桓天生が北魏兵を引いて沘陽へ至り、齊の陳顯達が遣わした戴僧靜らに深橋で大破された。南陽府唐県南、沘陽（泌陽）の南四十里。"},
+    "c49cee592": {"name": "文成柵", "status": "approved", "batch": "batch04", "linked_site_id": "wenchengzha", "note": "元和十一年（816）高霞寓が鐵城（文成柵）で大敗、十二年（817）李愬が吳秀琳を降す。汝寧府遂平県西三十里、現在の遂平県文城郷。"},
+    "c5659b7a7": {"name": "中渭橋", "status": "approved", "batch": "batch04", "linked_site_id": "zhongweiqiao", "note": "至徳二載（757）唐の王伯倫らが中渭橋を破り苑門へ迫るも、武功から戻った燕軍に敗れ王伯倫戦死。西安府長安城北の渭水、唐の太極宮西・太倉北。"},
+    "c3b61a92c": {"name": "界橋", "status": "approved", "batch": "batch04", "linked_site_id": "jieqiao", "note": "初平三年（192、通説は191年）袁紹が界橋南二十里で公孫瓚を撃ち、界橋に追って大破。順德府廣宗県東、今の河北省威県東方家営。"},
+    "c2c4fd363": {"name": "洪池嶺", "status": "approved", "batch": "batch04", "linked_site_id": "hongchiling", "note": "隆安二年（398）羌酋梁飢を擊破した禿髮烏孤が洪池嶺南の五郡を得る。太元初にも前秦梁熙が前涼常據を洪池で破る。涼州衛東南の大山で、今の烏鞘嶺。"},
+    "c6d15f4b6": {"name": "長寧山", "status": "approved", "batch": "batch04", "linked_site_id": "changningshan", "note": "寶祐六年（1258）蒙古が劍州から長寧山を圍み宋兵を破り、鵝頂堡を降す。保寧府昭化県西南九十里。現在の蒼溪・劍閣交界とされるが原文の里程と合わず位置確度は低。"},
+    "c07f651a1": {"name": "白杵營", "status": "approved", "batch": "batch04", "linked_site_id": "baichuying", "note": "天啓二年（1622）安邦彥の亂で洪邊土司宋萬化が龍里を據り、救援の別將楊愈懋・郭象儀らが江門白杵營で戰死。貴陽府龍里衛東南。位置確度は低。"},
+    "c8b2050c5": {"name": "都狼山", "status": "approved", "batch": "batch04", "linked_site_id": "dulangshan", "note": "唐末、黄巢に呼応した溪峒蠻が桂州へ迫り、守將于向が都狼山で連勝するも洛陽坡で敗死し桂管陥落。桂林府永寧州北六十里（今の永福県百寿鎮北）。位置確度は低。"},
+    "ccbbbe761": {"name": "壘水舖", "status": "approved", "batch": "batch04", "linked_site_id": "leishuipu", "note": "天啓二年（1622）安邦彥の亂で普安・安南を救援する雲南官軍が、賊將羅應奎の偽降に誘われ壘水舖で伏兵に遭い全滅（李天常戦死）。曲靖府霑益州南二百里。明史紀事本末は疊水鋪に作る。位置確度は低。"}
   }
 }
