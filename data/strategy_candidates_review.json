@@ -19,6 +19,23 @@
           "xinting"
         ],
         "note": "候補抽出・スコア上位から、原文の戦闘記述と位置比定が明確な10件を検証して SITES / SITE_META に追加。"
+      },
+      {
+        "batch": "batch02",
+        "date": "2026-12-26",
+        "site_ids": [
+          "sanguan",
+          "shayuan",
+          "shicheng",
+          "wuguan",
+          "dongwoshui",
+          "xingcheng",
+          "zhiguan",
+          "shuiluocheng",
+          "baishuiguan",
+          "zengshancheng"
+        ],
+        "note": "スコア上位の關隘・城塞・古戰場から、府州別巻に原文抜粋が取れる10件を検証して追加。沙苑・白水關は原文の年次表記と通説が異なるため注記付き。"
       }
     ]
   },
@@ -32,6 +49,16 @@
     "c011f1e69": {"name": "鄧城", "status": "approved", "batch": "batch01", "linked_site_id": "dengcheng", "note": "永泰元年（498）北魏が南斉の崔慧景・蕭衍を破る。襄陽北西の鄧城遺址。"},
     "c06c5bcad": {"name": "戚城", "status": "approved", "batch": "batch01", "linked_site_id": "qicheng", "note": "梁貞明五年（919）李嗣源が王瓚を破る。明代開州北の戚城遺址。"},
     "cbd937f32": {"name": "古北口", "status": "approved", "batch": "batch01", "linked_site_id": "gubeikou", "note": "梁乾化三年（913）劉光濬が劉守光から古北口を攻略。燕山の長城関。"},
-    "cc286d93a": {"name": "新亭", "status": "approved", "batch": "batch01", "linked_site_id": "xinting", "note": "建炎四年（1130）岳飛が兀朮を新亭で邀撃。位置は建康南・江寧県南で確度は中。"}
+    "cc286d93a": {"name": "新亭", "status": "approved", "batch": "batch01", "linked_site_id": "xinting", "note": "建炎四年（1130）岳飛が兀朮を新亭で邀撃。位置は建康南・江寧県南で確度は中。"},
+    "ceab04b15": {"name": "散關", "status": "approved", "batch": "batch02", "linked_site_id": "sanguan", "note": "建興六年（228）諸葛亮が散關から出て陳倉を包圍、郝昭に阻まれ退却。位置は鳳翔府寶雞県西南・漢中府鳳縣東北の大散嶺。"},
+    "c84dac23c": {"name": "沙苑", "status": "approved", "batch": "batch02", "linked_site_id": "shayuan", "note": "537年（西魏大統三年）宇文泰が高歡を破る沙苑の戰い。原文は「大統四年」とするが通説は537年。同州南十二里の沙阜。"},
+    "c0b52186a": {"name": "石城", "status": "approved", "batch": "batch02", "linked_site_id": "shicheng", "note": "咸康五年（339）後趙夔安が石城を圍み竟陵太守李陽が拒破。承天府鍾祥県の漢水西岸。"},
+    "cf657decc": {"name": "武關", "status": "approved", "batch": "batch02", "linked_site_id": "wuguan", "note": "前207年劉邦が武關を破り關中へ入る。位置は商州東百八十里。source.excerpt は卷54の位置記述（戰闘記事は卷52「重險武關」）。"},
+    "cb635de24": {"name": "洞渦水", "status": "approved", "batch": "batch02", "linked_site_id": "dongwoshui", "note": "光化二年（899）周德威が洞渦河で汴軍を破り陳章を擒る。翌年（天復二年902）も李存審が洞渦で汴軍を破る。"},
+    "cee70deb1": {"name": "杏城", "status": "approved", "batch": "batch02", "linked_site_id": "xingcheng", "note": "太平真君七年（446）魏將乙拔らが蓋吳の反亂を平定。位置は中部県（今の黄陵県）西南。"},
+    "ca6cc02d0": {"name": "軹關", "status": "approved", "batch": "batch02", "linked_site_id": "zhiguan", "note": "咸和三年（328）後趙石虎が軹關から西入し前趙河東を擊つ。濟源県西北十五里の軹關陘。"},
+    "c8f5350f5": {"name": "水洛城", "status": "approved", "batch": "batch02", "linked_site_id": "shuiluocheng", "note": "永安三年（530）爾朱天光が水洛城の王慶雲・万俟道洛を討ち東城を拔く。靜寧州西南百里。"},
+    "c2568bf56": {"name": "白水關", "status": "approved", "batch": "batch02", "linked_site_id": "baishuiguan", "note": "劉璋が楊懷・高沛を白水關に置き、劉備が二人を斬り涪城へ進む。原文は建安十六年、通説は十七年（212）。寧羌州西南九十里。"},
+    "cc26c9430": {"name": "甑山城", "status": "approved", "batch": "batch02", "linked_site_id": "zengshancheng", "note": "天和二年（567）陳の程靈洗が舟師で甑山城を攻拔。漢川県東南十里。"}
   }
 }

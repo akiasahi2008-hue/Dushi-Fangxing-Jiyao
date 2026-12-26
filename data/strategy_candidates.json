@@ -20,63 +20,26 @@
       "entries_with_cues": 2012,
       "direct_entries": 581,
       "direct_leads": 565,
-      "covered_direct_leads": 20,
-      "covered_approved": 10,
-      "review_overrides": 10,
-      "candidates": 545,
-      "fort_candidates": 134,
+      "covered_direct_leads": 30,
+      "covered_approved": 20,
+      "review_overrides": 20,
+      "candidates": 535,
+      "fort_candidates": 126,
       "by_tier": {
-        "S": 84,
-        "A": 252,
-        "B": 189,
-        "C": 20
+        "S": 69,
+        "A": 254,
+        "B": 188,
+        "C": 24
       },
       "by_status": {
-        "new": 545
+        "new": 535
       }
     }
   },
   "candidates": [
     {
-      "candidate_id": "ceab04b15",
-      "rank": 1,
-      "tier": "S",
-      "name": "散關",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 52,
-      "vols": [
-        52
-      ],
-      "state": null,
-      "total_score": 95,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 25,
-        "importance": 17,
-        "coverage": 15,
-        "location": 15,
-        "strategy": 10,
-        "meta": 8,
-        "unique": 5
-      },
-      "flags": [
-        "no_state",
-        "short_name"
-      ],
-      "cue": "敗走",
-      "cue_count": 6,
-      "era_hint": "秦/三国/晋",
-      "excerpt": "光啓二年田令孜劫上自寶雞幸興元，以楊晟為興鳳節度使，守散關。邠寧帥朱玫來追，攻散關不克。繼而玫復遣將王行瑜攻散關，晟敗走。行瑜進屯鳳州，攻興州。天復二年李茂貞劫車駕幸鳳翔，朱全忠討之，軍於虢縣，遣將孔勍出散關，攻鳳州拔之，又拔秦、隴二州，至成州而還。",
-      "entry_len": 1246,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "cdb164bcb",
-      "rank": 2,
+      "rank": 1,
       "tier": "S",
       "name": "三店",
       "name_class": "other",
@@ -112,7 +75,7 @@
     },
     {
       "candidate_id": "c96cf81b2",
-      "rank": 3,
+      "rank": 2,
       "tier": "S",
       "name": "鴨淥江",
       "name_class": "nature",
@@ -146,7 +109,7 @@
     },
     {
       "candidate_id": "ce436f8e5",
-      "rank": 4,
+      "rank": 3,
       "tier": "S",
       "name": "涇水",
       "name_class": "nature",
@@ -182,121 +145,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c84dac23c",
-      "rank": 5,
-      "tier": "S",
-      "name": "沙苑",
-      "name_class": "other",
-      "is_fort_candidate": false,
-      "vol": 54,
-      "vols": [
-        54
-      ],
-      "state": null,
-      "total_score": 92,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 25,
-        "importance": 20,
-        "coverage": 15,
-        "location": 15,
-        "strategy": 4,
-        "meta": 8,
-        "unique": 5
-      },
-      "flags": [
-        "no_state",
-        "short_name"
-      ],
-      "cue": "大破",
-      "cue_count": 4,
-      "era_hint": "晋/唐/宋",
-      "excerpt": "光啓初，田令孜召畦延帥朱玫、鳳翔帥李昌符，共屯沙苑，討河中王重榮。重榮濟河，敗同州兵。又邀李克用兵至，俱壁沙苑，大破鳳翔、畦延之兵。進逼京師，天子出走。朱梁貞明六年晉將李存審救同州，敗梁將劉𣘼兵。",
-      "entry_len": 674,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
-      "candidate_id": "c0b52186a",
-      "rank": 6,
-      "tier": "S",
-      "name": "石城",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 77,
-      "vols": [
-        63,
-        77,
-        92
-      ],
-      "state": "湖廣|承天府",
-      "total_score": 91,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 25,
-        "importance": 18,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 4
-      },
-      "flags": [
-        "ambiguous_name",
-        "short_name"
-      ],
-      "cue": "為曾所敗",
-      "cue_count": 4,
-      "era_hint": "晋/隋/唐",
-      "excerpt": "《元和志》：「長壽城，本古之石城，背山臨漢水，吳於此置牙門戍。晉羊祜亦置戍焉。惠帝元康九年分江夏西部都尉置竟陵郡，治石城。建興三年陶侃圍杜曾於石城，為曾所敗。鹹康五年庾亮欲移鎮石城，不果。",
-      "entry_len": 459,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
-      "candidate_id": "cf657decc",
-      "rank": 7,
-      "tier": "S",
-      "name": "武關",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 52,
-      "vols": [
-        52
-      ],
-      "state": null,
-      "total_score": 91,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 17,
-        "coverage": 15,
-        "location": 13,
-        "strategy": 10,
-        "meta": 8,
-        "unique": 5
-      },
-      "flags": [
-        "no_state",
-        "short_name"
-      ],
-      "cue": "為李克用所敗",
-      "cue_count": 3,
-      "era_hint": "春秋/秦/晋",
-      "excerpt": "）敗沘兵，遂取藍田。又是時江、淮朝貢為淮西李希烈所阻，皆繇宣、饒、荊、襄趣武關。中和四年黃巢為李克用所敗，自藍田入商山，從武關逸去。五代至宋皆置兵於此，以為商、洛、宛、鄧之防。",
-      "entry_len": 1785,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "cd73d692b",
-      "rank": 8,
+      "rank": 4,
       "tier": "S",
       "name": "西海",
       "name_class": "nature",
@@ -333,7 +183,7 @@
     },
     {
       "candidate_id": "c7b303a7d",
-      "rank": 9,
+      "rank": 5,
       "tier": "S",
       "name": "睢水",
       "name_class": "nature",
@@ -370,7 +220,7 @@
     },
     {
       "candidate_id": "c32a8e40e",
-      "rank": 10,
+      "rank": 6,
       "tier": "S",
       "name": "榆谷",
       "name_class": "nature",
@@ -407,7 +257,7 @@
     },
     {
       "candidate_id": "c8ab43cd7",
-      "rank": 11,
+      "rank": 7,
       "tier": "S",
       "name": "石輦鐸",
       "name_class": "other",
@@ -442,42 +292,8 @@
       "note": ""
     },
     {
-      "candidate_id": "cb635de24",
-      "rank": 12,
-      "tier": "S",
-      "name": "洞渦水",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 40,
-      "vols": [
-        40
-      ],
-      "state": "山西|太原府",
-      "total_score": 90,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 25,
-        "importance": 17,
-        "coverage": 15,
-        "location": 13,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "進薄",
-      "cue_count": 4,
-      "era_hint": "晋/唐/宋",
-      "excerpt": "五年氏叔琮等分道侵河東，出石會關，營於洞渦驛，進抵晉陽，不能克。既而河東將李存審敗汴軍於洞渦，汴軍引退。宋開寶初李繼勳等侵太原與北漢戰於洞渦河，大破之，進薄太原。",
-      "entry_len": 230,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "cb7583da0",
-      "rank": 13,
+      "rank": 8,
       "tier": "S",
       "name": "洮河",
       "name_class": "nature",
@@ -514,7 +330,7 @@
     },
     {
       "candidate_id": "cd3faa370",
-      "rank": 14,
+      "rank": 9,
       "tier": "S",
       "name": "黑山",
       "name_class": "nature",
@@ -551,114 +367,8 @@
       "note": ""
     },
     {
-      "candidate_id": "cc034438b",
-      "rank": 15,
-      "tier": "S",
-      "name": "合河關",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 40,
-      "vols": [
-        40
-      ],
-      "state": "山西|太原府",
-      "total_score": 88,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 12,
-        "coverage": 15,
-        "location": 13,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "掩擊",
-      "cue_count": 2,
-      "era_hint": "唐/宋/元",
-      "excerpt": "有合河津，唐置關於此。」趙珣《聚米圖經》：「關在府州東南二百里。」唐開元九年，幷州長史張説出合河關，掩擊叛衆於銀城、連谷，大破之。宋慶曆元年，趙元昊陷豐州，遣兵分屯要害以絕麟州餉道，議者請棄河外保合河津，即此也。",
-      "entry_len": 156,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
-      "candidate_id": "cee70deb1",
-      "rank": 16,
-      "tier": "S",
-      "name": "杏城",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 57,
-      "vols": [
-        57
-      ],
-      "state": "陝西|延安府",
-      "total_score": 88,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 12,
-        "coverage": 15,
-        "location": 13,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "擊破",
-      "cue_count": 2,
-      "era_hint": "秦/晋/隋",
-      "excerpt": "晉因之，置杏城鎮。昇平初，姚襄將圖關中，自北屈進屯杏城。又興寧年，匈奴右賢王曹寇秦杏城。秦主堅自將擊破之，因北巡朔方，撫諸胡。苻生之弟幼，遂帥杏城之衆，乘虛襲長安。",
-      "entry_len": 376,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
-      "candidate_id": "ca6cc02d0",
-      "rank": 17,
-      "tier": "S",
-      "name": "軹關",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 49,
-      "vols": [
-        49
-      ],
-      "state": "河南|懷慶府",
-      "total_score": 88,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 12,
-        "coverage": 15,
-        "location": 13,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "為齊所敗",
-      "cue_count": 2,
-      "era_hint": "晋/元",
-      "excerpt": "又北齊主湛河清二年遣斛律光築勳掌城於軹關，仍築長城二百里，置十二戍。宇文周保定四年楊ɡ與齊戰，出軹關，引兵深入，為齊所敗。又建德四年韋孝寬陳伐齊之策，曰：「大軍出軹關，方軌而進。",
-      "entry_len": 287,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c696ff20e",
-      "rank": 18,
+      "rank": 10,
       "tier": "S",
       "name": "鹹子關",
       "name_class": "fort_admin",
@@ -695,7 +405,7 @@
     },
     {
       "candidate_id": "c10bcf0c2",
-      "rank": 19,
+      "rank": 11,
       "tier": "S",
       "name": "陰山",
       "name_class": "nature",
@@ -731,7 +441,7 @@
     },
     {
       "candidate_id": "c7c7881da",
-      "rank": 20,
+      "rank": 12,
       "tier": "S",
       "name": "霍山",
       "name_class": "nature",
@@ -767,42 +477,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c8f5350f5",
-      "rank": 21,
-      "tier": "S",
-      "name": "水洛城",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 58,
-      "vols": [
-        58
-      ],
-      "state": "陝西|平涼府",
-      "total_score": 87,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 15,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "追擊",
-      "cue_count": 3,
-      "era_hint": "秦/晋/隋",
-      "excerpt": "北魏永安末，賊帥万俟道洛為爾朱天光所敗，自高平走降略陽賊帥王慶雲。慶雲遂稱帝於水洛城。天光追擊之，帥諸軍入隴，至水洛城。慶雲、道洛出戰而敗，拔其東城。賊並兵趣西城，西城無水，為天光所擒。",
-      "entry_len": 382,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c4a74ef5a",
-      "rank": 22,
+      "rank": 13,
       "tier": "S",
       "name": "清河",
       "name_class": "nature",
@@ -838,44 +514,8 @@
       "note": ""
     },
     {
-      "candidate_id": "cb4216389",
-      "rank": 23,
-      "tier": "S",
-      "name": "湨水",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 49,
-      "vols": [
-        49
-      ],
-      "state": "河南|懷慶府",
-      "total_score": 87,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 25,
-        "importance": 18,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "戰於",
-      "cue_count": 4,
-      "era_hint": "春秋/晋/隋",
-      "excerpt": "晉永康二年成都王穎起兵鄴城討趙王倫，與倫將孫會等大戰於湨水，會等敗走，穎遂長驅濟河。又隋仁壽末，漢王諒舉兵幷州，其將餘公理屯河陽，與隋將史祥戰於湨水，為祥所敗。",
-      "entry_len": 205,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c4b163a0c",
-      "rank": 24,
+      "rank": 14,
       "tier": "S",
       "name": "潭飛漈",
       "name_class": "other",
@@ -909,7 +549,7 @@
     },
     {
       "candidate_id": "cfbef81b5",
-      "rank": 25,
+      "rank": 15,
       "tier": "S",
       "name": "雲頂山",
       "name_class": "nature",
@@ -942,42 +582,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c2568bf56",
-      "rank": 26,
-      "tier": "S",
-      "name": "白水關",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 56,
-      "vols": [
-        56
-      ],
-      "state": "陝西|漢中府",
-      "total_score": 86,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 17,
-        "coverage": 6,
-        "location": 15,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "進圍",
-      "cue_count": 3,
-      "era_hint": "三国/晋/宋",
-      "excerpt": "晉大寧初，成李雄遣其將李含等出白水，李壽等出陰平，擊仇池楊難敵，含等敗歿。梁天監十四年任大洪破魏東洛、除口二戍，進圍白水關城。魏益州刺史傅豎眼，遣將薑喜擊走之。",
-      "entry_len": 640,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "cece96c7e",
-      "rank": 27,
+      "rank": 16,
       "tier": "S",
       "name": "板江堡",
       "name_class": "fort_admin",
@@ -1011,7 +617,7 @@
     },
     {
       "candidate_id": "c9f5d80e5",
-      "rank": 28,
+      "rank": 17,
       "tier": "S",
       "name": "洮湖",
       "name_class": "nature",
@@ -1048,7 +654,7 @@
     },
     {
       "candidate_id": "cfae798d9",
-      "rank": 29,
+      "rank": 18,
       "tier": "S",
       "name": "竹嶺",
       "name_class": "nature",
@@ -1084,7 +690,7 @@
     },
     {
       "candidate_id": "cad77394c",
-      "rank": 30,
+      "rank": 19,
       "tier": "S",
       "name": "邢浦",
       "name_class": "other",
@@ -1120,7 +726,7 @@
     },
     {
       "candidate_id": "cff37e650",
-      "rank": 31,
+      "rank": 20,
       "tier": "S",
       "name": "橘洲",
       "name_class": "nature",
@@ -1155,8 +761,42 @@
       "note": ""
     },
     {
+      "candidate_id": "cc034438b",
+      "rank": 21,
+      "tier": "S",
+      "name": "合河關",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 40,
+      "vols": [
+        40
+      ],
+      "state": "山西|太原府",
+      "total_score": 85,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 23,
+        "importance": 12,
+        "coverage": 12,
+        "location": 13,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "掩擊",
+      "cue_count": 2,
+      "era_hint": "唐/宋/元",
+      "excerpt": "有合河津，唐置關於此。」趙珣《聚米圖經》：「關在府州東南二百里。」唐開元九年，幷州長史張説出合河關，掩擊叛衆於銀城、連谷，大破之。宋慶曆元年，趙元昊陷豐州，遣兵分屯要害以絕麟州餉道，議者請棄河外保合河津，即此也。",
+      "entry_len": 156,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "cd570c714",
-      "rank": 32,
+      "rank": 22,
       "tier": "S",
       "name": "深橋",
       "name_class": "nature",
@@ -1191,80 +831,8 @@
       "note": ""
     },
     {
-      "candidate_id": "ca01d3e04",
-      "rank": 33,
-      "tier": "S",
-      "name": "頭山",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 58,
-      "vols": [
-        58
-      ],
-      "state": "陝西|平涼府",
-      "total_score": 85,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 20,
-        "importance": 17,
-        "coverage": 15,
-        "location": 13,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "破之",
-      "cue_count": 2,
-      "era_hint": "秦/晋/隋",
-      "excerpt": "後漢建武七年隗囂攻來歙於略陽，使其將王孟塞雞頭道。晉咸和七年後趙石生起兵長安，討石虎不克，匿於雞頭山。隋開皇二年突厥入寇，韓增壽破之於雞頭山，是也。亦謂之牽屯山。",
-      "entry_len": 334,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
-      "candidate_id": "c7d03904a",
-      "rank": 34,
-      "tier": "S",
-      "name": "平亭",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 58,
-      "vols": [
-        58
-      ],
-      "state": "陝西|平涼府",
-      "total_score": 84,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 10,
-        "coverage": 15,
-        "location": 13,
-        "strategy": 8,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "為賀拔嶽所敗",
-      "cue_count": 2,
-      "era_hint": "元",
-      "excerpt": "平亭，（在州北。元魏永安三年高平賊万俟醜奴為賀拔嶽所敗，棄岐州北走安定，置柵於平亭。既而爾朱天光進下安定，醜奴棄平亭北遁。又彭坑，在州西北。元魏正光末，高平賊帥万俟醜奴等屯安定西彭坑。",
-      "entry_len": 120,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c7fbef8c3",
-      "rank": 35,
+      "rank": 23,
       "tier": "S",
       "name": "撥換城",
       "name_class": "fort_admin",
@@ -1299,58 +867,24 @@
       "note": ""
     },
     {
-      "candidate_id": "cc26c9430",
-      "rank": 36,
+      "candidate_id": "cb4216389",
+      "rank": 24,
       "tier": "S",
-      "name": "甑山城",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 76,
-      "vols": [
-        76
-      ],
-      "state": "湖廣|漢陽府",
-      "total_score": 84,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 15,
-        "coverage": 15,
-        "location": 6,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "為杜曾所敗",
-      "cue_count": 2,
-      "era_hint": "晋/隋/元",
-      "excerpt": "甑山城，（縣東南十里。《晉書》：「朱伺為杜曾所敗，自揚口壘就王е於甑山。甑山城，蓋е所築，以山為名。梁置甑山縣，為梁安郡治。西魏為魏安郡治，兼置江州。廢帝欽二年改曰沔州。",
-      "entry_len": 253,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
-      "candidate_id": "c66379ce5",
-      "rank": 37,
-      "tier": "S",
-      "name": "蒙山",
+      "name": "湨水",
       "name_class": "nature",
       "is_fort_candidate": false,
-      "vol": 40,
+      "vol": 49,
       "vols": [
-        40
+        49
       ],
-      "state": "山西|太原府",
+      "state": "河南|懷慶府",
       "total_score": 84,
       "manual_adjust": 0,
       "scores": {
-        "clarity": 22,
-        "importance": 17,
-        "coverage": 15,
-        "location": 10,
+        "clarity": 25,
+        "importance": 18,
+        "coverage": 12,
+        "location": 9,
         "strategy": 5,
         "meta": 10,
         "unique": 5
@@ -1358,11 +892,11 @@
       "flags": [
         "short_name"
       ],
-      "cue": "為契丹所敗",
-      "cue_count": 5,
-      "era_hint": "晋/隋/唐",
-      "excerpt": "唐天復二年河東將李嗣昭等取慈、隰二州，為汴軍所敗，汴軍乘勝攻河東，嗣昭等依西山得還；又後唐清泰三年，張敬達等圍石敬瑭於太原，契丹救太原，敬達等陳於城西北山下，戰於汾曲，為契丹所敗；",
-      "entry_len": 261,
+      "cue": "戰於",
+      "cue_count": 4,
+      "era_hint": "春秋/晋/隋",
+      "excerpt": "晉永康二年成都王穎起兵鄴城討趙王倫，與倫將孫會等大戰於湨水，會等敗走，穎遂長驅濟河。又隋仁壽末，漢王諒舉兵幷州，其將餘公理屯河陽，與隋將史祥戰於湨水，為祥所敗。",
+      "entry_len": 205,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
@@ -1370,7 +904,7 @@
     },
     {
       "candidate_id": "c5e2f3ba5",
-      "rank": 38,
+      "rank": 25,
       "tier": "S",
       "name": "半涇",
       "name_class": "other",
@@ -1406,7 +940,7 @@
     },
     {
       "candidate_id": "c0527f88a",
-      "rank": 39,
+      "rank": 26,
       "tier": "S",
       "name": "樊港",
       "name_class": "other",
@@ -1442,7 +976,7 @@
     },
     {
       "candidate_id": "ccfcd878a",
-      "rank": 40,
+      "rank": 27,
       "tier": "S",
       "name": "倉亭津",
       "name_class": "nature",
@@ -1475,46 +1009,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c5b703e0f",
-      "rank": 41,
-      "tier": "S",
-      "name": "三城",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 57,
-      "vols": [
-        33,
-        57
-      ],
-      "state": "陝西|延安府",
-      "total_score": 83,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 12,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 4
-      },
-      "flags": [
-        "ambiguous_name",
-        "short_name"
-      ],
-      "cue": "為羌所敗",
-      "cue_count": 3,
-      "era_hint": "秦/晋/元",
-      "excerpt": "《志》雲：「魏晉間所置，為戍守處。晉咸和年，北羌王薄勾大等侵擾北地、馮翊。石虎使其將郭敖、石斌等擊破之。勾大奔馬蘭山，郭敖乘勝逐北，為羌所敗。斌收軍保三城。又元興中，姚興欲以三城朔方雜裔配赫連勃勃守高平，不果。",
-      "entry_len": 192,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c86f363e9",
-      "rank": 42,
+      "rank": 28,
       "tier": "S",
       "name": "索西城",
       "name_class": "fort_admin",
@@ -1548,7 +1044,7 @@
     },
     {
       "candidate_id": "c02b49d57",
-      "rank": 43,
+      "rank": 29,
       "tier": "S",
       "name": "魯城",
       "name_class": "fort_admin",
@@ -1583,42 +1079,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c5659b7a7",
-      "rank": 44,
-      "tier": "S",
-      "name": "中渭橋",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 83,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 25,
-        "importance": 17,
-        "coverage": 6,
-        "location": 13,
-        "strategy": 7,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "破之",
-      "cue_count": 4,
-      "era_hint": "秦/晋/唐",
-      "excerpt": "宋敏求曰：「漢之渭橋，約其地望，即唐太極宮西，而太倉北也。亦曰中渭橋。漢文帝二年行出中渭橋，即此。唐至德二載，安慶緒之黨據長安，別將王伯倫等攻中渭橋，破之，乘勝至苑門，敗死。",
-      "entry_len": 862,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c83b2ccc3",
-      "rank": 45,
+      "rank": 30,
       "tier": "S",
       "name": "白藤江口",
       "name_class": "fort_admin",
@@ -1655,7 +1117,7 @@
     },
     {
       "candidate_id": "cda38f160",
-      "rank": 46,
+      "rank": 31,
       "tier": "S",
       "name": "高黎共山",
       "name_class": "nature",
@@ -1690,44 +1152,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c1e86680a",
-      "rank": 47,
-      "tier": "S",
-      "name": "藍谷",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 40,
-      "vols": [
-        40
-      ],
-      "state": "山西|太原府",
-      "total_score": 83,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 10,
-        "coverage": 15,
-        "location": 15,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "戰於",
-      "cue_count": 2,
-      "era_hint": "",
-      "excerpt": "藍谷，（在縣西南。胡氏曰：「蒙山西南有藍谷。」永嘉六年劉曜自蒙山遁歸，拓跋猗盧追之，戰於藍谷，曜兵大敗。建興初劉琨復與猗盧謀討劉聰，琨進據藍谷。是也。志雲：今縣西十八里有黃蘆谷，又縣西北二十五里有井谷，西南二十五里有葦谷。",
-      "entry_len": 130,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c7a30022f",
-      "rank": 48,
+      "rank": 32,
       "tier": "S",
       "name": "若耶山",
       "name_class": "nature",
@@ -1761,7 +1187,7 @@
     },
     {
       "candidate_id": "c1fed823e",
-      "rank": 49,
+      "rank": 33,
       "tier": "S",
       "name": "東府城",
       "name_class": "fort_admin",
@@ -1795,7 +1221,7 @@
     },
     {
       "candidate_id": "cd3bfa0e3",
-      "rank": 50,
+      "rank": 34,
       "tier": "S",
       "name": "丁奚城",
       "name_class": "fort_admin",
@@ -1828,42 +1254,8 @@
       "note": ""
     },
     {
-      "candidate_id": "cc5792880",
-      "rank": 51,
-      "tier": "S",
-      "name": "土墱寨",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 40,
-      "vols": [
-        40
-      ],
-      "state": "山西|太原府",
-      "total_score": 82,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 10,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "掩擊",
-      "cue_count": 2,
-      "era_hint": "宋/元",
-      "excerpt": "東魏武定元年高歡築長城於肆州北山，西自馬陵，東至土墱。宋雍熙三年契丹寇代州，張齊賢卻之。乃北走，齊賢先伏步卒二千於土墱寨掩擊之，契丹大敗。《九域志》崞縣有土墱寨。",
-      "entry_len": 107,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "cebe7484f",
-      "rank": 52,
+      "rank": 35,
       "tier": "S",
       "name": "崇岡鎮",
       "name_class": "fort_admin",
@@ -1896,42 +1288,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c3b247930",
-      "rank": 53,
-      "tier": "S",
-      "name": "虎北口",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 40,
-      "vols": [
-        40
-      ],
-      "state": "山西|太原府",
-      "total_score": 82,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 10,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "大敗",
-      "cue_count": 2,
-      "era_hint": "晋/唐/五代",
-      "excerpt": "五代唐清泰三年張敬達攻河東，遣兵戍虎北口。既而圍石敬瑭於晉陽，契丹來救，騎兵自揚武谷而南至晉陽，陳於汾北之虎北口，唐兵陳於城西北山下，戰於汾陽曲。唐兵大敗。契丹尋還營虎北口，敬瑭出北門見契丹主於此。",
-      "entry_len": 109,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c9ad74115",
-      "rank": 54,
+      "rank": 36,
       "tier": "S",
       "name": "馬家口",
       "name_class": "fort_admin",
@@ -1967,7 +1325,7 @@
     },
     {
       "candidate_id": "c4eaf6961",
-      "rank": 55,
+      "rank": 37,
       "tier": "S",
       "name": "李子關",
       "name_class": "fort_admin",
@@ -2001,7 +1359,7 @@
     },
     {
       "candidate_id": "c1c96f1e9",
-      "rank": 56,
+      "rank": 38,
       "tier": "S",
       "name": "琉球",
       "name_class": "other",
@@ -2037,7 +1395,7 @@
     },
     {
       "candidate_id": "c89c7e65f",
-      "rank": 57,
+      "rank": 39,
       "tier": "S",
       "name": "遼水",
       "name_class": "nature",
@@ -2073,7 +1431,7 @@
     },
     {
       "candidate_id": "cb298441e",
-      "rank": 58,
+      "rank": 40,
       "tier": "S",
       "name": "西洱河",
       "name_class": "nature",
@@ -2109,7 +1467,7 @@
     },
     {
       "candidate_id": "c0be57113",
-      "rank": 59,
+      "rank": 41,
       "tier": "S",
       "name": "梁山",
       "name_class": "nature",
@@ -2149,7 +1507,7 @@
     },
     {
       "candidate_id": "c98701bf4",
-      "rank": 60,
+      "rank": 42,
       "tier": "S",
       "name": "青山",
       "name_class": "nature",
@@ -2186,8 +1544,44 @@
       "note": ""
     },
     {
+      "candidate_id": "ca01d3e04",
+      "rank": 43,
+      "tier": "S",
+      "name": "頭山",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 58,
+      "vols": [
+        58
+      ],
+      "state": "陝西|平涼府",
+      "total_score": 82,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 17,
+        "coverage": 12,
+        "location": 13,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "破之",
+      "cue_count": 2,
+      "era_hint": "秦/晋/隋",
+      "excerpt": "後漢建武七年隗囂攻來歙於略陽，使其將王孟塞雞頭道。晉咸和七年後趙石生起兵長安，討石虎不克，匿於雞頭山。隋開皇二年突厥入寇，韓增壽破之於雞頭山，是也。亦謂之牽屯山。",
+      "entry_len": 334,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c35c071bc",
-      "rank": 61,
+      "rank": 44,
       "tier": "S",
       "name": "彭城洲",
       "name_class": "nature",
@@ -2221,7 +1615,7 @@
     },
     {
       "candidate_id": "c81549f73",
-      "rank": 62,
+      "rank": 45,
       "tier": "S",
       "name": "滍水",
       "name_class": "nature",
@@ -2256,8 +1650,44 @@
       "note": ""
     },
     {
+      "candidate_id": "c7d03904a",
+      "rank": 46,
+      "tier": "S",
+      "name": "平亭",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 58,
+      "vols": [
+        58
+      ],
+      "state": "陝西|平涼府",
+      "total_score": 81,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 23,
+        "importance": 10,
+        "coverage": 12,
+        "location": 13,
+        "strategy": 8,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "為賀拔嶽所敗",
+      "cue_count": 2,
+      "era_hint": "元",
+      "excerpt": "平亭，（在州北。元魏永安三年高平賊万俟醜奴為賀拔嶽所敗，棄岐州北走安定，置柵於平亭。既而爾朱天光進下安定，醜奴棄平亭北遁。又彭坑，在州西北。元魏正光末，高平賊帥万俟醜奴等屯安定西彭坑。",
+      "entry_len": 120,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "ccfe5d91b",
-      "rank": 63,
+      "rank": 47,
       "tier": "S",
       "name": "石頭大寨",
       "name_class": "fort_admin",
@@ -2290,44 +1720,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c3bbbad95",
-      "rank": 64,
-      "tier": "S",
-      "name": "貳城",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 57,
-      "vols": [
-        57
-      ],
-      "state": "陝西|延安府",
-      "total_score": 81,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 20,
-        "importance": 12,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "拔其",
-      "cue_count": 2,
-      "era_hint": "秦/晋/宋",
-      "excerpt": "年，勃勃南略安定，徙其民於貳城，既而秦復取之。年，妖賊李弘等屯於貳城，興自將擊平之。宋元嘉年，魏將娥清等攻夏，拔其貳城，是也。胡氏曰：「貳縣城，當在杏城西北、平涼東南。",
-      "entry_len": 219,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c37888747",
-      "rank": 65,
+      "rank": 48,
       "tier": "S",
       "name": "繁城",
       "name_class": "fort_admin",
@@ -2363,7 +1757,7 @@
     },
     {
       "candidate_id": "cd0de10b4",
-      "rank": 66,
+      "rank": 49,
       "tier": "S",
       "name": "渝關",
       "name_class": "fort_admin",
@@ -2401,7 +1795,7 @@
     },
     {
       "candidate_id": "c6c70e5d5",
-      "rank": 67,
+      "rank": 50,
       "tier": "S",
       "name": "馬蘭山",
       "name_class": "nature",
@@ -2436,8 +1830,44 @@
       "note": ""
     },
     {
+      "candidate_id": "c66379ce5",
+      "rank": 51,
+      "tier": "S",
+      "name": "蒙山",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 40,
+      "vols": [
+        40
+      ],
+      "state": "山西|太原府",
+      "total_score": 81,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 22,
+        "importance": 17,
+        "coverage": 12,
+        "location": 10,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "為契丹所敗",
+      "cue_count": 5,
+      "era_hint": "晋/隋/唐",
+      "excerpt": "唐天復二年河東將李嗣昭等取慈、隰二州，為汴軍所敗，汴軍乘勝攻河東，嗣昭等依西山得還；又後唐清泰三年，張敬達等圍石敬瑭於太原，契丹救太原，敬達等陳於城西北山下，戰於汾曲，為契丹所敗；",
+      "entry_len": 261,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "ca487fcd3",
-      "rank": 68,
+      "rank": 52,
       "tier": "S",
       "name": "靈溪",
       "name_class": "nature",
@@ -2472,42 +1902,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c2a29beac",
-      "rank": 69,
-      "tier": "S",
-      "name": "駱駝堰",
-      "name_class": "other",
-      "is_fort_candidate": false,
-      "vol": 57,
-      "vols": [
-        57
-      ],
-      "state": "陝西|延安府",
-      "total_score": 81,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 20,
-        "importance": 12,
-        "coverage": 15,
-        "location": 15,
-        "strategy": 4,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "破之",
-      "cue_count": 2,
-      "era_hint": "唐/元",
-      "excerpt": "駱駝堰，（在縣西北百里。《唐志》：「開元年，叛胡及党項攻銀城連谷。張説出合河關掩擊破之，追至駱駝堰。寇走入鐵建山。説安集党項，置麟州以鎮撫之。即今縣也。或曰，堰蓋近榆林之奢延水。",
-      "entry_len": 101,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c8354ff05",
-      "rank": 70,
+      "rank": 53,
       "tier": "S",
       "name": "小長安聚",
       "name_class": "other",
@@ -2541,7 +1937,7 @@
     },
     {
       "candidate_id": "c49cee592",
-      "rank": 71,
+      "rank": 54,
       "tier": "S",
       "name": "文成柵",
       "name_class": "other",
@@ -2574,8 +1970,46 @@
       "note": ""
     },
     {
+      "candidate_id": "c5b703e0f",
+      "rank": 55,
+      "tier": "S",
+      "name": "三城",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 57,
+      "vols": [
+        33,
+        57
+      ],
+      "state": "陝西|延安府",
+      "total_score": 80,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 23,
+        "importance": 12,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 4
+      },
+      "flags": [
+        "ambiguous_name",
+        "short_name"
+      ],
+      "cue": "為羌所敗",
+      "cue_count": 3,
+      "era_hint": "秦/晋/元",
+      "excerpt": "《志》雲：「魏晉間所置，為戍守處。晉咸和年，北羌王薄勾大等侵擾北地、馮翊。石虎使其將郭敖、石斌等擊破之。勾大奔馬蘭山，郭敖乘勝逐北，為羌所敗。斌收軍保三城。又元興中，姚興欲以三城朔方雜裔配赫連勃勃守高平，不果。",
+      "entry_len": 192,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "ca0de3c5a",
-      "rank": 72,
+      "rank": 56,
       "tier": "S",
       "name": "景罕寨",
       "name_class": "fort_admin",
@@ -2609,7 +2043,7 @@
     },
     {
       "candidate_id": "c50d134bb",
-      "rank": 73,
+      "rank": 57,
       "tier": "S",
       "name": "樂亭",
       "name_class": "fort_admin",
@@ -2646,7 +2080,7 @@
     },
     {
       "candidate_id": "c3b3c4dbd",
-      "rank": 74,
+      "rank": 58,
       "tier": "S",
       "name": "櫟城",
       "name_class": "fort_admin",
@@ -2682,7 +2116,7 @@
     },
     {
       "candidate_id": "cc1f2624f",
-      "rank": 75,
+      "rank": 59,
       "tier": "S",
       "name": "七星關",
       "name_class": "fort_admin",
@@ -2718,7 +2152,7 @@
     },
     {
       "candidate_id": "c52a174e2",
-      "rank": 76,
+      "rank": 60,
       "tier": "S",
       "name": "磨鳱隘",
       "name_class": "fort_admin",
@@ -2751,36 +2185,34 @@
       "note": ""
     },
     {
-      "candidate_id": "c51a5153d",
-      "rank": 77,
+      "candidate_id": "c5659b7a7",
+      "rank": 61,
       "tier": "S",
-      "name": "汾水",
+      "name": "中渭橋",
       "name_class": "nature",
       "is_fort_candidate": false,
-      "vol": 40,
+      "vol": 53,
       "vols": [
-        40
+        53
       ],
-      "state": "山西|太原府",
+      "state": "陝西|西安府",
       "total_score": 80,
       "manual_adjust": 0,
       "scores": {
-        "clarity": 20,
-        "importance": 14,
-        "coverage": 15,
-        "location": 9,
+        "clarity": 25,
+        "importance": 17,
+        "coverage": 3,
+        "location": 13,
         "strategy": 7,
         "meta": 10,
         "unique": 5
       },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "陷其",
-      "cue_count": 3,
-      "era_hint": "晋/唐/五代",
-      "excerpt": "石晉開運三年契丹入汴，分軍自土門西入河東，軍於南川，既而引還。宋開寶二年親徵太原、壅汾、晉二水灌其城，北漢大恐，汾水尋陷其南城。太平興國四年伐太原，駐蹕汾東及城下，引汾河、晉祠水灌之，隳其故城。",
-      "entry_len": 323,
+      "flags": [],
+      "cue": "破之",
+      "cue_count": 4,
+      "era_hint": "秦/晋/唐",
+      "excerpt": "宋敏求曰：「漢之渭橋，約其地望，即唐太極宮西，而太倉北也。亦曰中渭橋。漢文帝二年行出中渭橋，即此。唐至德二載，安慶緒之黨據長安，別將王伯倫等攻中渭橋，破之，乘勝至苑門，敗死。",
+      "entry_len": 862,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
@@ -2788,7 +2220,7 @@
     },
     {
       "candidate_id": "cbe791ad2",
-      "rank": 78,
+      "rank": 62,
       "tier": "S",
       "name": "雁橋",
       "name_class": "nature",
@@ -2823,8 +2255,44 @@
       "note": ""
     },
     {
+      "candidate_id": "c1e86680a",
+      "rank": 63,
+      "tier": "S",
+      "name": "藍谷",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 40,
+      "vols": [
+        40
+      ],
+      "state": "山西|太原府",
+      "total_score": 80,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 23,
+        "importance": 10,
+        "coverage": 12,
+        "location": 15,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "戰於",
+      "cue_count": 2,
+      "era_hint": "",
+      "excerpt": "藍谷，（在縣西南。胡氏曰：「蒙山西南有藍谷。」永嘉六年劉曜自蒙山遁歸，拓跋猗盧追之，戰於藍谷，曜兵大敗。建興初劉琨復與猗盧謀討劉聰，琨進據藍谷。是也。志雲：今縣西十八里有黃蘆谷，又縣西北二十五里有井谷，西南二十五里有葦谷。",
+      "entry_len": 130,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c10303b46",
-      "rank": 79,
+      "rank": 64,
       "tier": "S",
       "name": "賀蘭山",
       "name_class": "nature",
@@ -2860,7 +2328,7 @@
     },
     {
       "candidate_id": "c7edda7b7",
-      "rank": 80,
+      "rank": 65,
       "tier": "S",
       "name": "金沙江",
       "name_class": "nature",
@@ -2899,7 +2367,7 @@
     },
     {
       "candidate_id": "cf85d1fb8",
-      "rank": 81,
+      "rank": 66,
       "tier": "S",
       "name": "點蒼山",
       "name_class": "nature",
@@ -2935,7 +2403,7 @@
     },
     {
       "candidate_id": "cfc3973a7",
-      "rank": 82,
+      "rank": 67,
       "tier": "S",
       "name": "金馬山",
       "name_class": "nature",
@@ -2969,7 +2437,7 @@
     },
     {
       "candidate_id": "c6ca09ab4",
-      "rank": 83,
+      "rank": 68,
       "tier": "S",
       "name": "楊柳橋",
       "name_class": "nature",
@@ -3003,7 +2471,7 @@
     },
     {
       "candidate_id": "cba9c1bc0",
-      "rank": 84,
+      "rank": 69,
       "tier": "S",
       "name": "泰山",
       "name_class": "nature",
@@ -3040,7 +2508,7 @@
     },
     {
       "candidate_id": "cee665bc2",
-      "rank": 85,
+      "rank": 70,
       "tier": "A",
       "name": "黃牛堡",
       "name_class": "fort_admin",
@@ -3074,7 +2542,7 @@
     },
     {
       "candidate_id": "c5b99bd6e",
-      "rank": 86,
+      "rank": 71,
       "tier": "A",
       "name": "西州城",
       "name_class": "fort_admin",
@@ -3107,42 +2575,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c1794bcfc",
-      "rank": 87,
-      "tier": "A",
-      "name": "青泥城",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 79,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 12,
-        "coverage": 6,
-        "location": 13,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "破之",
-      "cue_count": 3,
-      "era_hint": "秦/晋/宋",
-      "excerpt": "青泥城，在縣南七里。晉永和十年桓温伐苻秦，入武關。別將薛珍攻上洛，進擊青泥城，破之。義熙十三年沈田子等屯青泥。秦主泓自將擊之，敗走。既而夏王勃勃圖取關中，從王買德言，使將兵屯青泥。",
-      "entry_len": 172,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "ca08489ce",
-      "rank": 88,
+      "rank": 72,
       "tier": "A",
       "name": "濁水戍",
       "name_class": "fort_admin",
@@ -3176,7 +2610,7 @@
     },
     {
       "candidate_id": "c6c2c6437",
-      "rank": 89,
+      "rank": 73,
       "tier": "A",
       "name": "巖頭寨",
       "name_class": "fort_admin",
@@ -3209,36 +2643,68 @@
       "note": ""
     },
     {
-      "candidate_id": "cd1ab0924",
-      "rank": 90,
+      "candidate_id": "cc5792880",
+      "rank": 74,
       "tier": "A",
-      "name": "鹽倉",
+      "name": "土墱寨",
       "name_class": "fort_admin",
       "is_fort_candidate": true,
-      "vol": 58,
+      "vol": 40,
       "vols": [
-        58
+        40
       ],
-      "state": "陝西|平涼府",
+      "state": "山西|太原府",
       "total_score": 79,
       "manual_adjust": 0,
       "scores": {
-        "clarity": 20,
-        "importance": 12,
-        "coverage": 15,
+        "clarity": 23,
+        "importance": 10,
+        "coverage": 12,
         "location": 9,
-        "strategy": 8,
+        "strategy": 10,
         "meta": 10,
         "unique": 5
       },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "戰於",
+      "flags": [],
+      "cue": "掩擊",
       "cue_count": 2,
-      "era_hint": "唐",
-      "excerpt": "鹽倉，（在州西。唐大曆八年涇原節度馬與吐蕃戰於鹽倉，敗績。蓋是時運鹽儲此，以供軍，故有鹽倉之名。）",
-      "entry_len": 49,
+      "era_hint": "宋/元",
+      "excerpt": "東魏武定元年高歡築長城於肆州北山，西自馬陵，東至土墱。宋雍熙三年契丹寇代州，張齊賢卻之。乃北走，齊賢先伏步卒二千於土墱寨掩擊之，契丹大敗。《九域志》崞縣有土墱寨。",
+      "entry_len": 107,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
+      "candidate_id": "c3b247930",
+      "rank": 75,
+      "tier": "A",
+      "name": "虎北口",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 40,
+      "vols": [
+        40
+      ],
+      "state": "山西|太原府",
+      "total_score": 79,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 23,
+        "importance": 10,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "大敗",
+      "cue_count": 2,
+      "era_hint": "晋/唐/五代",
+      "excerpt": "五代唐清泰三年張敬達攻河東，遣兵戍虎北口。既而圍石敬瑭於晉陽，契丹來救，騎兵自揚武谷而南至晉陽，陳於汾北之虎北口，唐兵陳於城西北山下，戰於汾陽曲。唐兵大敗。契丹尋還營虎北口，敬瑭出北門見契丹主於此。",
+      "entry_len": 109,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
@@ -3246,7 +2712,7 @@
     },
     {
       "candidate_id": "cca69d25d",
-      "rank": 91,
+      "rank": 76,
       "tier": "A",
       "name": "治城",
       "name_class": "fort_admin",
@@ -3282,7 +2748,7 @@
     },
     {
       "candidate_id": "cd30afdaa",
-      "rank": 92,
+      "rank": 77,
       "tier": "A",
       "name": "桑城",
       "name_class": "fort_admin",
@@ -3318,7 +2784,7 @@
     },
     {
       "candidate_id": "c04f05da2",
-      "rank": 93,
+      "rank": 78,
       "tier": "A",
       "name": "禁江",
       "name_class": "nature",
@@ -3354,7 +2820,7 @@
     },
     {
       "candidate_id": "c5678f1f6",
-      "rank": 94,
+      "rank": 79,
       "tier": "A",
       "name": "徐河",
       "name_class": "nature",
@@ -3390,7 +2856,7 @@
     },
     {
       "candidate_id": "ca34aebe9",
-      "rank": 95,
+      "rank": 80,
       "tier": "A",
       "name": "承風嶺",
       "name_class": "nature",
@@ -3426,7 +2892,7 @@
     },
     {
       "candidate_id": "c3c090b7f",
-      "rank": 96,
+      "rank": 81,
       "tier": "A",
       "name": "惡陽嶺",
       "name_class": "nature",
@@ -3460,7 +2926,7 @@
     },
     {
       "candidate_id": "c2c4fd363",
-      "rank": 97,
+      "rank": 82,
       "tier": "A",
       "name": "洪池嶺",
       "name_class": "nature",
@@ -3494,7 +2960,7 @@
     },
     {
       "candidate_id": "c3b61a92c",
-      "rank": 98,
+      "rank": 83,
       "tier": "A",
       "name": "界橋",
       "name_class": "nature",
@@ -3530,7 +2996,7 @@
     },
     {
       "candidate_id": "c6710202f",
-      "rank": 99,
+      "rank": 84,
       "tier": "A",
       "name": "葛嶺",
       "name_class": "nature",
@@ -3566,7 +3032,7 @@
     },
     {
       "candidate_id": "c13ef40c6",
-      "rank": 100,
+      "rank": 85,
       "tier": "A",
       "name": "高渠谷",
       "name_class": "nature",
@@ -3600,7 +3066,7 @@
     },
     {
       "candidate_id": "c1b0d30bd",
-      "rank": 101,
+      "rank": 86,
       "tier": "A",
       "name": "於闐",
       "name_class": "other",
@@ -3637,7 +3103,7 @@
     },
     {
       "candidate_id": "c17f518ab",
-      "rank": 102,
+      "rank": 87,
       "tier": "A",
       "name": "棘津",
       "name_class": "nature",
@@ -3673,7 +3139,7 @@
     },
     {
       "candidate_id": "c6d15f4b6",
-      "rank": 103,
+      "rank": 88,
       "tier": "A",
       "name": "長寧山",
       "name_class": "nature",
@@ -3707,7 +3173,7 @@
     },
     {
       "candidate_id": "c2b398bbc",
-      "rank": 104,
+      "rank": 89,
       "tier": "A",
       "name": "沙城",
       "name_class": "fort_admin",
@@ -3743,7 +3209,7 @@
     },
     {
       "candidate_id": "c2fab8f06",
-      "rank": 105,
+      "rank": 90,
       "tier": "A",
       "name": "覃寨",
       "name_class": "fort_admin",
@@ -3778,8 +3244,44 @@
       "note": ""
     },
     {
+      "candidate_id": "c3bbbad95",
+      "rank": 91,
+      "tier": "A",
+      "name": "貳城",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 57,
+      "vols": [
+        57
+      ],
+      "state": "陝西|延安府",
+      "total_score": 78,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 12,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "拔其",
+      "cue_count": 2,
+      "era_hint": "秦/晋/宋",
+      "excerpt": "年，勃勃南略安定，徙其民於貳城，既而秦復取之。年，妖賊李弘等屯於貳城，興自將擊平之。宋元嘉年，魏將娥清等攻夏，拔其貳城，是也。胡氏曰：「貳縣城，當在杏城西北、平涼東南。",
+      "entry_len": 219,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "cd7b18f16",
-      "rank": 106,
+      "rank": 92,
       "tier": "A",
       "name": "郭默城",
       "name_class": "fort_admin",
@@ -3813,7 +3315,7 @@
     },
     {
       "candidate_id": "cac21e704",
-      "rank": 107,
+      "rank": 93,
       "tier": "A",
       "name": "鎮靖堡",
       "name_class": "fort_admin",
@@ -3847,7 +3349,7 @@
     },
     {
       "candidate_id": "cea10e8fc",
-      "rank": 108,
+      "rank": 94,
       "tier": "A",
       "name": "父城",
       "name_class": "fort_admin",
@@ -3883,7 +3385,7 @@
     },
     {
       "candidate_id": "c83bf6a3a",
-      "rank": 109,
+      "rank": 95,
       "tier": "A",
       "name": "鷲峽",
       "name_class": "other",
@@ -3919,7 +3421,7 @@
     },
     {
       "candidate_id": "c79059cc3",
-      "rank": 110,
+      "rank": 96,
       "tier": "A",
       "name": "黑龍潭",
       "name_class": "other",
@@ -3952,8 +3454,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c2a29beac",
+      "rank": 97,
+      "tier": "A",
+      "name": "駱駝堰",
+      "name_class": "other",
+      "is_fort_candidate": false,
+      "vol": 57,
+      "vols": [
+        57
+      ],
+      "state": "陝西|延安府",
+      "total_score": 78,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 12,
+        "coverage": 12,
+        "location": 15,
+        "strategy": 4,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "破之",
+      "cue_count": 2,
+      "era_hint": "唐/元",
+      "excerpt": "駱駝堰，（在縣西北百里。《唐志》：「開元年，叛胡及党項攻銀城連谷。張説出合河關掩擊破之，追至駱駝堰。寇走入鐵建山。説安集党項，置麟州以鎮撫之。即今縣也。或曰，堰蓋近榆林之奢延水。",
+      "entry_len": 101,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "cf46eaad3",
-      "rank": 111,
+      "rank": 98,
       "tier": "A",
       "name": "漢源坡",
       "name_class": "nature",
@@ -3987,7 +3523,7 @@
     },
     {
       "candidate_id": "ce0c8a7ba",
-      "rank": 112,
+      "rank": 99,
       "tier": "A",
       "name": "文石津",
       "name_class": "nature",
@@ -4021,7 +3557,7 @@
     },
     {
       "candidate_id": "c32f273e0",
-      "rank": 113,
+      "rank": 100,
       "tier": "A",
       "name": "昔木土",
       "name_class": "other",
@@ -4057,7 +3593,7 @@
     },
     {
       "candidate_id": "c6f2775ae",
-      "rank": 114,
+      "rank": 101,
       "tier": "A",
       "name": "小孤山",
       "name_class": "nature",
@@ -4091,7 +3627,7 @@
     },
     {
       "candidate_id": "c621d59ee",
-      "rank": 115,
+      "rank": 102,
       "tier": "A",
       "name": "黃山",
       "name_class": "nature",
@@ -4129,7 +3665,7 @@
     },
     {
       "candidate_id": "ccf595163",
-      "rank": 116,
+      "rank": 103,
       "tier": "A",
       "name": "九門城",
       "name_class": "fort_admin",
@@ -4163,7 +3699,7 @@
     },
     {
       "candidate_id": "c6a62d346",
-      "rank": 117,
+      "rank": 104,
       "tier": "A",
       "name": "斗城",
       "name_class": "fort_admin",
@@ -4199,7 +3735,7 @@
     },
     {
       "candidate_id": "cf3c3da88",
-      "rank": 118,
+      "rank": 105,
       "tier": "A",
       "name": "鄖城",
       "name_class": "fort_admin",
@@ -4234,12 +3770,12 @@
       "note": ""
     },
     {
-      "candidate_id": "c1e4fd280",
-      "rank": 119,
+      "candidate_id": "c51a5153d",
+      "rank": 106,
       "tier": "A",
-      "name": "石嶺關",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
+      "name": "汾水",
+      "name_class": "nature",
+      "is_fort_candidate": false,
       "vol": 40,
       "vols": [
         40
@@ -4249,19 +3785,21 @@
       "manual_adjust": 0,
       "scores": {
         "clarity": 20,
-        "importance": 11,
-        "coverage": 15,
-        "location": 6,
-        "strategy": 10,
+        "importance": 14,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 7,
         "meta": 10,
         "unique": 5
       },
-      "flags": [],
-      "cue": "大破",
-      "cue_count": 1,
-      "era_hint": "晋/唐/宋",
-      "excerpt": "元至正二十年，命孛羅帖木兒守石嶺關以北，察罕帖木兒守石嶺關以南，時孛羅駐大同，欲爭晉、冀也。二十三年，孛羅以察罕兒既卒，復爭晉、冀，引兵至石嶺關，擴廓帖木兒大破之，孛羅由是不振。",
-      "entry_len": 267,
+      "flags": [
+        "short_name"
+      ],
+      "cue": "陷其",
+      "cue_count": 3,
+      "era_hint": "晋/唐/五代",
+      "excerpt": "石晉開運三年契丹入汴，分軍自土門西入河東，軍於南川，既而引還。宋開寶二年親徵太原、壅汾、晉二水灌其城，北漢大恐，汾水尋陷其南城。太平興國四年伐太原，駐蹕汾東及城下，引汾河、晉祠水灌之，隳其故城。",
+      "entry_len": 323,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
@@ -4269,7 +3807,7 @@
     },
     {
       "candidate_id": "c691fc9a9",
-      "rank": 120,
+      "rank": 107,
       "tier": "A",
       "name": "滿夷谷",
       "name_class": "nature",
@@ -4303,7 +3841,7 @@
     },
     {
       "candidate_id": "ca90b56c2",
-      "rank": 121,
+      "rank": 108,
       "tier": "A",
       "name": "北崦",
       "name_class": "other",
@@ -4339,7 +3877,7 @@
     },
     {
       "candidate_id": "c86ed0224",
-      "rank": 122,
+      "rank": 109,
       "tier": "A",
       "name": "方石嶺",
       "name_class": "nature",
@@ -4373,7 +3911,7 @@
     },
     {
       "candidate_id": "c904e941e",
-      "rank": 123,
+      "rank": 110,
       "tier": "A",
       "name": "桃花洞",
       "name_class": "other",
@@ -4407,7 +3945,7 @@
     },
     {
       "candidate_id": "c4427cdfa",
-      "rank": 124,
+      "rank": 111,
       "tier": "A",
       "name": "桑林",
       "name_class": "other",
@@ -4443,7 +3981,7 @@
     },
     {
       "candidate_id": "ca71b5e26",
-      "rank": 125,
+      "rank": 112,
       "tier": "A",
       "name": "隆慮山",
       "name_class": "nature",
@@ -4477,7 +4015,7 @@
     },
     {
       "candidate_id": "c67135308",
-      "rank": 126,
+      "rank": 113,
       "tier": "A",
       "name": "五澗",
       "name_class": "nature",
@@ -4513,7 +4051,7 @@
     },
     {
       "candidate_id": "cd1beb732",
-      "rank": 127,
+      "rank": 114,
       "tier": "A",
       "name": "包山",
       "name_class": "nature",
@@ -4549,7 +4087,7 @@
     },
     {
       "candidate_id": "ccc8ad917",
-      "rank": 128,
+      "rank": 115,
       "tier": "A",
       "name": "古陵坡",
       "name_class": "nature",
@@ -4583,7 +4121,7 @@
     },
     {
       "candidate_id": "c8681b581",
-      "rank": 129,
+      "rank": 116,
       "tier": "A",
       "name": "徹徹兒山",
       "name_class": "nature",
@@ -4617,7 +4155,7 @@
     },
     {
       "candidate_id": "c15e73f33",
-      "rank": 130,
+      "rank": 117,
       "tier": "A",
       "name": "弱水",
       "name_class": "nature",
@@ -4652,42 +4190,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c880b283f",
-      "rank": 131,
-      "tier": "A",
-      "name": "治坂津",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 49,
-      "vols": [
-        49
-      ],
-      "state": "河南|懷慶府",
-      "total_score": 77,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 12,
-        "coverage": 15,
-        "location": 13,
-        "strategy": 9,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "敗績",
-      "cue_count": 1,
-      "era_hint": "春秋/宋/元",
-      "excerpt": "」劉宋景平元年魏主嗣寇河南，還至孟津，於慄磾造河橋於治坂津。魏主遂引兵北濟，西如河內。元嘉七年宋人復取河南地，魏遣安頡擊到彥之，彥之遣裨將姚聳夫渡河攻治坂，與頡戰，敗績於此。",
-      "entry_len": 190,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c334facb5",
-      "rank": 132,
+      "rank": 118,
       "tier": "A",
       "name": "金山",
       "name_class": "nature",
@@ -4725,8 +4229,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c1794bcfc",
+      "rank": 119,
+      "tier": "A",
+      "name": "青泥城",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 76,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 23,
+        "importance": 12,
+        "coverage": 3,
+        "location": 13,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "破之",
+      "cue_count": 3,
+      "era_hint": "秦/晋/宋",
+      "excerpt": "青泥城，在縣南七里。晉永和十年桓温伐苻秦，入武關。別將薛珍攻上洛，進擊青泥城，破之。義熙十三年沈田子等屯青泥。秦主泓自將擊之，敗走。既而夏王勃勃圖取關中，從王買德言，使將兵屯青泥。",
+      "entry_len": 172,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "ca7f7611e",
-      "rank": 133,
+      "rank": 120,
       "tier": "A",
       "name": "金堤關",
       "name_class": "fort_admin",
@@ -4760,7 +4298,7 @@
     },
     {
       "candidate_id": "c28d08679",
-      "rank": 134,
+      "rank": 121,
       "tier": "A",
       "name": "三關",
       "name_class": "fort_admin",
@@ -4797,7 +4335,7 @@
     },
     {
       "candidate_id": "c58e161d4",
-      "rank": 135,
+      "rank": 122,
       "tier": "A",
       "name": "新興城",
       "name_class": "fort_admin",
@@ -4831,7 +4369,7 @@
     },
     {
       "candidate_id": "c1bc64bd0",
-      "rank": 136,
+      "rank": 123,
       "tier": "A",
       "name": "沓中戍",
       "name_class": "fort_admin",
@@ -4865,7 +4403,7 @@
     },
     {
       "candidate_id": "c50de2fd6",
-      "rank": 137,
+      "rank": 124,
       "tier": "A",
       "name": "畔城",
       "name_class": "fort_admin",
@@ -4901,8 +4439,44 @@
       "note": ""
     },
     {
+      "candidate_id": "cd1ab0924",
+      "rank": 125,
+      "tier": "A",
+      "name": "鹽倉",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 58,
+      "vols": [
+        58
+      ],
+      "state": "陝西|平涼府",
+      "total_score": 76,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 12,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 8,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "戰於",
+      "cue_count": 2,
+      "era_hint": "唐",
+      "excerpt": "鹽倉，（在州西。唐大曆八年涇原節度馬與吐蕃戰於鹽倉，敗績。蓋是時運鹽儲此，以供軍，故有鹽倉之名。）",
+      "entry_len": 49,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c1bfc3159",
-      "rank": 138,
+      "rank": 126,
       "tier": "A",
       "name": "多褐城",
       "name_class": "fort_admin",
@@ -4938,7 +4512,7 @@
     },
     {
       "candidate_id": "cc7ecf8d7",
-      "rank": 139,
+      "rank": 127,
       "tier": "A",
       "name": "姚關",
       "name_class": "fort_admin",
@@ -4975,7 +4549,7 @@
     },
     {
       "candidate_id": "c4a0fcd6e",
-      "rank": 140,
+      "rank": 128,
       "tier": "A",
       "name": "怛邏斯城",
       "name_class": "fort_admin",
@@ -5011,7 +4585,7 @@
     },
     {
       "candidate_id": "cd539ced0",
-      "rank": 141,
+      "rank": 129,
       "tier": "A",
       "name": "東張城",
       "name_class": "fort_admin",
@@ -5045,7 +4619,7 @@
     },
     {
       "candidate_id": "c776b4777",
-      "rank": 142,
+      "rank": 130,
       "tier": "A",
       "name": "河南城",
       "name_class": "fort_admin",
@@ -5079,7 +4653,7 @@
     },
     {
       "candidate_id": "c6d9c2d6a",
-      "rank": 143,
+      "rank": 131,
       "tier": "A",
       "name": "清口戍",
       "name_class": "fort_admin",
@@ -5115,7 +4689,7 @@
     },
     {
       "candidate_id": "c9917dc05",
-      "rank": 144,
+      "rank": 132,
       "tier": "A",
       "name": "疊蘭城",
       "name_class": "fort_admin",
@@ -5149,7 +4723,7 @@
     },
     {
       "candidate_id": "cb873916f",
-      "rank": 145,
+      "rank": 133,
       "tier": "A",
       "name": "令鮮水",
       "name_class": "nature",
@@ -5183,7 +4757,7 @@
     },
     {
       "candidate_id": "c3c219f80",
-      "rank": 146,
+      "rank": 134,
       "tier": "A",
       "name": "吐谷渾",
       "name_class": "other",
@@ -5219,7 +4793,7 @@
     },
     {
       "candidate_id": "c2f151d3c",
-      "rank": 147,
+      "rank": 135,
       "tier": "A",
       "name": "沙橋",
       "name_class": "nature",
@@ -5255,7 +4829,7 @@
     },
     {
       "candidate_id": "cc367f073",
-      "rank": 148,
+      "rank": 136,
       "tier": "A",
       "name": "覆舟山",
       "name_class": "nature",
@@ -5289,7 +4863,7 @@
     },
     {
       "candidate_id": "cf3435f56",
-      "rank": 149,
+      "rank": 137,
       "tier": "A",
       "name": "青泥嶺",
       "name_class": "nature",
@@ -5322,44 +4896,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c6e3a4b38",
-      "rank": 150,
-      "tier": "A",
-      "name": "驪山",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 76,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 14,
-        "coverage": 6,
-        "location": 13,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "戰於",
-      "cue_count": 2,
-      "era_hint": "秦/晋/唐",
-      "excerpt": "山頂舊有露台鄉，極高顯，漢文帝欲作露台處。晉太元九年慕容沖進攻長安，苻堅使苻方戍驪山。明年，沖攻殺之。秦將荀池等復與沖戰於驪山，敗死。山西北麓有温泉，後周至唐，數臨幸焉。",
-      "entry_len": 530,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c456a1aca",
-      "rank": 151,
+      "rank": 138,
       "tier": "A",
       "name": "劉橋",
       "name_class": "nature",
@@ -5395,7 +4933,7 @@
     },
     {
       "candidate_id": "c6cc509f5",
-      "rank": 152,
+      "rank": 139,
       "tier": "A",
       "name": "墨特川",
       "name_class": "other",
@@ -5429,7 +4967,7 @@
     },
     {
       "candidate_id": "c7a3c87ed",
-      "rank": 153,
+      "rank": 140,
       "tier": "A",
       "name": "桑落洲",
       "name_class": "nature",
@@ -5463,7 +5001,7 @@
     },
     {
       "candidate_id": "c05835722",
-      "rank": 154,
+      "rank": 141,
       "tier": "A",
       "name": "渴渾川",
       "name_class": "other",
@@ -5497,7 +5035,7 @@
     },
     {
       "candidate_id": "c07f651a1",
-      "rank": 155,
+      "rank": 142,
       "tier": "A",
       "name": "白杵營",
       "name_class": "other",
@@ -5531,7 +5069,7 @@
     },
     {
       "candidate_id": "cad570fa8",
-      "rank": 156,
+      "rank": 143,
       "tier": "A",
       "name": "易水",
       "name_class": "nature",
@@ -5569,7 +5107,7 @@
     },
     {
       "candidate_id": "ce6164069",
-      "rank": 157,
+      "rank": 144,
       "tier": "A",
       "name": "魏家莊",
       "name_class": "other",
@@ -5603,7 +5141,7 @@
     },
     {
       "candidate_id": "c3e25d282",
-      "rank": 158,
+      "rank": 145,
       "tier": "A",
       "name": "天邦囤",
       "name_class": "other",
@@ -5637,7 +5175,7 @@
     },
     {
       "candidate_id": "c96c51641",
-      "rank": 159,
+      "rank": 146,
       "tier": "A",
       "name": "安陽河",
       "name_class": "nature",
@@ -5671,7 +5209,7 @@
     },
     {
       "candidate_id": "cf8f21b4b",
-      "rank": 160,
+      "rank": 147,
       "tier": "A",
       "name": "漳水",
       "name_class": "nature",
@@ -5707,7 +5245,7 @@
     },
     {
       "candidate_id": "c9bc6f948",
-      "rank": 161,
+      "rank": 148,
       "tier": "A",
       "name": "烏海",
       "name_class": "nature",
@@ -5744,7 +5282,7 @@
     },
     {
       "candidate_id": "cdc48c88d",
-      "rank": 162,
+      "rank": 149,
       "tier": "A",
       "name": "零丁洋",
       "name_class": "other",
@@ -5778,7 +5316,7 @@
     },
     {
       "candidate_id": "cf42fb137",
-      "rank": 163,
+      "rank": 150,
       "tier": "A",
       "name": "沘水",
       "name_class": "nature",
@@ -5814,7 +5352,7 @@
     },
     {
       "candidate_id": "cd2390602",
-      "rank": 164,
+      "rank": 151,
       "tier": "A",
       "name": "越城",
       "name_class": "fort_admin",
@@ -5850,7 +5388,7 @@
     },
     {
       "candidate_id": "c99e2eeda",
-      "rank": 165,
+      "rank": 152,
       "tier": "A",
       "name": "關嶺山寨",
       "name_class": "fort_admin",
@@ -5884,7 +5422,7 @@
     },
     {
       "candidate_id": "cf24b2b9a",
-      "rank": 166,
+      "rank": 153,
       "tier": "A",
       "name": "伏俟城",
       "name_class": "fort_admin",
@@ -5920,7 +5458,7 @@
     },
     {
       "candidate_id": "cc60f3e86",
-      "rank": 167,
+      "rank": 154,
       "tier": "A",
       "name": "兜訾城",
       "name_class": "fort_admin",
@@ -5956,7 +5494,7 @@
     },
     {
       "candidate_id": "ca7166c60",
-      "rank": 168,
+      "rank": 155,
       "tier": "A",
       "name": "大化鎮",
       "name_class": "fort_admin",
@@ -5990,7 +5528,7 @@
     },
     {
       "candidate_id": "c6ef5519f",
-      "rank": 169,
+      "rank": 156,
       "tier": "A",
       "name": "新城",
       "name_class": "fort_admin",
@@ -6029,7 +5567,7 @@
     },
     {
       "candidate_id": "cab499093",
-      "rank": 170,
+      "rank": 157,
       "tier": "A",
       "name": "凡城",
       "name_class": "fort_admin",
@@ -6065,7 +5603,7 @@
     },
     {
       "candidate_id": "cab87a3f3",
-      "rank": 171,
+      "rank": 158,
       "tier": "A",
       "name": "千金鎮",
       "name_class": "fort_admin",
@@ -6099,7 +5637,7 @@
     },
     {
       "candidate_id": "c5d6b23c9",
-      "rank": 172,
+      "rank": 159,
       "tier": "A",
       "name": "大順城",
       "name_class": "fort_admin",
@@ -6133,7 +5671,7 @@
     },
     {
       "candidate_id": "ccbd298c1",
-      "rank": 173,
+      "rank": 160,
       "tier": "A",
       "name": "大非川",
       "name_class": "other",
@@ -6169,7 +5707,7 @@
     },
     {
       "candidate_id": "c542032a4",
-      "rank": 174,
+      "rank": 161,
       "tier": "A",
       "name": "都山",
       "name_class": "nature",
@@ -6207,7 +5745,7 @@
     },
     {
       "candidate_id": "c97ff86ca",
-      "rank": 175,
+      "rank": 162,
       "tier": "A",
       "name": "清溝",
       "name_class": "other",
@@ -6244,7 +5782,7 @@
     },
     {
       "candidate_id": "c474b789f",
-      "rank": 176,
+      "rank": 163,
       "tier": "A",
       "name": "華澤",
       "name_class": "nature",
@@ -6281,7 +5819,7 @@
     },
     {
       "candidate_id": "cd8cd66fe",
-      "rank": 177,
+      "rank": 164,
       "tier": "A",
       "name": "蠻水",
       "name_class": "nature",
@@ -6317,7 +5855,7 @@
     },
     {
       "candidate_id": "ceb4c4415",
-      "rank": 178,
+      "rank": 165,
       "tier": "A",
       "name": "賈家灣",
       "name_class": "other",
@@ -6351,7 +5889,7 @@
     },
     {
       "candidate_id": "c281fd0e4",
-      "rank": 179,
+      "rank": 166,
       "tier": "A",
       "name": "加湖",
       "name_class": "nature",
@@ -6387,7 +5925,7 @@
     },
     {
       "candidate_id": "c90ddd3b2",
-      "rank": 180,
+      "rank": 167,
       "tier": "A",
       "name": "富良江",
       "name_class": "nature",
@@ -6424,7 +5962,7 @@
     },
     {
       "candidate_id": "cd4a4ab80",
-      "rank": 181,
+      "rank": 168,
       "tier": "A",
       "name": "梁田陂",
       "name_class": "nature",
@@ -6459,42 +5997,8 @@
       "note": ""
     },
     {
-      "candidate_id": "ce17696a0",
-      "rank": 182,
-      "tier": "A",
-      "name": "殺熊嶺",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 40,
-      "vols": [
-        40
-      ],
-      "state": "山西|太原府",
-      "total_score": 75,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 20,
-        "importance": 7,
-        "coverage": 15,
-        "location": 13,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "敗死",
-      "cue_count": 1,
-      "era_hint": "宋/金/元",
-      "excerpt": "殺熊嶺，（縣西六十里，接榆次縣界。宋靖康元年種師中自真定趨援太原，抵壽陽之石坑，為金將完顏活女所襲，五戰三勝，回趨榆次，至殺熊嶺，去太原百里，敗死。石坑。或曰在縣東南。",
-      "entry_len": 113,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c5da5f86d",
-      "rank": 183,
+      "rank": 169,
       "tier": "A",
       "name": "瓜涇港",
       "name_class": "other",
@@ -6528,7 +6032,7 @@
     },
     {
       "candidate_id": "cc0be453e",
-      "rank": 184,
+      "rank": 170,
       "tier": "A",
       "name": "百際嶺",
       "name_class": "nature",
@@ -6562,7 +6066,7 @@
     },
     {
       "candidate_id": "c713dd154",
-      "rank": 185,
+      "rank": 171,
       "tier": "A",
       "name": "石濟",
       "name_class": "other",
@@ -6598,7 +6102,7 @@
     },
     {
       "candidate_id": "cb6975f0b",
-      "rank": 186,
+      "rank": 172,
       "tier": "A",
       "name": "靈泉山",
       "name_class": "nature",
@@ -6632,7 +6136,7 @@
     },
     {
       "candidate_id": "ce4777acb",
-      "rank": 187,
+      "rank": 173,
       "tier": "A",
       "name": "昇仙橋",
       "name_class": "nature",
@@ -6666,7 +6170,7 @@
     },
     {
       "candidate_id": "c9e26f198",
-      "rank": 188,
+      "rank": 174,
       "tier": "A",
       "name": "木根山",
       "name_class": "nature",
@@ -6700,7 +6204,7 @@
     },
     {
       "candidate_id": "cc0b1695d",
-      "rank": 189,
+      "rank": 175,
       "tier": "A",
       "name": "石筍街",
       "name_class": "other",
@@ -6734,7 +6238,7 @@
     },
     {
       "candidate_id": "cbe3f2937",
-      "rank": 190,
+      "rank": 176,
       "tier": "A",
       "name": "鳳凰山",
       "name_class": "nature",
@@ -6768,7 +6272,7 @@
     },
     {
       "candidate_id": "c986a626f",
-      "rank": 191,
+      "rank": 177,
       "tier": "A",
       "name": "外黃城",
       "name_class": "fort_admin",
@@ -6802,7 +6306,7 @@
     },
     {
       "candidate_id": "c344ff8e7",
-      "rank": 192,
+      "rank": 178,
       "tier": "A",
       "name": "康城",
       "name_class": "fort_admin",
@@ -6838,7 +6342,7 @@
     },
     {
       "candidate_id": "cda9cabb6",
-      "rank": 193,
+      "rank": 179,
       "tier": "A",
       "name": "毛城",
       "name_class": "fort_admin",
@@ -6873,44 +6377,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c7defa869",
-      "rank": 194,
-      "tier": "A",
-      "name": "靈台",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 74,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 20,
-        "importance": 12,
-        "coverage": 6,
-        "location": 13,
-        "strategy": 8,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "敗死",
-      "cue_count": 1,
-      "era_hint": "秦/晋/元",
-      "excerpt": "晉湣帝末，劉曜逼長安，南陽王保遣將胡崧破曜於靈台。義熙十三年後秦姚恢自安定叛，南攻城，進逼長安。秦主泓使姚紹等拒之，與恢相持於靈台，恢敗死，即此台也。《黃圖》長安西有周靈台，悞。",
-      "entry_len": 224,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c2c005c23",
-      "rank": 195,
+      "rank": 180,
       "tier": "A",
       "name": "倒流鎮",
       "name_class": "fort_admin",
@@ -6944,7 +6412,7 @@
     },
     {
       "candidate_id": "c000156f0",
-      "rank": 196,
+      "rank": 181,
       "tier": "A",
       "name": "羅文寨",
       "name_class": "fort_admin",
@@ -6979,42 +6447,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c8adda76f",
-      "rank": 197,
-      "tier": "A",
-      "name": "靖夏城",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 58,
-      "vols": [
-        58
-      ],
-      "state": "陝西|平涼府",
-      "total_score": 74,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 16,
-        "importance": 9,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "城陷",
-      "cue_count": 1,
-      "era_hint": "宋",
-      "excerpt": "靖夏城，或雲在縣東北。宋置。政和六年夏人大舉攻涇原靖夏城，城陷，屠之而去。）",
-      "entry_len": 38,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c8f9a1c2e",
-      "rank": 198,
+      "rank": 182,
       "tier": "A",
       "name": "定勝鎮",
       "name_class": "fort_admin",
@@ -7047,8 +6481,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c1e4fd280",
+      "rank": 183,
+      "tier": "A",
+      "name": "石嶺關",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 40,
+      "vols": [
+        40
+      ],
+      "state": "山西|太原府",
+      "total_score": 74,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 11,
+        "coverage": 12,
+        "location": 6,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "大破",
+      "cue_count": 1,
+      "era_hint": "晋/唐/宋",
+      "excerpt": "元至正二十年，命孛羅帖木兒守石嶺關以北，察罕帖木兒守石嶺關以南，時孛羅駐大同，欲爭晉、冀也。二十三年，孛羅以察罕兒既卒，復爭晉、冀，引兵至石嶺關，擴廓帖木兒大破之，孛羅由是不振。",
+      "entry_len": 267,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c1a0fcbca",
-      "rank": 199,
+      "rank": 184,
       "tier": "A",
       "name": "楊村",
       "name_class": "other",
@@ -7084,7 +6552,7 @@
     },
     {
       "candidate_id": "c4acdcc32",
-      "rank": 200,
+      "rank": 185,
       "tier": "A",
       "name": "野河",
       "name_class": "nature",
@@ -7120,7 +6588,7 @@
     },
     {
       "candidate_id": "c23bacebf",
-      "rank": 201,
+      "rank": 186,
       "tier": "A",
       "name": "團湖坪",
       "name_class": "other",
@@ -7154,7 +6622,7 @@
     },
     {
       "candidate_id": "c74792be8",
-      "rank": 202,
+      "rank": 187,
       "tier": "A",
       "name": "五橋澤",
       "name_class": "nature",
@@ -7187,42 +6655,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c8976591e",
-      "rank": 203,
-      "tier": "A",
-      "name": "泉子湖",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 77,
-      "vols": [
-        77
-      ],
-      "state": "湖廣|承天府",
-      "total_score": 74,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 20,
-        "importance": 10,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "戰於",
-      "cue_count": 2,
-      "era_hint": "",
-      "excerpt": "泉子湖，在府東。伯顏由藤湖入漢江，趣郢城。郢州將趙文義來追，戰於泉子湖。文義敗績，伯顏進至城南之沙陽，而郢城之師潰。）",
-      "entry_len": 59,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "ce0966dae",
-      "rank": 204,
+      "rank": 188,
       "tier": "A",
       "name": "節義峰",
       "name_class": "nature",
@@ -7255,44 +6689,8 @@
       "note": ""
     },
     {
-      "candidate_id": "cb78a7e1d",
-      "rank": 205,
-      "tier": "A",
-      "name": "逢義山",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 58,
-      "vols": [
-        58
-      ],
-      "state": "陝西|平涼府",
-      "total_score": 74,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 10,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 2
-      },
-      "flags": [
-        "existing_mention:gaoping"
-      ],
-      "cue": "戰於",
-      "cue_count": 2,
-      "era_hint": "三国",
-      "excerpt": "逢義山，（在縣北。東漢建安初，段討先零叛羌，自彭陽直指高平，戰於逢義山，大破之。杜佑曰：「高平縣有逢義山。是也。",
-      "entry_len": 56,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c1767f088",
-      "rank": 206,
+      "rank": 189,
       "tier": "A",
       "name": "閶吾陸穀",
       "name_class": "other",
@@ -7328,7 +6726,7 @@
     },
     {
       "candidate_id": "c791499a7",
-      "rank": 207,
+      "rank": 190,
       "tier": "A",
       "name": "分水嶺",
       "name_class": "nature",
@@ -7362,7 +6760,7 @@
     },
     {
       "candidate_id": "c824a7c80",
-      "rank": 208,
+      "rank": 191,
       "tier": "A",
       "name": "壤鄉",
       "name_class": "other",
@@ -7399,7 +6797,7 @@
     },
     {
       "candidate_id": "cc1eb62d6",
-      "rank": 209,
+      "rank": 192,
       "tier": "A",
       "name": "劉莊",
       "name_class": "other",
@@ -7435,7 +6833,7 @@
     },
     {
       "candidate_id": "c0f6635b0",
-      "rank": 210,
+      "rank": 193,
       "tier": "A",
       "name": "女觀湖",
       "name_class": "nature",
@@ -7469,7 +6867,7 @@
     },
     {
       "candidate_id": "c89687d1e",
-      "rank": 211,
+      "rank": 194,
       "tier": "A",
       "name": "川巖",
       "name_class": "other",
@@ -7505,7 +6903,7 @@
     },
     {
       "candidate_id": "cebc50782",
-      "rank": 212,
+      "rank": 195,
       "tier": "A",
       "name": "歸仁舖",
       "name_class": "other",
@@ -7538,8 +6936,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c880b283f",
+      "rank": 196,
+      "tier": "A",
+      "name": "治坂津",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 49,
+      "vols": [
+        49
+      ],
+      "state": "河南|懷慶府",
+      "total_score": 74,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 12,
+        "coverage": 12,
+        "location": 13,
+        "strategy": 9,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "敗績",
+      "cue_count": 1,
+      "era_hint": "春秋/宋/元",
+      "excerpt": "」劉宋景平元年魏主嗣寇河南，還至孟津，於慄磾造河橋於治坂津。魏主遂引兵北濟，西如河內。元嘉七年宋人復取河南地，魏遣安頡擊到彥之，彥之遣裨將姚聳夫渡河攻治坂，與頡戰，敗績於此。",
+      "entry_len": 190,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c78bc41c2",
-      "rank": 213,
+      "rank": 197,
       "tier": "A",
       "name": "烏蠻",
       "name_class": "other",
@@ -7575,7 +7007,7 @@
     },
     {
       "candidate_id": "c53169c7f",
-      "rank": 214,
+      "rank": 198,
       "tier": "A",
       "name": "赤山",
       "name_class": "nature",
@@ -7611,7 +7043,7 @@
     },
     {
       "candidate_id": "ccf663128",
-      "rank": 215,
+      "rank": 199,
       "tier": "A",
       "name": "雪山",
       "name_class": "nature",
@@ -7647,7 +7079,7 @@
     },
     {
       "candidate_id": "c585760fc",
-      "rank": 216,
+      "rank": 200,
       "tier": "A",
       "name": "南陽務",
       "name_class": "other",
@@ -7681,7 +7113,7 @@
     },
     {
       "candidate_id": "c93dca7bf",
-      "rank": 217,
+      "rank": 201,
       "tier": "A",
       "name": "舉水",
       "name_class": "nature",
@@ -7717,7 +7149,7 @@
     },
     {
       "candidate_id": "cd9817524",
-      "rank": 218,
+      "rank": 202,
       "tier": "A",
       "name": "青岡峽",
       "name_class": "other",
@@ -7751,7 +7183,7 @@
     },
     {
       "candidate_id": "c28499f7b",
-      "rank": 219,
+      "rank": 203,
       "tier": "A",
       "name": "麻溪",
       "name_class": "nature",
@@ -7786,42 +7218,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c93e7c963",
-      "rank": 220,
-      "tier": "A",
-      "name": "成貳壁",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 73,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 10,
-        "coverage": 6,
-        "location": 9,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "戰於",
-      "cue_count": 2,
-      "era_hint": "秦/晋/元",
-      "excerpt": "成貳壁，在縣境。成貳，人姓名也。晉太元十年慕容沖將高蓋攻渭北諸壘，秦太子苻宏與戰於成貳壁，大破之。胡氏曰：「壁在渭北。）",
-      "entry_len": 60,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c5d87dcb0",
-      "rank": 221,
+      "rank": 204,
       "tier": "A",
       "name": "昌城",
       "name_class": "fort_admin",
@@ -7857,7 +7255,7 @@
     },
     {
       "candidate_id": "cde174cd8",
-      "rank": 222,
+      "rank": 205,
       "tier": "A",
       "name": "定城",
       "name_class": "fort_admin",
@@ -7894,7 +7292,7 @@
     },
     {
       "candidate_id": "c471a0fac",
-      "rank": 223,
+      "rank": 206,
       "tier": "A",
       "name": "大漠門城",
       "name_class": "fort_admin",
@@ -7930,7 +7328,7 @@
     },
     {
       "candidate_id": "ca83d1d04",
-      "rank": 224,
+      "rank": 207,
       "tier": "A",
       "name": "陰谷口",
       "name_class": "fort_admin",
@@ -7964,7 +7362,7 @@
     },
     {
       "candidate_id": "c02746217",
-      "rank": 225,
+      "rank": 208,
       "tier": "A",
       "name": "陽城",
       "name_class": "fort_admin",
@@ -8000,7 +7398,7 @@
     },
     {
       "candidate_id": "c9836e03c",
-      "rank": 226,
+      "rank": 209,
       "tier": "A",
       "name": "何買砦",
       "name_class": "fort_admin",
@@ -8033,42 +7431,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c3dcca79c",
-      "rank": 227,
-      "tier": "A",
-      "name": "樂安鎮",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 40,
-      "vols": [
-        40
-      ],
-      "state": "山西|太原府",
-      "total_score": 73,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 17,
-        "importance": 9,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 8,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "戰於",
-      "cue_count": 1,
-      "era_hint": "晋/隋/唐",
-      "excerpt": "唐大順初雲州防禦赫連鐸與幽州帥李匡威侵河東，引蕃、漢兵攻鴈門北鄙遮虜軍，李克用遣李存信等擊之，營於渾河川之田邨，戰於樂安鎮，幽州兵皆潰而還。）五台縣，（州南百四十里。",
-      "entry_len": 220,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c09419cf4",
-      "rank": 228,
+      "rank": 210,
       "tier": "A",
       "name": "長風城",
       "name_class": "fort_admin",
@@ -8101,76 +7465,8 @@
       "note": ""
     },
     {
-      "candidate_id": "ca570a50f",
-      "rank": 229,
-      "tier": "A",
-      "name": "圻鬖城",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 58,
-      "vols": [
-        58
-      ],
-      "state": "陝西|平涼府",
-      "total_score": 73,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 20,
-        "importance": 7,
-        "coverage": 15,
-        "location": 6,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "為世民所敗",
-      "cue_count": 1,
-      "era_hint": "唐",
-      "excerpt": "圻鬖城，（州東北十四里。亦曰薛舉城。唐初薛舉嘗據此，因名。舉卒，子仁果立於圻鬖城，尋為世民所敗，降於唐。杜佑作析鬖城。析，思歷反。鬖，章恕反。",
-      "entry_len": 71,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
-      "candidate_id": "ce9a9f95c",
-      "rank": 230,
-      "tier": "A",
-      "name": "五里坡",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 55,
-      "vols": [
-        55
-      ],
-      "state": "陝西|鳳翔府",
-      "total_score": 73,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 23,
-        "importance": 12,
-        "coverage": 9,
-        "location": 9,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "伏兵",
-      "cue_count": 3,
-      "era_hint": "宋/金",
-      "excerpt": "五里坡，（在府西。宋建炎年，熙河將張嚴追擊金兵，及鳳翔境上，至五里坡。金將婁室伏兵坡下。嚴遇伏，敗死。）",
-      "entry_len": 52,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c68703cef",
-      "rank": 231,
+      "rank": 211,
       "tier": "A",
       "name": "唐店",
       "name_class": "other",
@@ -8205,8 +7501,44 @@
       "note": ""
     },
     {
+      "candidate_id": "c6e3a4b38",
+      "rank": 212,
+      "tier": "A",
+      "name": "驪山",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 73,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 23,
+        "importance": 14,
+        "coverage": 3,
+        "location": 13,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "戰於",
+      "cue_count": 2,
+      "era_hint": "秦/晋/唐",
+      "excerpt": "山頂舊有露台鄉，極高顯，漢文帝欲作露台處。晉太元九年慕容沖進攻長安，苻堅使苻方戍驪山。明年，沖攻殺之。秦將荀池等復與沖戰於驪山，敗死。山西北麓有温泉，後周至唐，數臨幸焉。",
+      "entry_len": 530,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "cb1d695c3",
-      "rank": 232,
+      "rank": 213,
       "tier": "A",
       "name": "孤山",
       "name_class": "nature",
@@ -8244,7 +7576,7 @@
     },
     {
       "candidate_id": "c6c1f4bed",
-      "rank": 233,
+      "rank": 214,
       "tier": "A",
       "name": "胡奴阜",
       "name_class": "other",
@@ -8278,7 +7610,7 @@
     },
     {
       "candidate_id": "cb1f93fff",
-      "rank": 234,
+      "rank": 215,
       "tier": "A",
       "name": "莫何川",
       "name_class": "other",
@@ -8312,7 +7644,7 @@
     },
     {
       "candidate_id": "cede32584",
-      "rank": 235,
+      "rank": 216,
       "tier": "A",
       "name": "長柳川",
       "name_class": "other",
@@ -8346,7 +7678,7 @@
     },
     {
       "candidate_id": "c9068c225",
-      "rank": 236,
+      "rank": 217,
       "tier": "A",
       "name": "隱磯",
       "name_class": "other",
@@ -8382,7 +7714,7 @@
     },
     {
       "candidate_id": "c21f8f9f9",
-      "rank": 237,
+      "rank": 218,
       "tier": "A",
       "name": "峴山",
       "name_class": "nature",
@@ -8418,7 +7750,7 @@
     },
     {
       "candidate_id": "c46682561",
-      "rank": 238,
+      "rank": 219,
       "tier": "A",
       "name": "黃陵岡",
       "name_class": "nature",
@@ -8454,7 +7786,7 @@
     },
     {
       "candidate_id": "cc36b5c35",
-      "rank": 239,
+      "rank": 220,
       "tier": "A",
       "name": "侯趙川",
       "name_class": "other",
@@ -8488,7 +7820,7 @@
     },
     {
       "candidate_id": "c8cb7b1e4",
-      "rank": 240,
+      "rank": 221,
       "tier": "A",
       "name": "大來谷",
       "name_class": "nature",
@@ -8522,7 +7854,7 @@
     },
     {
       "candidate_id": "c13aea094",
-      "rank": 241,
+      "rank": 222,
       "tier": "A",
       "name": "查瀆",
       "name_class": "other",
@@ -8558,7 +7890,7 @@
     },
     {
       "candidate_id": "cd2dd092b",
-      "rank": 242,
+      "rank": 223,
       "tier": "A",
       "name": "洪雅川",
       "name_class": "other",
@@ -8592,7 +7924,7 @@
     },
     {
       "candidate_id": "cabc63ae0",
-      "rank": 243,
+      "rank": 224,
       "tier": "A",
       "name": "胡柳陂",
       "name_class": "nature",
@@ -8629,7 +7961,7 @@
     },
     {
       "candidate_id": "c65a63d63",
-      "rank": 244,
+      "rank": 225,
       "tier": "A",
       "name": "韓原",
       "name_class": "nature",
@@ -8666,7 +7998,7 @@
     },
     {
       "candidate_id": "cd61fc741",
-      "rank": 245,
+      "rank": 226,
       "tier": "A",
       "name": "藍鄉",
       "name_class": "other",
@@ -8702,7 +8034,7 @@
     },
     {
       "candidate_id": "c98e8ad4f",
-      "rank": 246,
+      "rank": 227,
       "tier": "A",
       "name": "七重城",
       "name_class": "fort_admin",
@@ -8739,7 +8071,7 @@
     },
     {
       "candidate_id": "c177ce7b5",
-      "rank": 247,
+      "rank": 228,
       "tier": "A",
       "name": "處仁城",
       "name_class": "fort_admin",
@@ -8776,7 +8108,7 @@
     },
     {
       "candidate_id": "c10879fb7",
-      "rank": 248,
+      "rank": 229,
       "tier": "A",
       "name": "淄水",
       "name_class": "nature",
@@ -8812,7 +8144,7 @@
     },
     {
       "candidate_id": "c07981840",
-      "rank": 249,
+      "rank": 230,
       "tier": "A",
       "name": "空靈灘",
       "name_class": "nature",
@@ -8846,7 +8178,7 @@
     },
     {
       "candidate_id": "cdc61ccc3",
-      "rank": 250,
+      "rank": 231,
       "tier": "A",
       "name": "安西砦",
       "name_class": "fort_admin",
@@ -8880,7 +8212,7 @@
     },
     {
       "candidate_id": "c4329b27e",
-      "rank": 251,
+      "rank": 232,
       "tier": "A",
       "name": "白石城",
       "name_class": "fort_admin",
@@ -8916,42 +8248,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c41fd725c",
-      "rank": 252,
-      "tier": "A",
-      "name": "仇班渠",
-      "name_class": "other",
-      "is_fort_candidate": false,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 72,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 25,
-        "importance": 13,
-        "coverage": 6,
-        "location": 9,
-        "strategy": 4,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "戰於",
-      "cue_count": 5,
-      "era_hint": "秦/晋/唐",
-      "excerpt": "仇班渠，舊在縣西。或雲白渠之支渠也。晉太元十年苻堅與慕容沖戰於仇班渠，大破之，又破之於雀桑。既而戰於白渠，秦兵大敗。雀桑，或雲堡聚名也，亦在縣西北。又《唐志》涇陽縣有茂農渠。",
-      "entry_len": 102,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c2f9c3276",
-      "rank": 253,
+      "rank": 233,
       "tier": "A",
       "name": "下博橋",
       "name_class": "nature",
@@ -8985,7 +8283,7 @@
     },
     {
       "candidate_id": "cc016853f",
-      "rank": 254,
+      "rank": 234,
       "tier": "A",
       "name": "五馬山",
       "name_class": "nature",
@@ -9019,7 +8317,7 @@
     },
     {
       "candidate_id": "c0a04a2ad",
-      "rank": 255,
+      "rank": 235,
       "tier": "A",
       "name": "龍尾岡",
       "name_class": "nature",
@@ -9053,7 +8351,7 @@
     },
     {
       "candidate_id": "cf6846a10",
-      "rank": 256,
+      "rank": 236,
       "tier": "A",
       "name": "御河",
       "name_class": "nature",
@@ -9089,7 +8387,7 @@
     },
     {
       "candidate_id": "ca935fd1d",
-      "rank": 257,
+      "rank": 237,
       "tier": "A",
       "name": "曹公洲",
       "name_class": "nature",
@@ -9123,7 +8421,7 @@
     },
     {
       "candidate_id": "cbec065b1",
-      "rank": 258,
+      "rank": 238,
       "tier": "A",
       "name": "業葉水",
       "name_class": "nature",
@@ -9158,8 +8456,42 @@
       "note": ""
     },
     {
+      "candidate_id": "ce17696a0",
+      "rank": 239,
+      "tier": "A",
+      "name": "殺熊嶺",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 40,
+      "vols": [
+        40
+      ],
+      "state": "山西|太原府",
+      "total_score": 72,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 7,
+        "coverage": 12,
+        "location": 13,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "敗死",
+      "cue_count": 1,
+      "era_hint": "宋/金/元",
+      "excerpt": "殺熊嶺，（縣西六十里，接榆次縣界。宋靖康元年種師中自真定趨援太原，抵壽陽之石坑，為金將完顏活女所襲，五戰三勝，回趨榆次，至殺熊嶺，去太原百里，敗死。石坑。或曰在縣東南。",
+      "entry_len": 113,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c7e9ae85a",
-      "rank": 259,
+      "rank": 240,
       "tier": "A",
       "name": "湄洲",
       "name_class": "nature",
@@ -9195,7 +8527,7 @@
     },
     {
       "candidate_id": "c8dd67922",
-      "rank": 260,
+      "rank": 241,
       "tier": "A",
       "name": "祁山",
       "name_class": "nature",
@@ -9231,7 +8563,7 @@
     },
     {
       "candidate_id": "c7c2316c9",
-      "rank": 261,
+      "rank": 242,
       "tier": "A",
       "name": "禹山",
       "name_class": "nature",
@@ -9267,7 +8599,7 @@
     },
     {
       "candidate_id": "cf8f11ef3",
-      "rank": 262,
+      "rank": 243,
       "tier": "A",
       "name": "雙河",
       "name_class": "nature",
@@ -9304,7 +8636,7 @@
     },
     {
       "candidate_id": "cf3a497f9",
-      "rank": 263,
+      "rank": 244,
       "tier": "A",
       "name": "高侯原",
       "name_class": "nature",
@@ -9338,7 +8670,7 @@
     },
     {
       "candidate_id": "c0abf4ac8",
-      "rank": 264,
+      "rank": 245,
       "tier": "A",
       "name": "丹水",
       "name_class": "nature",
@@ -9377,7 +8709,7 @@
     },
     {
       "candidate_id": "c587404b2",
-      "rank": 265,
+      "rank": 246,
       "tier": "A",
       "name": "尤溪",
       "name_class": "nature",
@@ -9413,7 +8745,7 @@
     },
     {
       "candidate_id": "c59f74d3c",
-      "rank": 266,
+      "rank": 247,
       "tier": "A",
       "name": "牢山",
       "name_class": "nature",
@@ -9450,7 +8782,7 @@
     },
     {
       "candidate_id": "cc9fe29ed",
-      "rank": 267,
+      "rank": 248,
       "tier": "A",
       "name": "琵琶川",
       "name_class": "other",
@@ -9484,7 +8816,7 @@
     },
     {
       "candidate_id": "c20948f90",
-      "rank": 268,
+      "rank": 249,
       "tier": "A",
       "name": "白蝦浦",
       "name_class": "other",
@@ -9518,7 +8850,7 @@
     },
     {
       "candidate_id": "c2dd0b001",
-      "rank": 269,
+      "rank": 250,
       "tier": "A",
       "name": "野橋箐",
       "name_class": "other",
@@ -9552,7 +8884,7 @@
     },
     {
       "candidate_id": "c5313546f",
-      "rank": 270,
+      "rank": 251,
       "tier": "A",
       "name": "黃橋",
       "name_class": "nature",
@@ -9588,7 +8920,7 @@
     },
     {
       "candidate_id": "c8e8fe810",
-      "rank": 271,
+      "rank": 252,
       "tier": "A",
       "name": "威武城",
       "name_class": "fort_admin",
@@ -9622,7 +8954,7 @@
     },
     {
       "candidate_id": "c379d9293",
-      "rank": 272,
+      "rank": 253,
       "tier": "A",
       "name": "武休關",
       "name_class": "fort_admin",
@@ -9655,8 +8987,44 @@
       "note": ""
     },
     {
+      "candidate_id": "c7defa869",
+      "rank": 254,
+      "tier": "A",
+      "name": "靈台",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 71,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 12,
+        "coverage": 3,
+        "location": 13,
+        "strategy": 8,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "敗死",
+      "cue_count": 1,
+      "era_hint": "秦/晋/元",
+      "excerpt": "晉湣帝末，劉曜逼長安，南陽王保遣將胡崧破曜於靈台。義熙十三年後秦姚恢自安定叛，南攻城，進逼長安。秦主泓使姚紹等拒之，與恢相持於靈台，恢敗死，即此台也。《黃圖》長安西有周靈台，悞。",
+      "entry_len": 224,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c4e3cb139",
-      "rank": 273,
+      "rank": 255,
       "tier": "A",
       "name": "冶城",
       "name_class": "fort_admin",
@@ -9692,7 +9060,7 @@
     },
     {
       "candidate_id": "c7d620bb5",
-      "rank": 274,
+      "rank": 256,
       "tier": "A",
       "name": "西樂城",
       "name_class": "fort_admin",
@@ -9726,7 +9094,7 @@
     },
     {
       "candidate_id": "c2eed7b02",
-      "rank": 275,
+      "rank": 257,
       "tier": "A",
       "name": "大鄉城",
       "name_class": "fort_admin",
@@ -9762,7 +9130,7 @@
     },
     {
       "candidate_id": "c669da8ba",
-      "rank": 276,
+      "rank": 258,
       "tier": "A",
       "name": "當狗城",
       "name_class": "fort_admin",
@@ -9796,7 +9164,7 @@
     },
     {
       "candidate_id": "c2681bfe9",
-      "rank": 277,
+      "rank": 259,
       "tier": "A",
       "name": "臘城",
       "name_class": "fort_admin",
@@ -9832,8 +9200,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c8adda76f",
+      "rank": 260,
+      "tier": "A",
+      "name": "靖夏城",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 58,
+      "vols": [
+        58
+      ],
+      "state": "陝西|平涼府",
+      "total_score": 71,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 16,
+        "importance": 9,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "城陷",
+      "cue_count": 1,
+      "era_hint": "宋",
+      "excerpt": "靖夏城，或雲在縣東北。宋置。政和六年夏人大舉攻涇原靖夏城，城陷，屠之而去。）",
+      "entry_len": 38,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c5b74fe22",
-      "rank": 278,
+      "rank": 261,
       "tier": "A",
       "name": "驛馬關",
       "name_class": "fort_admin",
@@ -9867,7 +9269,7 @@
     },
     {
       "candidate_id": "c3a0d5cb1",
-      "rank": 279,
+      "rank": 262,
       "tier": "A",
       "name": "千畝原",
       "name_class": "nature",
@@ -9901,7 +9303,7 @@
     },
     {
       "candidate_id": "cebeada25",
-      "rank": 280,
+      "rank": 263,
       "tier": "A",
       "name": "岐溝",
       "name_class": "other",
@@ -9936,8 +9338,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c8976591e",
+      "rank": 264,
+      "tier": "A",
+      "name": "泉子湖",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 77,
+      "vols": [
+        77
+      ],
+      "state": "湖廣|承天府",
+      "total_score": 71,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 10,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "戰於",
+      "cue_count": 2,
+      "era_hint": "",
+      "excerpt": "泉子湖，在府東。伯顏由藤湖入漢江，趣郢城。郢州將趙文義來追，戰於泉子湖。文義敗績，伯顏進至城南之沙陽，而郢城之師潰。）",
+      "entry_len": 59,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c866dd965",
-      "rank": 281,
+      "rank": 265,
       "tier": "A",
       "name": "灤河",
       "name_class": "nature",
@@ -9974,8 +9410,44 @@
       "note": ""
     },
     {
+      "candidate_id": "cb78a7e1d",
+      "rank": 266,
+      "tier": "A",
+      "name": "逢義山",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 58,
+      "vols": [
+        58
+      ],
+      "state": "陝西|平涼府",
+      "total_score": 71,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 23,
+        "importance": 10,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 2
+      },
+      "flags": [
+        "existing_mention:gaoping"
+      ],
+      "cue": "戰於",
+      "cue_count": 2,
+      "era_hint": "三国",
+      "excerpt": "逢義山，（在縣北。東漢建安初，段討先零叛羌，自彭陽直指高平，戰於逢義山，大破之。杜佑曰：「高平縣有逢義山。是也。",
+      "entry_len": 56,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c262dd71c",
-      "rank": 282,
+      "rank": 267,
       "tier": "A",
       "name": "華不注山",
       "name_class": "nature",
@@ -10009,7 +9481,7 @@
     },
     {
       "candidate_id": "c8b2050c5",
-      "rank": 283,
+      "rank": 268,
       "tier": "A",
       "name": "都狼山",
       "name_class": "nature",
@@ -10043,7 +9515,7 @@
     },
     {
       "candidate_id": "ca23a3f0f",
-      "rank": 284,
+      "rank": 269,
       "tier": "A",
       "name": "黃萯原",
       "name_class": "nature",
@@ -10079,7 +9551,7 @@
     },
     {
       "candidate_id": "ce9802d8f",
-      "rank": 285,
+      "rank": 270,
       "tier": "A",
       "name": "南嶽市",
       "name_class": "other",
@@ -10113,7 +9585,7 @@
     },
     {
       "candidate_id": "ccbbbe761",
-      "rank": 286,
+      "rank": 271,
       "tier": "A",
       "name": "壘水舖",
       "name_class": "other",
@@ -10147,7 +9619,7 @@
     },
     {
       "candidate_id": "c4d59bed7",
-      "rank": 287,
+      "rank": 272,
       "tier": "A",
       "name": "大勝甸",
       "name_class": "other",
@@ -10181,7 +9653,7 @@
     },
     {
       "candidate_id": "c9e0294b0",
-      "rank": 288,
+      "rank": 273,
       "tier": "A",
       "name": "方山",
       "name_class": "nature",
@@ -10219,7 +9691,7 @@
     },
     {
       "candidate_id": "c35e92743",
-      "rank": 289,
+      "rank": 274,
       "tier": "A",
       "name": "柳浦",
       "name_class": "other",
@@ -10255,7 +9727,7 @@
     },
     {
       "candidate_id": "c38a4552e",
-      "rank": 290,
+      "rank": 275,
       "tier": "A",
       "name": "獨頭嶺",
       "name_class": "nature",
@@ -10291,7 +9763,7 @@
     },
     {
       "candidate_id": "c0728cf26",
-      "rank": 291,
+      "rank": 276,
       "tier": "A",
       "name": "莽山",
       "name_class": "nature",
@@ -10327,7 +9799,7 @@
     },
     {
       "candidate_id": "c7ae4dc38",
-      "rank": 292,
+      "rank": 277,
       "tier": "A",
       "name": "黃山浦",
       "name_class": "other",
@@ -10361,7 +9833,7 @@
     },
     {
       "candidate_id": "c4729d64c",
-      "rank": 293,
+      "rank": 278,
       "tier": "A",
       "name": "薛店",
       "name_class": "other",
@@ -10397,7 +9869,7 @@
     },
     {
       "candidate_id": "c9eae5f32",
-      "rank": 294,
+      "rank": 279,
       "tier": "A",
       "name": "區粟城",
       "name_class": "fort_admin",
@@ -10434,7 +9906,7 @@
     },
     {
       "candidate_id": "c40e805c6",
-      "rank": 295,
+      "rank": 280,
       "tier": "A",
       "name": "大昌原",
       "name_class": "nature",
@@ -10467,42 +9939,8 @@
       "note": ""
     },
     {
-      "candidate_id": "cfba5039b",
-      "rank": 296,
-      "tier": "A",
-      "name": "孫丘谷",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 58,
-      "vols": [
-        58
-      ],
-      "state": "陝西|平涼府",
-      "total_score": 71,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 20,
-        "importance": 7,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "戰於",
-      "cue_count": 1,
-      "era_hint": "秦/晋/金",
-      "excerpt": "孫丘谷，（在府東南。晉太元十一年苻秦平涼太守金熙，安定都尉沒奕乾等，與姚秦將姚方成戰於孫丘谷，敗之。即此。又苟頭原，在縣東。晉太元十四年苻登攻後秦平涼城，克之。",
-      "entry_len": 100,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c04a97c5f",
-      "rank": 297,
+      "rank": 281,
       "tier": "A",
       "name": "捫天嶺",
       "name_class": "nature",
@@ -10536,7 +9974,7 @@
     },
     {
       "candidate_id": "c5c958068",
-      "rank": 298,
+      "rank": 282,
       "tier": "A",
       "name": "星宿山",
       "name_class": "nature",
@@ -10570,7 +10008,7 @@
     },
     {
       "candidate_id": "caacb272a",
-      "rank": 299,
+      "rank": 283,
       "tier": "A",
       "name": "曳河",
       "name_class": "nature",
@@ -10607,7 +10045,7 @@
     },
     {
       "candidate_id": "ce3f26707",
-      "rank": 300,
+      "rank": 284,
       "tier": "A",
       "name": "杞頭烽",
       "name_class": "other",
@@ -10641,7 +10079,7 @@
     },
     {
       "candidate_id": "cfe842842",
-      "rank": 301,
+      "rank": 285,
       "tier": "A",
       "name": "破邏真谷",
       "name_class": "nature",
@@ -10677,7 +10115,7 @@
     },
     {
       "candidate_id": "c11bd65ab",
-      "rank": 302,
+      "rank": 286,
       "tier": "A",
       "name": "貴端水",
       "name_class": "nature",
@@ -10711,7 +10149,7 @@
     },
     {
       "candidate_id": "ca459e0e0",
-      "rank": 303,
+      "rank": 287,
       "tier": "A",
       "name": "野馬澗",
       "name_class": "nature",
@@ -10745,7 +10183,7 @@
     },
     {
       "candidate_id": "c8cdf4e92",
-      "rank": 304,
+      "rank": 288,
       "tier": "A",
       "name": "鮑婆嶺",
       "name_class": "nature",
@@ -10779,7 +10217,7 @@
     },
     {
       "candidate_id": "cc846b6a9",
-      "rank": 305,
+      "rank": 289,
       "tier": "A",
       "name": "黑水",
       "name_class": "nature",
@@ -10815,7 +10253,7 @@
     },
     {
       "candidate_id": "c3fe7f381",
-      "rank": 306,
+      "rank": 290,
       "tier": "A",
       "name": "徐州",
       "name_class": "fort_admin",
@@ -10851,38 +10289,34 @@
       "note": ""
     },
     {
-      "candidate_id": "c9ca30f6e",
-      "rank": 307,
+      "candidate_id": "c93e7c963",
+      "rank": 291,
       "tier": "A",
-      "name": "馬嶺",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 40,
+      "name": "成貳壁",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 53,
       "vols": [
-        15,
-        40
+        53
       ],
-      "state": "山西|太原府",
-      "total_score": 71,
+      "state": "陝西|西安府",
+      "total_score": 70,
       "manual_adjust": 0,
       "scores": {
-        "clarity": 20,
-        "importance": 11,
-        "coverage": 15,
-        "location": 6,
-        "strategy": 5,
+        "clarity": 23,
+        "importance": 10,
+        "coverage": 3,
+        "location": 9,
+        "strategy": 10,
         "meta": 10,
-        "unique": 4
+        "unique": 5
       },
-      "flags": [
-        "ambiguous_name",
-        "short_name"
-      ],
-      "cue": "為河東將周德威所敗",
-      "cue_count": 1,
-      "era_hint": "唐/遼",
-      "excerpt": "又東南至遼州榆社縣九十里，路通北直順德府。唐光化二年汴將葛從周救魏博，敗幽州兵，自土門進攻河東。其別將氏叔琮自馬嶺入，拔遼州樂平，進軍榆次，為河東將周德威所敗。",
-      "entry_len": 171,
+      "flags": [],
+      "cue": "戰於",
+      "cue_count": 2,
+      "era_hint": "秦/晋/元",
+      "excerpt": "成貳壁，在縣境。成貳，人姓名也。晉太元十年慕容沖將高蓋攻渭北諸壘，秦太子苻宏與戰於成貳壁，大破之。胡氏曰：「壁在渭北。）",
+      "entry_len": 60,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
@@ -10890,7 +10324,7 @@
     },
     {
       "candidate_id": "c96117316",
-      "rank": 308,
+      "rank": 292,
       "tier": "A",
       "name": "焦城",
       "name_class": "fort_admin",
@@ -10926,7 +10360,7 @@
     },
     {
       "candidate_id": "cb808f12c",
-      "rank": 309,
+      "rank": 293,
       "tier": "A",
       "name": "鐘城",
       "name_class": "fort_admin",
@@ -10962,7 +10396,7 @@
     },
     {
       "candidate_id": "ca5264ff7",
-      "rank": 310,
+      "rank": 294,
       "tier": "A",
       "name": "徐關",
       "name_class": "fort_admin",
@@ -10997,8 +10431,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c3dcca79c",
+      "rank": 295,
+      "tier": "A",
+      "name": "樂安鎮",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 40,
+      "vols": [
+        40
+      ],
+      "state": "山西|太原府",
+      "total_score": 70,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 17,
+        "importance": 9,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 8,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "戰於",
+      "cue_count": 1,
+      "era_hint": "晋/隋/唐",
+      "excerpt": "唐大順初雲州防禦赫連鐸與幽州帥李匡威侵河東，引蕃、漢兵攻鴈門北鄙遮虜軍，李克用遣李存信等擊之，營於渾河川之田邨，戰於樂安鎮，幽州兵皆潰而還。）五台縣，（州南百四十里。",
+      "entry_len": 220,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "cf63d1ba6",
-      "rank": 311,
+      "rank": 296,
       "tier": "A",
       "name": "江頭城",
       "name_class": "fort_admin",
@@ -11033,8 +10501,42 @@
       "note": ""
     },
     {
+      "candidate_id": "ca570a50f",
+      "rank": 297,
+      "tier": "A",
+      "name": "圻鬖城",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 58,
+      "vols": [
+        58
+      ],
+      "state": "陝西|平涼府",
+      "total_score": 70,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 7,
+        "coverage": 12,
+        "location": 6,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "為世民所敗",
+      "cue_count": 1,
+      "era_hint": "唐",
+      "excerpt": "圻鬖城，（州東北十四里。亦曰薛舉城。唐初薛舉嘗據此，因名。舉卒，子仁果立於圻鬖城，尋為世民所敗，降於唐。杜佑作析鬖城。析，思歷反。鬖，章恕反。",
+      "entry_len": 71,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "cde5a02bb",
-      "rank": 312,
+      "rank": 298,
       "tier": "A",
       "name": "嘉山",
       "name_class": "nature",
@@ -11069,8 +10571,42 @@
       "note": ""
     },
     {
+      "candidate_id": "ce9a9f95c",
+      "rank": 299,
+      "tier": "A",
+      "name": "五里坡",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 55,
+      "vols": [
+        55
+      ],
+      "state": "陝西|鳳翔府",
+      "total_score": 70,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 23,
+        "importance": 12,
+        "coverage": 6,
+        "location": 9,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "伏兵",
+      "cue_count": 3,
+      "era_hint": "宋/金",
+      "excerpt": "五里坡，（在府西。宋建炎年，熙河將張嚴追擊金兵，及鳳翔境上，至五里坡。金將婁室伏兵坡下。嚴遇伏，敗死。）",
+      "entry_len": 52,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c2da56ce8",
-      "rank": 313,
+      "rank": 300,
       "tier": "A",
       "name": "查浦",
       "name_class": "other",
@@ -11106,7 +10642,7 @@
     },
     {
       "candidate_id": "c1fb0318c",
-      "rank": 314,
+      "rank": 301,
       "tier": "A",
       "name": "龍尾洲",
       "name_class": "nature",
@@ -11140,7 +10676,7 @@
     },
     {
       "candidate_id": "c9c4ae472",
-      "rank": 315,
+      "rank": 302,
       "tier": "A",
       "name": "沙河",
       "name_class": "nature",
@@ -11178,7 +10714,7 @@
     },
     {
       "candidate_id": "cbab56692",
-      "rank": 316,
+      "rank": 303,
       "tier": "A",
       "name": "草橋",
       "name_class": "nature",
@@ -11214,7 +10750,7 @@
     },
     {
       "candidate_id": "ce5abba71",
-      "rank": 317,
+      "rank": 304,
       "tier": "A",
       "name": "鐵岐山",
       "name_class": "nature",
@@ -11248,7 +10784,7 @@
     },
     {
       "candidate_id": "cb8d75b33",
-      "rank": 318,
+      "rank": 305,
       "tier": "A",
       "name": "漳河",
       "name_class": "nature",
@@ -11286,7 +10822,7 @@
     },
     {
       "candidate_id": "cd7af4baa",
-      "rank": 319,
+      "rank": 306,
       "tier": "A",
       "name": "明光宮",
       "name_class": "other",
@@ -11320,7 +10856,7 @@
     },
     {
       "candidate_id": "cca54dfeb",
-      "rank": 320,
+      "rank": 307,
       "tier": "A",
       "name": "玄武湖",
       "name_class": "nature",
@@ -11354,7 +10890,7 @@
     },
     {
       "candidate_id": "c621665d2",
-      "rank": 321,
+      "rank": 308,
       "tier": "A",
       "name": "米國",
       "name_class": "other",
@@ -11391,7 +10927,7 @@
     },
     {
       "candidate_id": "c9a083af1",
-      "rank": 322,
+      "rank": 309,
       "tier": "A",
       "name": "銀山",
       "name_class": "nature",
@@ -11428,7 +10964,7 @@
     },
     {
       "candidate_id": "cf1f48da9",
-      "rank": 323,
+      "rank": 310,
       "tier": "A",
       "name": "赤嶺",
       "name_class": "nature",
@@ -11464,7 +11000,7 @@
     },
     {
       "candidate_id": "c53c5da97",
-      "rank": 324,
+      "rank": 311,
       "tier": "A",
       "name": "狼尾灘",
       "name_class": "nature",
@@ -11498,7 +11034,7 @@
     },
     {
       "candidate_id": "cf2b82772",
-      "rank": 325,
+      "rank": 312,
       "tier": "A",
       "name": "三營",
       "name_class": "other",
@@ -11534,7 +11070,7 @@
     },
     {
       "candidate_id": "c20515834",
-      "rank": 326,
+      "rank": 313,
       "tier": "A",
       "name": "哥龍峪",
       "name_class": "other",
@@ -11568,7 +11104,7 @@
     },
     {
       "candidate_id": "cc6cc88fc",
-      "rank": 327,
+      "rank": 314,
       "tier": "A",
       "name": "橐駝峴",
       "name_class": "other",
@@ -11602,7 +11138,7 @@
     },
     {
       "candidate_id": "cd3deee2e",
-      "rank": 328,
+      "rank": 315,
       "tier": "A",
       "name": "泣勤川",
       "name_class": "other",
@@ -11636,7 +11172,7 @@
     },
     {
       "candidate_id": "cae18b790",
-      "rank": 329,
+      "rank": 316,
       "tier": "A",
       "name": "清水灣",
       "name_class": "other",
@@ -11670,7 +11206,7 @@
     },
     {
       "candidate_id": "cc834217a",
-      "rank": 330,
+      "rank": 317,
       "tier": "A",
       "name": "辱夷城",
       "name_class": "fort_admin",
@@ -11707,7 +11243,7 @@
     },
     {
       "candidate_id": "cf2b9e903",
-      "rank": 331,
+      "rank": 318,
       "tier": "A",
       "name": "陽武下峽",
       "name_class": "other",
@@ -11741,7 +11277,7 @@
     },
     {
       "candidate_id": "c58275e52",
-      "rank": 332,
+      "rank": 319,
       "tier": "A",
       "name": "四望山",
       "name_class": "nature",
@@ -11775,7 +11311,7 @@
     },
     {
       "candidate_id": "caba55157",
-      "rank": 333,
+      "rank": 320,
       "tier": "A",
       "name": "瀋水",
       "name_class": "nature",
@@ -11811,7 +11347,7 @@
     },
     {
       "candidate_id": "c7f0ba3fd",
-      "rank": 334,
+      "rank": 321,
       "tier": "A",
       "name": "甕城河",
       "name_class": "nature",
@@ -11845,7 +11381,7 @@
     },
     {
       "candidate_id": "c07c01c0a",
-      "rank": 335,
+      "rank": 322,
       "tier": "A",
       "name": "首山",
       "name_class": "nature",
@@ -11881,7 +11417,7 @@
     },
     {
       "candidate_id": "c80be8207",
-      "rank": 336,
+      "rank": 323,
       "tier": "A",
       "name": "龕山",
       "name_class": "nature",
@@ -11917,7 +11453,7 @@
     },
     {
       "candidate_id": "c9497d159",
-      "rank": 337,
+      "rank": 324,
       "tier": "B",
       "name": "思陵戍",
       "name_class": "fort_admin",
@@ -11950,42 +11486,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c1d7a2c15",
-      "rank": 338,
-      "tier": "B",
-      "name": "三族寨",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 57,
-      "vols": [
-        57
-      ],
-      "state": "陝西|延安府",
-      "total_score": 69,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 7,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "乘勝",
-      "cue_count": 1,
-      "era_hint": "宋",
-      "excerpt": "三族寨，（在縣西。宋雍熙年，李繼遷叛，誘殺綏州團練使曹光實，襲據銀州，圍三族寨。寨將折遇乜附之，乘勝進攻撫寧寨，是也。）",
-      "entry_len": 60,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "cad767fe7",
-      "rank": 339,
+      "rank": 325,
       "tier": "B",
       "name": "堅固寨",
       "name_class": "fort_admin",
@@ -12019,7 +11521,7 @@
     },
     {
       "candidate_id": "ce9db55de",
-      "rank": 340,
+      "rank": 326,
       "tier": "B",
       "name": "壩底城",
       "name_class": "fort_admin",
@@ -12053,7 +11555,7 @@
     },
     {
       "candidate_id": "cc5f6ce4f",
-      "rank": 341,
+      "rank": 327,
       "tier": "B",
       "name": "甘松城",
       "name_class": "fort_admin",
@@ -12086,45 +11588,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c8b31f5e8",
-      "rank": 342,
-      "tier": "B",
-      "name": "管城",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 77,
-      "vols": [
-        77
-      ],
-      "state": "湖廣|承天府",
-      "total_score": 69,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 10,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 2
-      },
-      "flags": [
-        "existing_mention:xiangyang",
-        "short_name"
-      ],
-      "cue": "拔其",
-      "cue_count": 1,
-      "era_hint": "秦/晋/元",
-      "excerpt": "管城，（府西北百里，故戍守處也。晉太元六年苻秦荊州刺史都貴，自襄陽進兵寇竟陵。荊州刺史桓沖，使桓石虔等擊卻之，拔其管城。《載記》：「時石虔破秦將閻振、吳仲於滶水。",
-      "entry_len": 150,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c85cf36bd",
-      "rank": 343,
+      "rank": 328,
       "tier": "B",
       "name": "羅亭",
       "name_class": "fort_admin",
@@ -12161,7 +11626,7 @@
     },
     {
       "candidate_id": "c6c3113ab",
-      "rank": 344,
+      "rank": 329,
       "tier": "B",
       "name": "固鎮",
       "name_class": "fort_admin",
@@ -12196,8 +11661,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c41fd725c",
+      "rank": 330,
+      "tier": "B",
+      "name": "仇班渠",
+      "name_class": "other",
+      "is_fort_candidate": false,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 69,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 25,
+        "importance": 13,
+        "coverage": 3,
+        "location": 9,
+        "strategy": 4,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "戰於",
+      "cue_count": 5,
+      "era_hint": "秦/晋/唐",
+      "excerpt": "仇班渠，舊在縣西。或雲白渠之支渠也。晉太元十年苻堅與慕容沖戰於仇班渠，大破之，又破之於雀桑。既而戰於白渠，秦兵大敗。雀桑，或雲堡聚名也，亦在縣西北。又《唐志》涇陽縣有茂農渠。",
+      "entry_len": 102,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "cd4b41115",
-      "rank": 345,
+      "rank": 331,
       "tier": "B",
       "name": "喝門江",
       "name_class": "nature",
@@ -12234,7 +11733,7 @@
     },
     {
       "candidate_id": "cafd4d833",
-      "rank": 346,
+      "rank": 332,
       "tier": "B",
       "name": "俱拔城",
       "name_class": "fort_admin",
@@ -12271,7 +11770,7 @@
     },
     {
       "candidate_id": "ca8ce2852",
-      "rank": 347,
+      "rank": 333,
       "tier": "B",
       "name": "青谷",
       "name_class": "nature",
@@ -12307,7 +11806,7 @@
     },
     {
       "candidate_id": "cd6d9c337",
-      "rank": 348,
+      "rank": 334,
       "tier": "B",
       "name": "長沙平",
       "name_class": "other",
@@ -12341,7 +11840,7 @@
     },
     {
       "candidate_id": "c525eaf08",
-      "rank": 349,
+      "rank": 335,
       "tier": "B",
       "name": "允川",
       "name_class": "other",
@@ -12378,7 +11877,7 @@
     },
     {
       "candidate_id": "c4d924020",
-      "rank": 350,
+      "rank": 336,
       "tier": "B",
       "name": "愁思岡",
       "name_class": "nature",
@@ -12412,7 +11911,7 @@
     },
     {
       "candidate_id": "c791c1fe0",
-      "rank": 351,
+      "rank": 337,
       "tier": "B",
       "name": "昌江",
       "name_class": "nature",
@@ -12450,7 +11949,7 @@
     },
     {
       "candidate_id": "c48d77677",
-      "rank": 352,
+      "rank": 338,
       "tier": "B",
       "name": "綦江",
       "name_class": "nature",
@@ -12486,7 +11985,7 @@
     },
     {
       "candidate_id": "ce2f3fcdd",
-      "rank": 353,
+      "rank": 339,
       "tier": "B",
       "name": "阪泉山",
       "name_class": "nature",
@@ -12520,7 +12019,7 @@
     },
     {
       "candidate_id": "c27d7a7c0",
-      "rank": 354,
+      "rank": 340,
       "tier": "B",
       "name": "黃連洞",
       "name_class": "other",
@@ -12554,7 +12053,7 @@
     },
     {
       "candidate_id": "cfbd05f56",
-      "rank": 355,
+      "rank": 341,
       "tier": "B",
       "name": "臘河谷",
       "name_class": "nature",
@@ -12588,7 +12087,7 @@
     },
     {
       "candidate_id": "cf938e500",
-      "rank": 356,
+      "rank": 342,
       "tier": "B",
       "name": "野狐峽",
       "name_class": "other",
@@ -12622,7 +12121,7 @@
     },
     {
       "candidate_id": "c2eb18b48",
-      "rank": 357,
+      "rank": 343,
       "tier": "B",
       "name": "魚山",
       "name_class": "nature",
@@ -12659,7 +12158,7 @@
     },
     {
       "candidate_id": "c53b5b356",
-      "rank": 358,
+      "rank": 344,
       "tier": "B",
       "name": "黃草峽",
       "name_class": "other",
@@ -12693,7 +12192,7 @@
     },
     {
       "candidate_id": "c99d2a741",
-      "rank": 359,
+      "rank": 345,
       "tier": "B",
       "name": "大佛寺",
       "name_class": "other",
@@ -12727,7 +12226,7 @@
     },
     {
       "candidate_id": "c66a8c289",
-      "rank": 360,
+      "rank": 346,
       "tier": "B",
       "name": "錢清江",
       "name_class": "nature",
@@ -12761,7 +12260,7 @@
     },
     {
       "candidate_id": "c10011edb",
-      "rank": 361,
+      "rank": 347,
       "tier": "B",
       "name": "鴉城",
       "name_class": "fort_admin",
@@ -12797,7 +12296,7 @@
     },
     {
       "candidate_id": "cb2d22372",
-      "rank": 362,
+      "rank": 348,
       "tier": "B",
       "name": "義台",
       "name_class": "fort_admin",
@@ -12833,7 +12332,7 @@
     },
     {
       "candidate_id": "c4d9547f3",
-      "rank": 363,
+      "rank": 349,
       "tier": "B",
       "name": "牛屯",
       "name_class": "fort_admin",
@@ -12869,7 +12368,7 @@
     },
     {
       "candidate_id": "cdc599414",
-      "rank": 364,
+      "rank": 350,
       "tier": "B",
       "name": "霍堡",
       "name_class": "fort_admin",
@@ -12905,7 +12404,7 @@
     },
     {
       "candidate_id": "cb6013488",
-      "rank": 365,
+      "rank": 351,
       "tier": "B",
       "name": "會河堡",
       "name_class": "fort_admin",
@@ -12939,7 +12438,7 @@
     },
     {
       "candidate_id": "c7d565ad0",
-      "rank": 366,
+      "rank": 352,
       "tier": "B",
       "name": "雞蘇寨",
       "name_class": "fort_admin",
@@ -12973,7 +12472,7 @@
     },
     {
       "candidate_id": "ca7bc4508",
-      "rank": 367,
+      "rank": 353,
       "tier": "B",
       "name": "白河",
       "name_class": "nature",
@@ -13012,7 +12511,7 @@
     },
     {
       "candidate_id": "cfced4645",
-      "rank": 368,
+      "rank": 354,
       "tier": "B",
       "name": "清風店",
       "name_class": "other",
@@ -13048,7 +12547,7 @@
     },
     {
       "candidate_id": "ce73df0b1",
-      "rank": 369,
+      "rank": 355,
       "tier": "B",
       "name": "幕府山",
       "name_class": "nature",
@@ -13082,7 +12581,7 @@
     },
     {
       "candidate_id": "cd28d36c0",
-      "rank": 370,
+      "rank": 356,
       "tier": "B",
       "name": "高梁河",
       "name_class": "nature",
@@ -13116,7 +12615,7 @@
     },
     {
       "candidate_id": "c3c9a2a10",
-      "rank": 371,
+      "rank": 357,
       "tier": "B",
       "name": "酉水",
       "name_class": "nature",
@@ -13152,7 +12651,7 @@
     },
     {
       "candidate_id": "caeba9b96",
-      "rank": 372,
+      "rank": 358,
       "tier": "B",
       "name": "六連山",
       "name_class": "nature",
@@ -13185,42 +12684,8 @@
       "note": ""
     },
     {
-      "candidate_id": "cc3cf66b8",
-      "rank": 373,
-      "tier": "B",
-      "name": "方山原",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 55,
-      "vols": [
-        55
-      ],
-      "state": "陝西|鳳翔府",
-      "total_score": 68,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 17,
-        "importance": 9,
-        "coverage": 9,
-        "location": 13,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "戰於",
-      "cue_count": 1,
-      "era_hint": "晋/宋/金",
-      "excerpt": "東西長四十里。晉隆安初，武都氐屠飛、啖鐵等叛。殺隴東太守姚回，屯據方山。姚興遣姚紹討斬之。即此原也。宋紹興中，吳玠與金人戰於此。又楊政嘗知方山原軍，儲粟於其中。",
-      "entry_len": 138,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c11847988",
-      "rank": 374,
+      "rank": 359,
       "tier": "B",
       "name": "桃山",
       "name_class": "nature",
@@ -13256,42 +12721,8 @@
       "note": ""
     },
     {
-      "candidate_id": "caccdc737",
-      "rank": 375,
-      "tier": "B",
-      "name": "獨戰山",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 57,
-      "vols": [
-        57
-      ],
-      "state": "陝西|延安府",
-      "total_score": 68,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 7,
-        "coverage": 15,
-        "location": 13,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "拒守",
-      "cue_count": 1,
-      "era_hint": "",
-      "excerpt": "獨戰山，（在縣東北六十里。其山險峻，一人拒守，可以當千。有交口川繞其下。又髑髏山，在縣東六十里。相傳古戰鬥之所。下有川，經獨戰山東，入黃河。）",
-      "entry_len": 71,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "cea0c965e",
-      "rank": 376,
+      "rank": 360,
       "tier": "B",
       "name": "賜支河",
       "name_class": "nature",
@@ -13327,7 +12758,7 @@
     },
     {
       "candidate_id": "c63f5437f",
-      "rank": 377,
+      "rank": 361,
       "tier": "B",
       "name": "金沙谷",
       "name_class": "nature",
@@ -13361,7 +12792,7 @@
     },
     {
       "candidate_id": "cded9db99",
-      "rank": 378,
+      "rank": 362,
       "tier": "B",
       "name": "雙岡",
       "name_class": "nature",
@@ -13397,7 +12828,7 @@
     },
     {
       "candidate_id": "cbb0c0dbd",
-      "rank": 379,
+      "rank": 363,
       "tier": "B",
       "name": "九節灘",
       "name_class": "nature",
@@ -13431,7 +12862,7 @@
     },
     {
       "candidate_id": "c882d940d",
-      "rank": 380,
+      "rank": 364,
       "tier": "B",
       "name": "井澳",
       "name_class": "other",
@@ -13467,7 +12898,7 @@
     },
     {
       "candidate_id": "c0d984ca2",
-      "rank": 381,
+      "rank": 365,
       "tier": "B",
       "name": "代陂",
       "name_class": "nature",
@@ -13503,7 +12934,7 @@
     },
     {
       "candidate_id": "c545b5bd9",
-      "rank": 382,
+      "rank": 366,
       "tier": "B",
       "name": "土地陂",
       "name_class": "nature",
@@ -13536,8 +12967,42 @@
       "note": ""
     },
     {
+      "candidate_id": "cfba5039b",
+      "rank": 367,
+      "tier": "B",
+      "name": "孫丘谷",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 58,
+      "vols": [
+        58
+      ],
+      "state": "陝西|平涼府",
+      "total_score": 68,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 7,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "戰於",
+      "cue_count": 1,
+      "era_hint": "秦/晋/金",
+      "excerpt": "孫丘谷，（在府東南。晉太元十一年苻秦平涼太守金熙，安定都尉沒奕乾等，與姚秦將姚方成戰於孫丘谷，敗之。即此。又苟頭原，在縣東。晉太元十四年苻登攻後秦平涼城，克之。",
+      "entry_len": 100,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c6b180206",
-      "rank": 383,
+      "rank": 368,
       "tier": "B",
       "name": "木乘谷",
       "name_class": "nature",
@@ -13573,7 +13038,7 @@
     },
     {
       "candidate_id": "c6df85549",
-      "rank": 384,
+      "rank": 369,
       "tier": "B",
       "name": "泓水",
       "name_class": "nature",
@@ -13609,7 +13074,7 @@
     },
     {
       "candidate_id": "ccecb3642",
-      "rank": 385,
+      "rank": 370,
       "tier": "B",
       "name": "浦洛河",
       "name_class": "nature",
@@ -13643,7 +13108,7 @@
     },
     {
       "candidate_id": "cc4fad910",
-      "rank": 386,
+      "rank": 371,
       "tier": "B",
       "name": "白狼山",
       "name_class": "nature",
@@ -13677,7 +13142,7 @@
     },
     {
       "candidate_id": "c69906c77",
-      "rank": 387,
+      "rank": 372,
       "tier": "B",
       "name": "花山",
       "name_class": "nature",
@@ -13713,7 +13178,7 @@
     },
     {
       "candidate_id": "c67cf2e20",
-      "rank": 388,
+      "rank": 373,
       "tier": "B",
       "name": "蓬關陂",
       "name_class": "nature",
@@ -13747,7 +13212,7 @@
     },
     {
       "candidate_id": "cde45aa15",
-      "rank": 389,
+      "rank": 374,
       "tier": "B",
       "name": "裊嶺",
       "name_class": "nature",
@@ -13783,7 +13248,7 @@
     },
     {
       "candidate_id": "c211c4164",
-      "rank": 390,
+      "rank": 375,
       "tier": "B",
       "name": "闊水",
       "name_class": "nature",
@@ -13820,7 +13285,7 @@
     },
     {
       "candidate_id": "cd89876b4",
-      "rank": 391,
+      "rank": 376,
       "tier": "B",
       "name": "赤沙烽",
       "name_class": "other",
@@ -13855,42 +13320,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c00132783",
-      "rank": 392,
-      "tier": "B",
-      "name": "石鼓山",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 40,
-      "vols": [
-        40
-      ],
-      "state": "山西|太原府",
-      "total_score": 68,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 20,
-        "importance": 7,
-        "coverage": 15,
-        "location": 6,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "大破",
-      "cue_count": 1,
-      "era_hint": "晋",
-      "excerpt": "魏收雲：「秀容縣有石鼓山。」是也。後魏長廣王初，河西賊帥紇豆陵步蕃敗爾朱兆於秀容，南逼晉陽，高歡與爾朱兆合擊，大破之於石鼓山，即此。）",
-      "entry_len": 98,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c63e9ea83",
-      "rank": 393,
+      "rank": 377,
       "tier": "B",
       "name": "賀山",
       "name_class": "nature",
@@ -13925,8 +13356,46 @@
       "note": ""
     },
     {
+      "candidate_id": "c9ca30f6e",
+      "rank": 378,
+      "tier": "B",
+      "name": "馬嶺",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 40,
+      "vols": [
+        15,
+        40
+      ],
+      "state": "山西|太原府",
+      "total_score": 68,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 11,
+        "coverage": 12,
+        "location": 6,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 4
+      },
+      "flags": [
+        "ambiguous_name",
+        "short_name"
+      ],
+      "cue": "為河東將周德威所敗",
+      "cue_count": 1,
+      "era_hint": "唐/遼",
+      "excerpt": "又東南至遼州榆社縣九十里，路通北直順德府。唐光化二年汴將葛從周救魏博，敗幽州兵，自土門進攻河東。其別將氏叔琮自馬嶺入，拔遼州樂平，進軍榆次，為河東將周德威所敗。",
+      "entry_len": 171,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "ca29ccd4a",
-      "rank": 394,
+      "rank": 379,
       "tier": "B",
       "name": "固城",
       "name_class": "fort_admin",
@@ -13961,42 +13430,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c263a1f59",
-      "rank": 395,
-      "tier": "B",
-      "name": "太和關",
-      "name_class": "fort_admin",
-      "is_fort_candidate": true,
-      "vol": 55,
-      "vols": [
-        55
-      ],
-      "state": "陝西|鳳翔府",
-      "total_score": 67,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 7,
-        "coverage": 9,
-        "location": 13,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "敗績",
-      "cue_count": 1,
-      "era_hint": "唐",
-      "excerpt": "太和關，（在府東五十里。唐至德二載，肅宗駐鳳翔，遣諸將屯武功，敗績。賊遊兵至太和關，鳳翔大震。今廢。）",
-      "entry_len": 51,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "caa72e566",
-      "rank": 396,
+      "rank": 380,
       "tier": "B",
       "name": "狼牙口",
       "name_class": "fort_admin",
@@ -14032,7 +13467,7 @@
     },
     {
       "candidate_id": "cff9065ff",
-      "rank": 397,
+      "rank": 381,
       "tier": "B",
       "name": "王亭鎮",
       "name_class": "fort_admin",
@@ -14066,7 +13501,7 @@
     },
     {
       "candidate_id": "c3c623785",
-      "rank": 398,
+      "rank": 382,
       "tier": "B",
       "name": "赤亭",
       "name_class": "fort_admin",
@@ -14102,7 +13537,7 @@
     },
     {
       "candidate_id": "c06291e03",
-      "rank": 399,
+      "rank": 383,
       "tier": "B",
       "name": "朝亭",
       "name_class": "fort_admin",
@@ -14138,7 +13573,7 @@
     },
     {
       "candidate_id": "c53a91c7c",
-      "rank": 400,
+      "rank": 384,
       "tier": "B",
       "name": "苦竹隘",
       "name_class": "fort_admin",
@@ -14172,7 +13607,7 @@
     },
     {
       "candidate_id": "c232724e7",
-      "rank": 401,
+      "rank": 385,
       "tier": "B",
       "name": "阿驢寨",
       "name_class": "fort_admin",
@@ -14206,7 +13641,7 @@
     },
     {
       "candidate_id": "c7fa7c9e0",
-      "rank": 402,
+      "rank": 386,
       "tier": "B",
       "name": "州迫近江滸",
       "name_class": "other",
@@ -14240,7 +13675,7 @@
     },
     {
       "candidate_id": "cbefff000",
-      "rank": 403,
+      "rank": 387,
       "tier": "B",
       "name": "賈店",
       "name_class": "other",
@@ -14276,7 +13711,7 @@
     },
     {
       "candidate_id": "ca4b37759",
-      "rank": 404,
+      "rank": 388,
       "tier": "B",
       "name": "愛敬寺",
       "name_class": "other",
@@ -14310,7 +13745,7 @@
     },
     {
       "candidate_id": "cae40cec4",
-      "rank": 405,
+      "rank": 389,
       "tier": "B",
       "name": "明珠曲",
       "name_class": "other",
@@ -14344,7 +13779,7 @@
     },
     {
       "candidate_id": "cfb2b3bed",
-      "rank": 406,
+      "rank": 390,
       "tier": "B",
       "name": "罐子灘",
       "name_class": "nature",
@@ -14378,7 +13813,7 @@
     },
     {
       "candidate_id": "c1e19d8e5",
-      "rank": 407,
+      "rank": 391,
       "tier": "B",
       "name": "赤灘圃",
       "name_class": "other",
@@ -14412,7 +13847,7 @@
     },
     {
       "candidate_id": "cf10211dc",
-      "rank": 408,
+      "rank": 392,
       "tier": "B",
       "name": "叱日嶺",
       "name_class": "nature",
@@ -14446,7 +13881,7 @@
     },
     {
       "candidate_id": "c754c129b",
-      "rank": 409,
+      "rank": 393,
       "tier": "B",
       "name": "小溵水",
       "name_class": "nature",
@@ -14479,42 +13914,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c24b0ba73",
-      "rank": 410,
-      "tier": "B",
-      "name": "捺龍川",
-      "name_class": "other",
-      "is_fort_candidate": false,
-      "vol": 58,
-      "vols": [
-        58
-      ],
-      "state": "陝西|平涼府",
-      "total_score": 67,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 17,
-        "importance": 7,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 4,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "戰於",
-      "cue_count": 1,
-      "era_hint": "宋/元",
-      "excerpt": "捺龍川，（在縣東南。下流入苦水川。宋慶曆元年任福趣懷遠捺龍川，與賊戰於張家堡南。賊佯北，福恃勝輕進處也。）",
-      "entry_len": 53,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c875d8b17",
-      "rank": 411,
+      "rank": 394,
       "tier": "B",
       "name": "林墩",
       "name_class": "other",
@@ -14550,7 +13951,7 @@
     },
     {
       "candidate_id": "ccbc578b1",
-      "rank": 412,
+      "rank": 395,
       "tier": "B",
       "name": "段莊",
       "name_class": "other",
@@ -14586,7 +13987,7 @@
     },
     {
       "candidate_id": "c6ac9ac2e",
-      "rank": 413,
+      "rank": 396,
       "tier": "B",
       "name": "石橋",
       "name_class": "nature",
@@ -14622,7 +14023,7 @@
     },
     {
       "candidate_id": "cfce29ea0",
-      "rank": 414,
+      "rank": 397,
       "tier": "B",
       "name": "薄寒山",
       "name_class": "nature",
@@ -14656,7 +14057,7 @@
     },
     {
       "candidate_id": "cd9a7168a",
-      "rank": 415,
+      "rank": 398,
       "tier": "B",
       "name": "行台村",
       "name_class": "other",
@@ -14690,7 +14091,7 @@
     },
     {
       "candidate_id": "ce556d7a5",
-      "rank": 416,
+      "rank": 399,
       "tier": "B",
       "name": "賀邏嶺",
       "name_class": "nature",
@@ -14726,7 +14127,7 @@
     },
     {
       "candidate_id": "cd81b3b1f",
-      "rank": 417,
+      "rank": 400,
       "tier": "B",
       "name": "雞鹿塞",
       "name_class": "other",
@@ -14760,7 +14161,7 @@
     },
     {
       "candidate_id": "ce43ac57a",
-      "rank": 418,
+      "rank": 401,
       "tier": "B",
       "name": "海龍囤",
       "name_class": "other",
@@ -14794,7 +14195,7 @@
     },
     {
       "candidate_id": "c4940e193",
-      "rank": 419,
+      "rank": 402,
       "tier": "B",
       "name": "舊館",
       "name_class": "other",
@@ -14830,7 +14231,7 @@
     },
     {
       "candidate_id": "cdbc3f1e7",
-      "rank": 420,
+      "rank": 403,
       "tier": "B",
       "name": "邦金川",
       "name_class": "other",
@@ -14864,7 +14265,7 @@
     },
     {
       "candidate_id": "ced79d2b8",
-      "rank": 421,
+      "rank": 404,
       "tier": "B",
       "name": "關索嶺",
       "name_class": "nature",
@@ -14898,7 +14299,7 @@
     },
     {
       "candidate_id": "cf3727aa1",
-      "rank": 422,
+      "rank": 405,
       "tier": "B",
       "name": "龍洲",
       "name_class": "nature",
@@ -14933,8 +14334,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c1d7a2c15",
+      "rank": 406,
+      "tier": "B",
+      "name": "三族寨",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 57,
+      "vols": [
+        57
+      ],
+      "state": "陝西|延安府",
+      "total_score": 66,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 7,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "乘勝",
+      "cue_count": 1,
+      "era_hint": "宋",
+      "excerpt": "三族寨，（在縣西。宋雍熙年，李繼遷叛，誘殺綏州團練使曹光實，襲據銀州，圍三族寨。寨將折遇乜附之，乘勝進攻撫寧寨，是也。）",
+      "entry_len": 60,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "cbfaff116",
-      "rank": 423,
+      "rank": 407,
       "tier": "B",
       "name": "曲陽城",
       "name_class": "fort_admin",
@@ -14970,8 +14405,45 @@
       "note": ""
     },
     {
+      "candidate_id": "c8b31f5e8",
+      "rank": 408,
+      "tier": "B",
+      "name": "管城",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 77,
+      "vols": [
+        77
+      ],
+      "state": "湖廣|承天府",
+      "total_score": 66,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 10,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 2
+      },
+      "flags": [
+        "existing_mention:xiangyang",
+        "short_name"
+      ],
+      "cue": "拔其",
+      "cue_count": 1,
+      "era_hint": "秦/晋/元",
+      "excerpt": "管城，（府西北百里，故戍守處也。晉太元六年苻秦荊州刺史都貴，自襄陽進兵寇竟陵。荊州刺史桓沖，使桓石虔等擊卻之，拔其管城。《載記》：「時石虔破秦將閻振、吳仲於滶水。",
+      "entry_len": 150,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c4c0928b7",
-      "rank": 424,
+      "rank": 409,
       "tier": "B",
       "name": "赤烽鎮",
       "name_class": "fort_admin",
@@ -15007,7 +14479,7 @@
     },
     {
       "candidate_id": "c39845be5",
-      "rank": 425,
+      "rank": 410,
       "tier": "B",
       "name": "塔里塞寨",
       "name_class": "fort_admin",
@@ -15043,7 +14515,7 @@
     },
     {
       "candidate_id": "cac1cc0ca",
-      "rank": 426,
+      "rank": 411,
       "tier": "B",
       "name": "潁水",
       "name_class": "nature",
@@ -15079,7 +14551,7 @@
     },
     {
       "candidate_id": "c2346aeac",
-      "rank": 427,
+      "rank": 412,
       "tier": "B",
       "name": "青岡",
       "name_class": "nature",
@@ -15114,44 +14586,8 @@
       "note": ""
     },
     {
-      "candidate_id": "cf2b38352",
-      "rank": 428,
-      "tier": "B",
-      "name": "婁館",
-      "name_class": "other",
-      "is_fort_candidate": false,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 66,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 20,
-        "importance": 12,
-        "coverage": 6,
-        "location": 9,
-        "strategy": 4,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "戰於",
-      "cue_count": 2,
-      "era_hint": "唐",
-      "excerpt": "婁館，在縣西。唐乾寧三年李茂貞再犯闕。官軍與戰於婁館，敗績。茂貞遂進逼京師。）",
-      "entry_len": 39,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c9062eebe",
-      "rank": 429,
+      "rank": 413,
       "tier": "B",
       "name": "呂堰",
       "name_class": "other",
@@ -15187,7 +14623,7 @@
     },
     {
       "candidate_id": "cc5243db7",
-      "rank": 430,
+      "rank": 414,
       "tier": "B",
       "name": "藺市",
       "name_class": "other",
@@ -15223,7 +14659,7 @@
     },
     {
       "candidate_id": "cd793e4bd",
-      "rank": 431,
+      "rank": 415,
       "tier": "B",
       "name": "皇后店",
       "name_class": "other",
@@ -15256,42 +14692,8 @@
       "note": ""
     },
     {
-      "candidate_id": "cccd3e6fa",
-      "rank": 432,
-      "tier": "B",
-      "name": "三觀山",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 58,
-      "vols": [
-        58
-      ],
-      "state": "陝西|平涼府",
-      "total_score": 66,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 9,
-        "coverage": 15,
-        "location": 9,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "破之",
-      "cue_count": 1,
-      "era_hint": "唐",
-      "excerpt": "三觀山，或雲在縣北。唐武德五年突厥寇原州，陷大震關。既而交州刺史權士通、弘州總管宇文歆、靈州總管楊師道，擊突厥於三觀山，破之。）",
-      "entry_len": 64,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c363c3652",
-      "rank": 433,
+      "rank": 416,
       "tier": "B",
       "name": "寫谷",
       "name_class": "nature",
@@ -15328,7 +14730,7 @@
     },
     {
       "candidate_id": "c3aedc881",
-      "rank": 434,
+      "rank": 417,
       "tier": "B",
       "name": "平陽鄉",
       "name_class": "other",
@@ -15362,7 +14764,7 @@
     },
     {
       "candidate_id": "c8c52a715",
-      "rank": 435,
+      "rank": 418,
       "tier": "B",
       "name": "延津",
       "name_class": "nature",
@@ -15398,7 +14800,7 @@
     },
     {
       "candidate_id": "c528c02b3",
-      "rank": 436,
+      "rank": 419,
       "tier": "B",
       "name": "沃幹嶺",
       "name_class": "nature",
@@ -15432,7 +14834,7 @@
     },
     {
       "candidate_id": "caf07907f",
-      "rank": 437,
+      "rank": 420,
       "tier": "B",
       "name": "積利城",
       "name_class": "fort_admin",
@@ -15469,7 +14871,7 @@
     },
     {
       "candidate_id": "cd1454218",
-      "rank": 438,
+      "rank": 421,
       "tier": "B",
       "name": "豐利山",
       "name_class": "nature",
@@ -15505,7 +14907,7 @@
     },
     {
       "candidate_id": "cb1f03cf5",
-      "rank": 439,
+      "rank": 422,
       "tier": "B",
       "name": "闍黎江",
       "name_class": "nature",
@@ -15542,7 +14944,7 @@
     },
     {
       "candidate_id": "ca4c3d55e",
-      "rank": 440,
+      "rank": 423,
       "tier": "B",
       "name": "君子館",
       "name_class": "other",
@@ -15576,7 +14978,7 @@
     },
     {
       "candidate_id": "c6c162f38",
-      "rank": 441,
+      "rank": 424,
       "tier": "B",
       "name": "和州",
       "name_class": "fort_admin",
@@ -15613,7 +15015,7 @@
     },
     {
       "candidate_id": "cb682e7ca",
-      "rank": 442,
+      "rank": 425,
       "tier": "B",
       "name": "普魯嶺",
       "name_class": "nature",
@@ -15647,7 +15049,7 @@
     },
     {
       "candidate_id": "c49054c03",
-      "rank": 443,
+      "rank": 426,
       "tier": "B",
       "name": "東興嶺",
       "name_class": "nature",
@@ -15681,7 +15083,7 @@
     },
     {
       "candidate_id": "cfb0f7410",
-      "rank": 444,
+      "rank": 427,
       "tier": "B",
       "name": "守鎮營",
       "name_class": "other",
@@ -15717,8 +15119,42 @@
       "note": ""
     },
     {
+      "candidate_id": "cc3cf66b8",
+      "rank": 428,
+      "tier": "B",
+      "name": "方山原",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 55,
+      "vols": [
+        55
+      ],
+      "state": "陝西|鳳翔府",
+      "total_score": 65,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 17,
+        "importance": 9,
+        "coverage": 6,
+        "location": 13,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "戰於",
+      "cue_count": 1,
+      "era_hint": "晋/宋/金",
+      "excerpt": "東西長四十里。晉隆安初，武都氐屠飛、啖鐵等叛。殺隴東太守姚回，屯據方山。姚興遣姚紹討斬之。即此原也。宋紹興中，吳玠與金人戰於此。又楊政嘗知方山原軍，儲粟於其中。",
+      "entry_len": 138,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c8b1d5871",
-      "rank": 445,
+      "rank": 429,
       "tier": "B",
       "name": "榆河",
       "name_class": "nature",
@@ -15754,8 +15190,42 @@
       "note": ""
     },
     {
+      "candidate_id": "caccdc737",
+      "rank": 430,
+      "tier": "B",
+      "name": "獨戰山",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 57,
+      "vols": [
+        57
+      ],
+      "state": "陝西|延安府",
+      "total_score": 65,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 7,
+        "coverage": 12,
+        "location": 13,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "拒守",
+      "cue_count": 1,
+      "era_hint": "",
+      "excerpt": "獨戰山，（在縣東北六十里。其山險峻，一人拒守，可以當千。有交口川繞其下。又髑髏山，在縣東六十里。相傳古戰鬥之所。下有川，經獨戰山東，入黃河。）",
+      "entry_len": 71,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c9ec5a530",
-      "rank": 446,
+      "rank": 431,
       "tier": "B",
       "name": "白團衛村",
       "name_class": "other",
@@ -15789,7 +15259,7 @@
     },
     {
       "candidate_id": "c647596e6",
-      "rank": 447,
+      "rank": 432,
       "tier": "B",
       "name": "釜山",
       "name_class": "nature",
@@ -15827,7 +15297,7 @@
     },
     {
       "candidate_id": "c271b8909",
-      "rank": 448,
+      "rank": 433,
       "tier": "B",
       "name": "夏謙澤",
       "name_class": "nature",
@@ -15860,42 +15330,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c74cd5ddc",
-      "rank": 449,
-      "tier": "B",
-      "name": "陳濤斜",
-      "name_class": "other",
-      "is_fort_candidate": false,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 65,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 20,
-        "importance": 9,
-        "coverage": 6,
-        "location": 11,
-        "strategy": 4,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "大敗",
-      "cue_count": 1,
-      "era_hint": "唐/宋/元",
-      "excerpt": "宋敏求《退朝錄》引唐人文集曰：「唐宮人墓，謂之宮人斜。四仲遣使者祭之，此或內人所葬地歟?唐至德初，房琯將兵復西京，至便橋，遇賊將安守忠於鹹陽之陳濤斜，琯軍大敗。",
-      "entry_len": 180,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c79f15988",
-      "rank": 450,
+      "rank": 434,
       "tier": "B",
       "name": "七里井",
       "name_class": "nature",
@@ -15929,7 +15365,7 @@
     },
     {
       "candidate_id": "c0cbdce6f",
-      "rank": 451,
+      "rank": 435,
       "tier": "B",
       "name": "土護真水",
       "name_class": "nature",
@@ -15963,7 +15399,7 @@
     },
     {
       "candidate_id": "c99b492f2",
-      "rank": 452,
+      "rank": 436,
       "tier": "B",
       "name": "斜羅斯川",
       "name_class": "other",
@@ -15999,7 +15435,7 @@
     },
     {
       "candidate_id": "ca4819825",
-      "rank": 453,
+      "rank": 437,
       "tier": "B",
       "name": "東澗",
       "name_class": "nature",
@@ -16035,7 +15471,7 @@
     },
     {
       "candidate_id": "ca0c41d06",
-      "rank": 454,
+      "rank": 438,
       "tier": "B",
       "name": "白草嶺",
       "name_class": "nature",
@@ -16071,7 +15507,7 @@
     },
     {
       "candidate_id": "c61fdb8db",
-      "rank": 455,
+      "rank": 439,
       "tier": "B",
       "name": "良非川",
       "name_class": "other",
@@ -16107,7 +15543,7 @@
     },
     {
       "candidate_id": "c6c93eedb",
-      "rank": 456,
+      "rank": 440,
       "tier": "B",
       "name": "若厚塢",
       "name_class": "other",
@@ -16143,7 +15579,7 @@
     },
     {
       "candidate_id": "c0e990728",
-      "rank": 457,
+      "rank": 441,
       "tier": "B",
       "name": "鷹子山",
       "name_class": "nature",
@@ -16179,7 +15615,7 @@
     },
     {
       "candidate_id": "c2ed90405",
-      "rank": 458,
+      "rank": 442,
       "tier": "B",
       "name": "屈烈兒河",
       "name_class": "nature",
@@ -16213,7 +15649,7 @@
     },
     {
       "candidate_id": "c7d1a7037",
-      "rank": 459,
+      "rank": 443,
       "tier": "B",
       "name": "白鹿山",
       "name_class": "nature",
@@ -16246,8 +15682,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c00132783",
+      "rank": 444,
+      "tier": "B",
+      "name": "石鼓山",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 40,
+      "vols": [
+        40
+      ],
+      "state": "山西|太原府",
+      "total_score": 65,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 7,
+        "coverage": 12,
+        "location": 6,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "大破",
+      "cue_count": 1,
+      "era_hint": "晋",
+      "excerpt": "魏收雲：「秀容縣有石鼓山。」是也。後魏長廣王初，河西賊帥紇豆陵步蕃敗爾朱兆於秀容，南逼晉陽，高歡與爾朱兆合擊，大破之於石鼓山，即此。）",
+      "entry_len": 98,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c304bdfab",
-      "rank": 460,
+      "rank": 445,
       "tier": "B",
       "name": "赤水",
       "name_class": "nature",
@@ -16286,7 +15756,7 @@
     },
     {
       "candidate_id": "ced836f3f",
-      "rank": 461,
+      "rank": 446,
       "tier": "B",
       "name": "青衣水",
       "name_class": "nature",
@@ -16319,8 +15789,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c263a1f59",
+      "rank": 447,
+      "tier": "B",
+      "name": "太和關",
+      "name_class": "fort_admin",
+      "is_fort_candidate": true,
+      "vol": 55,
+      "vols": [
+        55
+      ],
+      "state": "陝西|鳳翔府",
+      "total_score": 64,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 7,
+        "coverage": 6,
+        "location": 13,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "敗績",
+      "cue_count": 1,
+      "era_hint": "唐",
+      "excerpt": "太和關，（在府東五十里。唐至德二載，肅宗駐鳳翔，遣諸將屯武功，敗績。賊遊兵至太和關，鳳翔大震。今廢。）",
+      "entry_len": 51,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c95b78668",
-      "rank": 462,
+      "rank": 448,
       "tier": "B",
       "name": "回湟鎮",
       "name_class": "fort_admin",
@@ -16354,7 +15858,7 @@
     },
     {
       "candidate_id": "cc05abcee",
-      "rank": 463,
+      "rank": 449,
       "tier": "B",
       "name": "大通城",
       "name_class": "fort_admin",
@@ -16388,7 +15892,7 @@
     },
     {
       "candidate_id": "c9fbf0526",
-      "rank": 464,
+      "rank": 450,
       "tier": "B",
       "name": "瓠河鎮",
       "name_class": "fort_admin",
@@ -16422,7 +15926,7 @@
     },
     {
       "candidate_id": "c91b97317",
-      "rank": 465,
+      "rank": 451,
       "tier": "B",
       "name": "杜姥宅",
       "name_class": "other",
@@ -16456,7 +15960,7 @@
     },
     {
       "candidate_id": "c7c31962f",
-      "rank": 466,
+      "rank": 452,
       "tier": "B",
       "name": "承營",
       "name_class": "other",
@@ -16492,7 +15996,7 @@
     },
     {
       "candidate_id": "cbe42e902",
-      "rank": 467,
+      "rank": 453,
       "tier": "B",
       "name": "榆林店",
       "name_class": "other",
@@ -16526,7 +16030,7 @@
     },
     {
       "candidate_id": "cdba8e750",
-      "rank": 468,
+      "rank": 454,
       "tier": "B",
       "name": "葛橋",
       "name_class": "nature",
@@ -16561,42 +16065,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c06fbd4ff",
-      "rank": 469,
-      "tier": "B",
-      "name": "馬鞍阪",
-      "name_class": "other",
-      "is_fort_candidate": false,
-      "vol": 58,
-      "vols": [
-        58
-      ],
-      "state": "陝西|平涼府",
-      "total_score": 64,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 7,
-        "coverage": 15,
-        "location": 10,
-        "strategy": 4,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "破之",
-      "cue_count": 1,
-      "era_hint": "秦/晋/元",
-      "excerpt": "馬鞍阪，（州西百里。晉義熙十二年後秦姚紹自安定擊赫連勃勃於馬鞍阪，破之，追至朝那，不及而還，是也。又州西北有彭坑谷。《後魏書》：「孝昌元年万俟醜奴置營涇州城北七十里當原城。",
-      "entry_len": 128,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c33cec980",
-      "rank": 470,
+      "rank": 455,
       "tier": "B",
       "name": "打沖河",
       "name_class": "nature",
@@ -16630,7 +16100,7 @@
     },
     {
       "candidate_id": "c20868fe5",
-      "rank": 471,
+      "rank": 456,
       "tier": "B",
       "name": "扶桑壩",
       "name_class": "other",
@@ -16663,36 +16133,34 @@
       "note": ""
     },
     {
-      "candidate_id": "c34f5cc27",
-      "rank": 472,
+      "candidate_id": "c24b0ba73",
+      "rank": 457,
       "tier": "B",
-      "name": "獵嶺",
-      "name_class": "nature",
+      "name": "捺龍川",
+      "name_class": "other",
       "is_fort_candidate": false,
-      "vol": 40,
+      "vol": 58,
       "vols": [
-        40
+        58
       ],
-      "state": "山西|太原府",
+      "state": "陝西|平涼府",
       "total_score": 64,
       "manual_adjust": 0,
       "scores": {
-        "clarity": 13,
+        "clarity": 17,
         "importance": 7,
-        "coverage": 15,
+        "coverage": 12,
         "location": 9,
-        "strategy": 5,
+        "strategy": 4,
         "meta": 10,
         "unique": 5
       },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "破之",
+      "flags": [],
+      "cue": "戰於",
       "cue_count": 1,
-      "era_hint": "晋/元",
-      "excerpt": "獵嶺，在夏屋山東北。晉太元二十一年慕容垂自將伐魏，至獵嶺，遣前鋒襲平城，破之。志雲：山本名臘嶺，後魏都平城，嘗獵於此，因名。）",
-      "entry_len": 63,
+      "era_hint": "宋/元",
+      "excerpt": "捺龍川，（在縣東南。下流入苦水川。宋慶曆元年任福趣懷遠捺龍川，與賊戰於張家堡南。賊佯北，福恃勝輕進處也。）",
+      "entry_len": 53,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
@@ -16700,7 +16168,7 @@
     },
     {
       "candidate_id": "c99b40f7d",
-      "rank": 473,
+      "rank": 458,
       "tier": "B",
       "name": "雞鳴原",
       "name_class": "nature",
@@ -16734,7 +16202,7 @@
     },
     {
       "candidate_id": "c7532bf3d",
-      "rank": 474,
+      "rank": 459,
       "tier": "B",
       "name": "高雞泊",
       "name_class": "other",
@@ -16768,7 +16236,7 @@
     },
     {
       "candidate_id": "cfd08dd91",
-      "rank": 475,
+      "rank": 460,
       "tier": "B",
       "name": "空坑",
       "name_class": "other",
@@ -16804,7 +16272,7 @@
     },
     {
       "candidate_id": "c48d6cba8",
-      "rank": 476,
+      "rank": 461,
       "tier": "B",
       "name": "章山",
       "name_class": "nature",
@@ -16840,7 +16308,7 @@
     },
     {
       "candidate_id": "c161228fd",
-      "rank": 477,
+      "rank": 462,
       "tier": "B",
       "name": "茱萸灘",
       "name_class": "nature",
@@ -16873,44 +16341,10 @@
       "note": ""
     },
     {
-      "candidate_id": "c61f24240",
-      "rank": 478,
+      "candidate_id": "cf2b38352",
+      "rank": 463,
       "tier": "B",
-      "name": "寡婦渡",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 63,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 16,
-        "importance": 10,
-        "coverage": 6,
-        "location": 9,
-        "strategy": 7,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "破之",
-      "cue_count": 2,
-      "era_hint": "晋/宋",
-      "excerpt": "寡婦渡，（在縣西北。晉義熙末，赫連勃勃遣其子璝向長安。傅弘之破之於池陽，又破之於寡婦渡。宋白曰：「慶州北十五里有寡婦山。是水發源於其山，下流乃為寡婦渡，是也。）",
-      "entry_len": 80,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
-      "candidate_id": "c3e45f444",
-      "rank": 479,
-      "tier": "B",
-      "name": "司竹園",
+      "name": "婁館",
       "name_class": "other",
       "is_fort_candidate": false,
       "vol": 53,
@@ -16921,20 +16355,22 @@
       "total_score": 63,
       "manual_adjust": 0,
       "scores": {
-        "clarity": 13,
+        "clarity": 20,
         "importance": 12,
-        "coverage": 6,
-        "location": 13,
+        "coverage": 3,
+        "location": 9,
         "strategy": 4,
         "meta": 10,
         "unique": 5
       },
-      "flags": [],
-      "cue": "破之",
-      "cue_count": 1,
-      "era_hint": "秦/晋/隋",
-      "excerpt": "唐廣德初，吐蕃入奉天、武功。郭子儀奉詔鎮鹹陽。方至，吐蕃已自司竹園渡渭，循山而東。渭北行營將呂月將破之於盩厔西，既而敗沒。《寰宇記》：「園周圍百里，以供國用。宋有司竹監。",
-      "entry_len": 373,
+      "flags": [
+        "short_name"
+      ],
+      "cue": "戰於",
+      "cue_count": 2,
+      "era_hint": "唐",
+      "excerpt": "婁館，在縣西。唐乾寧三年李茂貞再犯闕。官軍與戰於婁館，敗績。茂貞遂進逼京師。）",
+      "entry_len": 39,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
@@ -16942,7 +16378,7 @@
     },
     {
       "candidate_id": "c4473791f",
-      "rank": 480,
+      "rank": 464,
       "tier": "B",
       "name": "虞江",
       "name_class": "nature",
@@ -16980,7 +16416,7 @@
     },
     {
       "candidate_id": "c0504fa21",
-      "rank": 481,
+      "rank": 465,
       "tier": "B",
       "name": "滎澤",
       "name_class": "nature",
@@ -17015,8 +16451,42 @@
       "note": ""
     },
     {
+      "candidate_id": "cccd3e6fa",
+      "rank": 466,
+      "tier": "B",
+      "name": "三觀山",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 58,
+      "vols": [
+        58
+      ],
+      "state": "陝西|平涼府",
+      "total_score": 63,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 9,
+        "coverage": 12,
+        "location": 9,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "破之",
+      "cue_count": 1,
+      "era_hint": "唐",
+      "excerpt": "三觀山，或雲在縣北。唐武德五年突厥寇原州，陷大震關。既而交州刺史權士通、弘州總管宇文歆、靈州總管楊師道，擊突厥於三觀山，破之。）",
+      "entry_len": 64,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "cfcd65229",
-      "rank": 482,
+      "rank": 467,
       "tier": "B",
       "name": "宣務柵",
       "name_class": "other",
@@ -17052,7 +16522,7 @@
     },
     {
       "candidate_id": "c3088678d",
-      "rank": 483,
+      "rank": 468,
       "tier": "B",
       "name": "小商橋",
       "name_class": "nature",
@@ -17086,7 +16556,7 @@
     },
     {
       "candidate_id": "c603fc1a2",
-      "rank": 484,
+      "rank": 469,
       "tier": "B",
       "name": "新柵",
       "name_class": "other",
@@ -17122,7 +16592,7 @@
     },
     {
       "candidate_id": "cf6fefb34",
-      "rank": 485,
+      "rank": 470,
       "tier": "B",
       "name": "深渡",
       "name_class": "nature",
@@ -17158,7 +16628,7 @@
     },
     {
       "candidate_id": "c1968af9b",
-      "rank": 486,
+      "rank": 471,
       "tier": "B",
       "name": "王滿渡",
       "name_class": "nature",
@@ -17191,42 +16661,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c7a97ccff",
-      "rank": 487,
-      "tier": "B",
-      "name": "百通坊",
-      "name_class": "other",
-      "is_fort_candidate": false,
-      "vol": 55,
-      "vols": [
-        55
-      ],
-      "state": "陝西|鳳翔府",
-      "total_score": 63,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 17,
-        "importance": 9,
-        "coverage": 9,
-        "location": 9,
-        "strategy": 4,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "戰於",
-      "cue_count": 1,
-      "era_hint": "宋/金",
-      "excerpt": "百通坊，（在縣西南。宋紹興年，姚仲與金將撒離喝戰於百通坊，敗之。敵還走鳳翔。",
-      "entry_len": 38,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "cca0d9fe4",
-      "rank": 488,
+      "rank": 472,
       "tier": "B",
       "name": "菰首橋",
       "name_class": "nature",
@@ -17260,7 +16696,7 @@
     },
     {
       "candidate_id": "c51a95825",
-      "rank": 489,
+      "rank": 473,
       "tier": "B",
       "name": "濰水",
       "name_class": "nature",
@@ -17296,7 +16732,7 @@
     },
     {
       "candidate_id": "c5f5597a3",
-      "rank": 490,
+      "rank": 474,
       "tier": "B",
       "name": "赤岡",
       "name_class": "nature",
@@ -17332,7 +16768,7 @@
     },
     {
       "candidate_id": "c819b5fc7",
-      "rank": 491,
+      "rank": 475,
       "tier": "B",
       "name": "東山",
       "name_class": "nature",
@@ -17370,7 +16806,7 @@
     },
     {
       "candidate_id": "c2bfb1b2e",
-      "rank": 492,
+      "rank": 476,
       "tier": "B",
       "name": "橫陽江",
       "name_class": "nature",
@@ -17404,7 +16840,7 @@
     },
     {
       "candidate_id": "c15b35288",
-      "rank": 493,
+      "rank": 477,
       "tier": "B",
       "name": "烏水",
       "name_class": "nature",
@@ -17440,7 +16876,7 @@
     },
     {
       "candidate_id": "ca13839ab",
-      "rank": 494,
+      "rank": 478,
       "tier": "B",
       "name": "白水城",
       "name_class": "fort_admin",
@@ -17474,7 +16910,7 @@
     },
     {
       "candidate_id": "c2cd2faa0",
-      "rank": 495,
+      "rank": 479,
       "tier": "B",
       "name": "廣阿城",
       "name_class": "fort_admin",
@@ -17510,7 +16946,7 @@
     },
     {
       "candidate_id": "c0a6dc440",
-      "rank": 496,
+      "rank": 480,
       "tier": "B",
       "name": "滹沱河",
       "name_class": "nature",
@@ -17544,7 +16980,7 @@
     },
     {
       "candidate_id": "c3d079180",
-      "rank": 497,
+      "rank": 481,
       "tier": "B",
       "name": "麻田",
       "name_class": "other",
@@ -17580,7 +17016,7 @@
     },
     {
       "candidate_id": "c5de118c3",
-      "rank": 498,
+      "rank": 482,
       "tier": "B",
       "name": "板橋",
       "name_class": "nature",
@@ -17616,7 +17052,7 @@
     },
     {
       "candidate_id": "cd10b827a",
-      "rank": 499,
+      "rank": 483,
       "tier": "B",
       "name": "耕壇",
       "name_class": "other",
@@ -17652,7 +17088,7 @@
     },
     {
       "candidate_id": "cfc24d38f",
-      "rank": 500,
+      "rank": 484,
       "tier": "B",
       "name": "釣盤山",
       "name_class": "nature",
@@ -17685,8 +17121,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c74cd5ddc",
+      "rank": 485,
+      "tier": "B",
+      "name": "陳濤斜",
+      "name_class": "other",
+      "is_fort_candidate": false,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 62,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 20,
+        "importance": 9,
+        "coverage": 3,
+        "location": 11,
+        "strategy": 4,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "大敗",
+      "cue_count": 1,
+      "era_hint": "唐/宋/元",
+      "excerpt": "宋敏求《退朝錄》引唐人文集曰：「唐宮人墓，謂之宮人斜。四仲遣使者祭之，此或內人所葬地歟?唐至德初，房琯將兵復西京，至便橋，遇賊將安守忠於鹹陽之陳濤斜，琯軍大敗。",
+      "entry_len": 180,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "cd9cdc4cd",
-      "rank": 501,
+      "rank": 486,
       "tier": "B",
       "name": "冷泉",
       "name_class": "nature",
@@ -17723,7 +17193,7 @@
     },
     {
       "candidate_id": "c94c2c2e7",
-      "rank": 502,
+      "rank": 487,
       "tier": "B",
       "name": "沮水",
       "name_class": "nature",
@@ -17759,7 +17229,7 @@
     },
     {
       "candidate_id": "c4c08dfad",
-      "rank": 503,
+      "rank": 488,
       "tier": "B",
       "name": "藥兒嶺",
       "name_class": "nature",
@@ -17793,7 +17263,7 @@
     },
     {
       "candidate_id": "c99c0614c",
-      "rank": 504,
+      "rank": 489,
       "tier": "B",
       "name": "龍山",
       "name_class": "nature",
@@ -17831,7 +17301,7 @@
     },
     {
       "candidate_id": "ca21f7419",
-      "rank": 505,
+      "rank": 490,
       "tier": "B",
       "name": "臨河鎮",
       "name_class": "fort_admin",
@@ -17865,7 +17335,7 @@
     },
     {
       "candidate_id": "cf2155ec4",
-      "rank": 506,
+      "rank": 491,
       "tier": "B",
       "name": "倪塘",
       "name_class": "nature",
@@ -17900,36 +17370,34 @@
       "note": ""
     },
     {
-      "candidate_id": "c10345f38",
-      "rank": 507,
+      "candidate_id": "c06fbd4ff",
+      "rank": 492,
       "tier": "B",
-      "name": "廢橋",
-      "name_class": "nature",
+      "name": "馬鞍阪",
+      "name_class": "other",
       "is_fort_candidate": false,
-      "vol": 53,
+      "vol": 58,
       "vols": [
-        53
+        58
       ],
-      "state": "陝西|西安府",
+      "state": "陝西|平涼府",
       "total_score": 61,
       "manual_adjust": 0,
       "scores": {
-        "clarity": 17,
+        "clarity": 13,
         "importance": 7,
-        "coverage": 6,
-        "location": 9,
-        "strategy": 7,
+        "coverage": 12,
+        "location": 10,
+        "strategy": 4,
         "meta": 10,
         "unique": 5
       },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "為緯所敗",
+      "flags": [],
+      "cue": "破之",
       "cue_count": 1,
-      "era_hint": "秦",
-      "excerpt": "廢橋，（在縣西北。苻登自六陌趣廢橋。後秦將姚詳據馬嵬堡以拒之。姚興遣尹緯馳救，緯趣廢橋以待登。登兵爭水不得，渴死者十二三，為緯所敗。橋蓋在馬嵬之西。胡氏曰：「廢橋近櫟陽。",
-      "entry_len": 89,
+      "era_hint": "秦/晋/元",
+      "excerpt": "馬鞍阪，（州西百里。晉義熙十二年後秦姚紹自安定擊赫連勃勃於馬鞍阪，破之，追至朝那，不及而還，是也。又州西北有彭坑谷。《後魏書》：「孝昌元年万俟醜奴置營涇州城北七十里當原城。",
+      "entry_len": 128,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
@@ -17937,7 +17405,7 @@
     },
     {
       "candidate_id": "cc8f7432a",
-      "rank": 508,
+      "rank": 493,
       "tier": "B",
       "name": "張侯橋",
       "name_class": "nature",
@@ -17971,7 +17439,7 @@
     },
     {
       "candidate_id": "c93dee9c7",
-      "rank": 509,
+      "rank": 494,
       "tier": "B",
       "name": "濁澤",
       "name_class": "nature",
@@ -18006,70 +17474,36 @@
       "note": ""
     },
     {
-      "candidate_id": "c4abecb75",
-      "rank": 510,
+      "candidate_id": "c34f5cc27",
+      "rank": 495,
       "tier": "B",
-      "name": "王橋",
+      "name": "獵嶺",
       "name_class": "nature",
       "is_fort_candidate": false,
-      "vol": 53,
+      "vol": 40,
       "vols": [
-        53
+        40
       ],
-      "state": "陝西|西安府",
+      "state": "山西|太原府",
       "total_score": 61,
       "manual_adjust": 0,
       "scores": {
-        "clarity": 17,
+        "clarity": 13,
         "importance": 7,
-        "coverage": 6,
+        "coverage": 12,
         "location": 9,
-        "strategy": 7,
+        "strategy": 5,
         "meta": 10,
         "unique": 5
       },
       "flags": [
         "short_name"
       ],
-      "cue": "戰於",
+      "cue": "破之",
       "cue_count": 1,
-      "era_hint": "唐",
-      "excerpt": "王橋，或雲在故長安城東王渠上。唐中和初，拓跋思恭以夏綏兵及延帥李孝昌討黃巢。時巢據長安，官軍與戰於王橋，不利。}}",
-      "entry_len": 57,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
-      "candidate_id": "c0399e1a8",
-      "rank": 511,
-      "tier": "B",
-      "name": "留運橋",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 61,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 17,
-        "importance": 7,
-        "coverage": 6,
-        "location": 9,
-        "strategy": 7,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "伏兵",
-      "cue_count": 1,
-      "era_hint": "唐",
-      "excerpt": "唐至德二載，郭子儀奉詔自河東赴鳳翔。賊將李歸仁自長安邀之於三原北。子儀使將僕固懷恩等伏兵擊之於白渠留運橋，殺傷殆盡，是也。）",
-      "entry_len": 75,
+      "era_hint": "晋/元",
+      "excerpt": "獵嶺，在夏屋山東北。晉太元二十一年慕容垂自將伐魏，至獵嶺，遣前鋒襲平城，破之。志雲：山本名臘嶺，後魏都平城，嘗獵於此，因名。）",
+      "entry_len": 63,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
@@ -18077,7 +17511,7 @@
     },
     {
       "candidate_id": "c9ee6d7bd",
-      "rank": 512,
+      "rank": 496,
       "tier": "B",
       "name": "角弩谷",
       "name_class": "nature",
@@ -18111,7 +17545,7 @@
     },
     {
       "candidate_id": "c1a01c77f",
-      "rank": 513,
+      "rank": 497,
       "tier": "B",
       "name": "長橋",
       "name_class": "nature",
@@ -18147,7 +17581,7 @@
     },
     {
       "candidate_id": "c5f0eba26",
-      "rank": 514,
+      "rank": 498,
       "tier": "B",
       "name": "黃牛川",
       "name_class": "other",
@@ -18181,7 +17615,7 @@
     },
     {
       "candidate_id": "c00e16ffb",
-      "rank": 515,
+      "rank": 499,
       "tier": "B",
       "name": "亭山",
       "name_class": "nature",
@@ -18217,7 +17651,7 @@
     },
     {
       "candidate_id": "c4998e902",
-      "rank": 516,
+      "rank": 500,
       "tier": "B",
       "name": "徑江",
       "name_class": "nature",
@@ -18253,7 +17687,7 @@
     },
     {
       "candidate_id": "c3b8680a1",
-      "rank": 517,
+      "rank": 501,
       "tier": "B",
       "name": "斷頭山",
       "name_class": "nature",
@@ -18286,8 +17720,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c61f24240",
+      "rank": 502,
+      "tier": "B",
+      "name": "寡婦渡",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 60,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 16,
+        "importance": 10,
+        "coverage": 3,
+        "location": 9,
+        "strategy": 7,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "破之",
+      "cue_count": 2,
+      "era_hint": "晋/宋",
+      "excerpt": "寡婦渡，（在縣西北。晉義熙末，赫連勃勃遣其子璝向長安。傅弘之破之於池陽，又破之於寡婦渡。宋白曰：「慶州北十五里有寡婦山。是水發源於其山，下流乃為寡婦渡，是也。）",
+      "entry_len": 80,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c9467c7a3",
-      "rank": 518,
+      "rank": 503,
       "tier": "B",
       "name": "三峰山",
       "name_class": "nature",
@@ -18320,8 +17788,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c3e45f444",
+      "rank": 504,
+      "tier": "B",
+      "name": "司竹園",
+      "name_class": "other",
+      "is_fort_candidate": false,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 60,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 12,
+        "coverage": 3,
+        "location": 13,
+        "strategy": 4,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "破之",
+      "cue_count": 1,
+      "era_hint": "秦/晋/隋",
+      "excerpt": "唐廣德初，吐蕃入奉天、武功。郭子儀奉詔鎮鹹陽。方至，吐蕃已自司竹園渡渭，循山而東。渭北行營將呂月將破之於盩厔西，既而敗沒。《寰宇記》：「園周圍百里，以供國用。宋有司竹監。",
+      "entry_len": 373,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c21aa75c7",
-      "rank": 519,
+      "rank": 505,
       "tier": "B",
       "name": "汦水",
       "name_class": "nature",
@@ -18356,8 +17858,42 @@
       "note": ""
     },
     {
+      "candidate_id": "c7a97ccff",
+      "rank": 506,
+      "tier": "B",
+      "name": "百通坊",
+      "name_class": "other",
+      "is_fort_candidate": false,
+      "vol": 55,
+      "vols": [
+        55
+      ],
+      "state": "陝西|鳳翔府",
+      "total_score": 60,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 17,
+        "importance": 9,
+        "coverage": 6,
+        "location": 9,
+        "strategy": 4,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "戰於",
+      "cue_count": 1,
+      "era_hint": "宋/金",
+      "excerpt": "百通坊，（在縣西南。宋紹興年，姚仲與金將撒離喝戰於百通坊，敗之。敵還走鳳翔。",
+      "entry_len": 38,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c5181b7b8",
-      "rank": 520,
+      "rank": 507,
       "tier": "B",
       "name": "範村",
       "name_class": "other",
@@ -18392,44 +17928,8 @@
       "note": ""
     },
     {
-      "candidate_id": "ce4e269f2",
-      "rank": 521,
-      "tier": "B",
-      "name": "同塚",
-      "name_class": "other",
-      "is_fort_candidate": false,
-      "vol": 76,
-      "vols": [
-        76
-      ],
-      "state": "湖廣|漢陽府",
-      "total_score": 60,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 7,
-        "coverage": 15,
-        "location": 6,
-        "strategy": 4,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "敗於",
-      "cue_count": 1,
-      "era_hint": "遼",
-      "excerpt": "同塚，（縣西百四十里，一名疑塚。俗傳曹操敗於烏林，偽作此塚。正德中，羣盜丘仁等哨聚於此。蓋縣境當漢沔之間，湖泊遼曠，萑葦蒙密，姦宄易以藏匿，而同塚出沒尤便也。",
-      "entry_len": 79,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c3b68b8c8",
-      "rank": 522,
+      "rank": 508,
       "tier": "B",
       "name": "橫山",
       "name_class": "nature",
@@ -18467,7 +17967,7 @@
     },
     {
       "candidate_id": "ccce2ec46",
-      "rank": 523,
+      "rank": 509,
       "tier": "B",
       "name": "汜水",
       "name_class": "nature",
@@ -18504,7 +18004,7 @@
     },
     {
       "candidate_id": "c01954607",
-      "rank": 524,
+      "rank": 510,
       "tier": "B",
       "name": "盧溝橋",
       "name_class": "nature",
@@ -18540,7 +18040,7 @@
     },
     {
       "candidate_id": "c169edf38",
-      "rank": 525,
+      "rank": 511,
       "tier": "B",
       "name": "魯江",
       "name_class": "nature",
@@ -18578,7 +18078,7 @@
     },
     {
       "candidate_id": "c90bd3efd",
-      "rank": 526,
+      "rank": 512,
       "tier": "C",
       "name": "白城",
       "name_class": "fort_admin",
@@ -18614,7 +18114,7 @@
     },
     {
       "candidate_id": "c2b565445",
-      "rank": 527,
+      "rank": 513,
       "tier": "C",
       "name": "六明鎮",
       "name_class": "fort_admin",
@@ -18647,42 +18147,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c98797b7e",
-      "rank": 528,
-      "tier": "C",
-      "name": "逍遙園",
-      "name_class": "other",
-      "is_fort_candidate": false,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 59,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 10,
-        "coverage": 6,
-        "location": 11,
-        "strategy": 4,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "敗於",
-      "cue_count": 1,
-      "era_hint": "秦/晋/明",
-      "excerpt": "染襲長安，入外城，既而退屯逍遙園。義熙十二年王鎮惡自河入渭，趣長安。姚泓屯於逍遙園。後魏孝昌二年蕭寶寅為秦賊敗於涇州，收散卒屯逍遙園，即此。）",
-      "entry_len": 147,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "cde34a1f6",
-      "rank": 529,
+      "rank": 514,
       "tier": "C",
       "name": "島山",
       "name_class": "nature",
@@ -18719,78 +18185,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c9b78b0ca",
-      "rank": 530,
-      "tier": "C",
-      "name": "濁谷",
-      "name_class": "nature",
-      "is_fort_candidate": false,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 59,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 17,
-        "importance": 7,
-        "coverage": 6,
-        "location": 9,
-        "strategy": 5,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "為酉所敗",
-      "cue_count": 1,
-      "era_hint": "",
-      "excerpt": "濁谷，（在縣北。後魏太和十七年北地民支酉聚衆附於齊，進至鹹陽北濁谷。魏將穆亮與戰，為酉所敗。或曰，谷蓋近九嵕山麓。）",
-      "entry_len": 58,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
-      "candidate_id": "c5250a56b",
-      "rank": 531,
-      "tier": "C",
-      "name": "魚龍川",
-      "name_class": "other",
-      "is_fort_candidate": false,
-      "vol": 55,
-      "vols": [
-        55
-      ],
-      "state": "陝西|鳳翔府",
-      "total_score": 59,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 9,
-        "coverage": 9,
-        "location": 9,
-        "strategy": 4,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [],
-      "cue": "破之",
-      "cue_count": 1,
-      "era_hint": "唐/宋/金",
-      "excerpt": "魚龍川，（在州西。源出小隴山，下流合於汧水。唐貞觀年，大獵於魚龍川，是也。宋紹興中，金人柵魚龍川口，楊政率精兵卻破之。）",
-      "entry_len": 60,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c44078913",
-      "rank": 532,
+      "rank": 515,
       "tier": "C",
       "name": "牛首山",
       "name_class": "nature",
@@ -18823,8 +18219,44 @@
       "note": ""
     },
     {
+      "candidate_id": "c10345f38",
+      "rank": 516,
+      "tier": "C",
+      "name": "廢橋",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 58,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 17,
+        "importance": 7,
+        "coverage": 3,
+        "location": 9,
+        "strategy": 7,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "為緯所敗",
+      "cue_count": 1,
+      "era_hint": "秦",
+      "excerpt": "廢橋，（在縣西北。苻登自六陌趣廢橋。後秦將姚詳據馬嵬堡以拒之。姚興遣尹緯馳救，緯趣廢橋以待登。登兵爭水不得，渴死者十二三，為緯所敗。橋蓋在馬嵬之西。胡氏曰：「廢橋近櫟陽。",
+      "entry_len": 89,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "c1597b0a3",
-      "rank": 533,
+      "rank": 517,
       "tier": "C",
       "name": "棗林",
       "name_class": "other",
@@ -18859,8 +18291,78 @@
       "note": ""
     },
     {
+      "candidate_id": "c4abecb75",
+      "rank": 518,
+      "tier": "C",
+      "name": "王橋",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 58,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 17,
+        "importance": 7,
+        "coverage": 3,
+        "location": 9,
+        "strategy": 7,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "戰於",
+      "cue_count": 1,
+      "era_hint": "唐",
+      "excerpt": "王橋，或雲在故長安城東王渠上。唐中和初，拓跋思恭以夏綏兵及延帥李孝昌討黃巢。時巢據長安，官軍與戰於王橋，不利。}}",
+      "entry_len": 57,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
+      "candidate_id": "c0399e1a8",
+      "rank": 519,
+      "tier": "C",
+      "name": "留運橋",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 58,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 17,
+        "importance": 7,
+        "coverage": 3,
+        "location": 9,
+        "strategy": 7,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "伏兵",
+      "cue_count": 1,
+      "era_hint": "唐",
+      "excerpt": "唐至德二載，郭子儀奉詔自河東赴鳳翔。賊將李歸仁自長安邀之於三原北。子儀使將僕固懷恩等伏兵擊之於白渠留運橋，殺傷殆盡，是也。）",
+      "entry_len": 75,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
       "candidate_id": "ced16eedd",
-      "rank": 534,
+      "rank": 520,
       "tier": "C",
       "name": "駝牟岡",
       "name_class": "nature",
@@ -18894,7 +18396,7 @@
     },
     {
       "candidate_id": "c428a5686",
-      "rank": 535,
+      "rank": 521,
       "tier": "C",
       "name": "魏樓村",
       "name_class": "other",
@@ -18928,7 +18430,7 @@
     },
     {
       "candidate_id": "c2c64e04c",
-      "rank": 536,
+      "rank": 522,
       "tier": "C",
       "name": "愜山",
       "name_class": "nature",
@@ -18964,7 +18466,7 @@
     },
     {
       "candidate_id": "cd0fbdece",
-      "rank": 537,
+      "rank": 523,
       "tier": "C",
       "name": "狼山",
       "name_class": "nature",
@@ -19001,10 +18503,46 @@
       "note": ""
     },
     {
-      "candidate_id": "c7c30e683",
-      "rank": 538,
+      "candidate_id": "ce4e269f2",
+      "rank": 524,
       "tier": "C",
-      "name": "米倉村",
+      "name": "同塚",
+      "name_class": "other",
+      "is_fort_candidate": false,
+      "vol": 76,
+      "vols": [
+        76
+      ],
+      "state": "湖廣|漢陽府",
+      "total_score": 57,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 7,
+        "coverage": 12,
+        "location": 6,
+        "strategy": 4,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "敗於",
+      "cue_count": 1,
+      "era_hint": "遼",
+      "excerpt": "同塚，（縣西百四十里，一名疑塚。俗傳曹操敗於烏林，偽作此塚。正德中，羣盜丘仁等哨聚於此。蓋縣境當漢沔之間，湖泊遼曠，萑葦蒙密，姦宄易以藏匿，而同塚出沒尤便也。",
+      "entry_len": 79,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
+      "candidate_id": "c98797b7e",
+      "rank": 525,
+      "tier": "C",
+      "name": "逍遙園",
       "name_class": "other",
       "is_fort_candidate": false,
       "vol": 53,
@@ -19012,11 +18550,81 @@
         53
       ],
       "state": "陝西|西安府",
-      "total_score": 57,
+      "total_score": 56,
       "manual_adjust": 0,
       "scores": {
         "clarity": 13,
         "importance": 10,
+        "coverage": 3,
+        "location": 11,
+        "strategy": 4,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [],
+      "cue": "敗於",
+      "cue_count": 1,
+      "era_hint": "秦/晋/明",
+      "excerpt": "染襲長安，入外城，既而退屯逍遙園。義熙十二年王鎮惡自河入渭，趣長安。姚泓屯於逍遙園。後魏孝昌二年蕭寶寅為秦賊敗於涇州，收散卒屯逍遙園，即此。）",
+      "entry_len": 147,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
+      "candidate_id": "c9b78b0ca",
+      "rank": 526,
+      "tier": "C",
+      "name": "濁谷",
+      "name_class": "nature",
+      "is_fort_candidate": false,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 56,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 17,
+        "importance": 7,
+        "coverage": 3,
+        "location": 9,
+        "strategy": 5,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "為酉所敗",
+      "cue_count": 1,
+      "era_hint": "",
+      "excerpt": "濁谷，（在縣北。後魏太和十七年北地民支酉聚衆附於齊，進至鹹陽北濁谷。魏將穆亮與戰，為酉所敗。或曰，谷蓋近九嵕山麓。）",
+      "entry_len": 58,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
+      "candidate_id": "c5250a56b",
+      "rank": 527,
+      "tier": "C",
+      "name": "魚龍川",
+      "name_class": "other",
+      "is_fort_candidate": false,
+      "vol": 55,
+      "vols": [
+        55
+      ],
+      "state": "陝西|鳳翔府",
+      "total_score": 56,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 9,
         "coverage": 6,
         "location": 9,
         "strategy": 4,
@@ -19026,9 +18634,9 @@
       "flags": [],
       "cue": "破之",
       "cue_count": 1,
-      "era_hint": "唐/元",
-      "excerpt": "米倉村，（在苑城東光泰門外。又有神村，在苑東。唐興元初，李晟收長安，自東渭橋移軍於光泰門外米倉村。朱Г軍來戰，晟破之。既又分命諸將，直抵苑牆神村。夜開苑牆二百餘步，賊旋樹柵塞之。",
-      "entry_len": 122,
+      "era_hint": "唐/宋/金",
+      "excerpt": "魚龍川，（在州西。源出小隴山，下流合於汧水。唐貞觀年，大獵於魚龍川，是也。宋紹興中，金人柵魚龍川口，楊政率精兵卻破之。）",
+      "entry_len": 60,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
@@ -19036,7 +18644,7 @@
     },
     {
       "candidate_id": "c442e6ecc",
-      "rank": 539,
+      "rank": 528,
       "tier": "C",
       "name": "白土岡",
       "name_class": "nature",
@@ -19070,7 +18678,7 @@
     },
     {
       "candidate_id": "c86220a9c",
-      "rank": 540,
+      "rank": 529,
       "tier": "C",
       "name": "白鷺洲",
       "name_class": "nature",
@@ -19104,7 +18712,7 @@
     },
     {
       "candidate_id": "c07749141",
-      "rank": 541,
+      "rank": 530,
       "tier": "C",
       "name": "慄園",
       "name_class": "other",
@@ -19140,7 +18748,7 @@
     },
     {
       "candidate_id": "c9d599dcb",
-      "rank": 542,
+      "rank": 531,
       "tier": "C",
       "name": "郭墅",
       "name_class": "other",
@@ -19175,10 +18783,10 @@
       "note": ""
     },
     {
-      "candidate_id": "cf514d1a9",
-      "rank": 543,
+      "candidate_id": "c7c30e683",
+      "rank": 532,
       "tier": "C",
-      "name": "六陌",
+      "name": "米倉村",
       "name_class": "other",
       "is_fort_candidate": false,
       "vol": 53,
@@ -19190,57 +18798,19 @@
       "manual_adjust": 0,
       "scores": {
         "clarity": 13,
-        "importance": 7,
-        "coverage": 6,
+        "importance": 10,
+        "coverage": 3,
         "location": 9,
         "strategy": 4,
         "meta": 10,
         "unique": 5
       },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "力戰",
+      "flags": [],
+      "cue": "破之",
       "cue_count": 1,
-      "era_hint": "晋/元",
-      "excerpt": "六陌，（《志》雲：「在馬嵬坡西。晉元康七年周處攻叛氐齊萬年於六陌，後軍不繼，力戰而死。太元十九年苻登擊姚興，自六陌趣廢橋，是也。）",
-      "entry_len": 65,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
-      "candidate_id": "c2a7ca340",
-      "rank": 544,
-      "tier": "C",
-      "name": "清渠",
-      "name_class": "other",
-      "is_fort_candidate": false,
-      "vol": 53,
-      "vols": [
-        53
-      ],
-      "state": "陝西|西安府",
-      "total_score": 54,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 7,
-        "coverage": 6,
-        "location": 9,
-        "strategy": 4,
-        "meta": 10,
-        "unique": 5
-      },
-      "flags": [
-        "short_name"
-      ],
-      "cue": "敗績",
-      "cue_count": 1,
-      "era_hint": "秦/唐/金",
-      "excerpt": "程大昌曰：「唐京城西北有漕渠，南出豐水，徑延平、金光二門，至京城西北角，屈而東流，徑漢故長安城南，至芳林園西，又屈而北流入渭。清渠在漕渠東，直秦故杜南城，稍東即香積寺北。至德二載，郭子儀圖復西京，自潏西擊賊安守忠等於清渠，敗績。",
-      "entry_len": 123,
+      "era_hint": "唐/元",
+      "excerpt": "米倉村，（在苑城東光泰門外。又有神村，在苑東。唐興元初，李晟收長安，自東渭橋移軍於光泰門外米倉村。朱Г軍來戰，晟破之。既又分命諸將，直抵苑牆神村。夜開苑牆二百餘步，賊旋樹柵塞之。",
+      "entry_len": 122,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
@@ -19248,7 +18818,7 @@
     },
     {
       "candidate_id": "c98ddf281",
-      "rank": 545,
+      "rank": 533,
       "tier": "C",
       "name": "護龍河",
       "name_class": "nature",
@@ -19275,6 +18845,78 @@
       "era_hint": "金",
       "excerpt": "護龍河，宣化門外城壕也。靖康二年郭京以妖術為將，開宣化門出兵攻金人，金人擊之，京兵敗走，墮死於護龍河者甚衆，城遂陷。金人焚南薰諸門。）",
       "entry_len": 67,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
+      "candidate_id": "cf514d1a9",
+      "rank": 534,
+      "tier": "C",
+      "name": "六陌",
+      "name_class": "other",
+      "is_fort_candidate": false,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 51,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 7,
+        "coverage": 3,
+        "location": 9,
+        "strategy": 4,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "力戰",
+      "cue_count": 1,
+      "era_hint": "晋/元",
+      "excerpt": "六陌，（《志》雲：「在馬嵬坡西。晉元康七年周處攻叛氐齊萬年於六陌，後軍不繼，力戰而死。太元十九年苻登擊姚興，自六陌趣廢橋，是也。）",
+      "entry_len": 65,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
+      "candidate_id": "c2a7ca340",
+      "rank": 535,
+      "tier": "C",
+      "name": "清渠",
+      "name_class": "other",
+      "is_fort_candidate": false,
+      "vol": 53,
+      "vols": [
+        53
+      ],
+      "state": "陝西|西安府",
+      "total_score": 51,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 7,
+        "coverage": 3,
+        "location": 9,
+        "strategy": 4,
+        "meta": 10,
+        "unique": 5
+      },
+      "flags": [
+        "short_name"
+      ],
+      "cue": "敗績",
+      "cue_count": 1,
+      "era_hint": "秦/唐/金",
+      "excerpt": "程大昌曰：「唐京城西北有漕渠，南出豐水，徑延平、金光二門，至京城西北角，屈而東流，徑漢故長安城南，至芳林園西，又屈而北流入渭。清渠在漕渠東，直秦故杜南城，稍東即香積寺北。至德二載，郭子儀圖復西京，自潏西擊賊安守忠等於清渠，敗績。",
+      "entry_len": 123,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
