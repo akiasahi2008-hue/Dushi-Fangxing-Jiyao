@@ -124,6 +124,33 @@
           "wengchenghe"
         ],
         "note": "スコア上位に加え、南北朝・唐末五代に偏るバックログから春秋・楚漢・靖難・土木・明末の候補を補う20件。春秋（華不注山・濁澤）・楚漢（壤鄉・濰水）・東晋（斗城）・南北朝（西州城）・唐代（蠻水）・五代（大化鎮・楊柳橋・包山）・宋金（鳳凰山）・宋元（靈泉山・團湖坪）・元明（百際嶺・魏家莊）・靖難（盧溝橋）・土木（清風店）・明末（倒流鎮・九節灘・甕城河）の各時代と、山東・河南・陝西・南直・湖廣・福建・四川・江西・浙江・北直・貴州の地域を補う。汜水は既存キャンペーン hulao と原文抜粋が重複するため見送り、壤鄉を state=None から 陝西|西安府 に補正して採用。倒流鎮・九節灘は原文の萬曆中を天啓元年（1621）と注記、清風店は原文の易州と明史紀事本末の定州の相違を注記。濁澤・大化鎮・包山・團湖坪・百際嶺・清風店・倒流鎮・九節灘は位置比定が不確実なため confidence 低。"
+      },
+      {
+        "batch": "batch07",
+        "date": "2026-12-26",
+        "site_ids": [
+          "chushui",
+          "hongshui",
+          "hanyuan",
+          "bailangshan",
+          "shoushan",
+          "qingnicheng",
+          "gaohouyuan",
+          "sangluozhou",
+          "qingqu",
+          "anyanghe",
+          "leting",
+          "xincheng",
+          "shisunjie",
+          "quanzihu",
+          "jingao",
+          "fusangba",
+          "shilingguan",
+          "jiuguan",
+          "qingshuiwan",
+          "baopoling"
+        ],
+        "note": "スコア上位に加え、春秋・三国・南北朝・唐五代・宋元・元明の候補20件。春秋（滍水・泓水・韓原）・三国（白狼山・首山）・東晋南北朝（青泥城・高侯原・桑落洲）・安史の乱（清渠・安陽河）・唐末（樂亭・新城）・宋元（石筍街・泉子湖・井澳・扶桑壩）・元末明初（石嶺關・舊館・清水灣・鮑婆嶺）の各時代と、河南・陝西・北直・山東・山西・江西・廣東・四川・湖廣・南直・浙江の地域を補う。韓原は state None を 陝西|西安府、樂亭は state None を 山東|兗州府 に補正。白狼山は建安十二年（207）のため sanguo_hh とし、井澳は原文が香山縣条のため候補の 廣東|肇慶府 を 廣東|廣州府 に補正。舊館・鮑婆嶺は原文「明初」を通説の1366年・1358年で注記。高侯原・泉子湖・扶桑壩・清水灣・鮑婆嶺・韓原は位置比定が不確実なため confidence 低。"
       }
     ]
   },
@@ -687,6 +714,146 @@
       "batch": "batch06",
       "linked_site_id": "wengchenghe",
       "note": "天啓初（1621–1622）安邦彥の乱で、王三善の別将徐時逢が甕城河で敗死した。新添衛西南二十里、今の貴定県西南。"
+    },
+    "c81549f73": {
+      "name": "滍水",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "chushui",
+      "note": "原文は《左傳》僖三十三年楚晋夾泜水（滍水）。主年は前627年。南陽府葉縣東北。原文は光武の昆陽の戦いも併記するが主年は春秋。"
+    },
+    "c6df85549": {
+      "name": "泓水",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "hongshui",
+      "note": "春秋僖二十二年（前638）宋襄公と楚成王の泓水の戦い。歸德府柘城縣北、鄢城北里許。"
+    },
+    "c65a63d63": {
+      "name": "韓原",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "hanyuan",
+      "note": "僖十五年（前645）秦晋の韓原の戦いで晋恵公が捕虜。state None を 陝西|西安府（同州韓城縣）に補正。原文は山西芮城縣の韓亭説も併記し、位置は低確度。"
+    },
+    "cc4fad910": {
+      "name": "白狼山",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "bailangshan",
+      "note": "建安十二年（207）曹操の烏桓征伐、白狼山で蹋頓を斬る。207年は三国前期（sanguo_hh）。營州西南、今の遼寧建昌・喀左一帯と推定、比定地は諸説あり。"
+    },
+    "c07c01c0a": {
+      "name": "首山",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "shoushan",
+      "note": "曹魏景初二年（238）司馬懿が公孫淵を破り襄平を包囲した首山。遼東都司（遼陽）西南十五里、今の遼陽市西南。"
+    },
+    "c1794bcfc": {
+      "name": "青泥城",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "qingnicheng",
+      "note": "東晋永和十年（354）桓温の別将薛珍が前秦の青泥城を破った。藍田縣南七里。原文は義熙十三年（417）の沈田子屯青泥、赫連勃勃の青泥屯兵も併記。"
+    },
+    "cf3a497f9": {
+      "name": "高侯原",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "gaohouyuan",
+      "note": "咸和三年（328）劉曜が石虎を高侯原に追撃して大破。安邑縣東十七里とするが杜佑は聞喜縣北とし、位置は低確度。"
+    },
+    "c7a3c87ed": {
+      "name": "桑落洲",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "sangluozhou",
+      "note": "元興三年（404）何無忌が桓玄の将何澹之を桑落洲で破る。九江府東北、長江中の洲。原文は義熙六年の盧循戦、劉子勛の桑尾建牙も併記。"
+    },
+    "c2a7ca340": {
+      "name": "清渠",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "qingqu",
+      "note": "至徳二載（757）郭子儀が安守忠に清渠で敗れ武功へ退く。長安城西、香積寺北。"
+    },
+    "c96c51641": {
+      "name": "安陽河",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "anyanghe",
+      "note": "乾元二年（759）九節度使が安陽河北で史思明に大敗。彰德府北四里、洹水。原文は曹操・爾朱兆・馬燧・契丹の記事も併記。"
+    },
+    "c50d134bb": {
+      "name": "樂亭",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "leting",
+      "note": "乾寧三年（896）葛從周が鄆州の朱瑄を故樂亭で破る。state None を 山東|兗州府（東平州須昌故城西・鄆州西門外）に補正。"
+    },
+    "c6ef5519f": {
+      "name": "新城",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "xincheng",
+      "note": "唐光啓初（885頃）李克用が成德兵を無極・新城で破る。真定府無極縣西二十八里。原文は五代契丹戦の新城記事も併記。"
+    },
+    "cc0b1695d": {
+      "name": "石筍街",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "shisunjie",
+      "note": "嘉熙三年（1239）蒙古塔海の入蜀で制置使丁黼が石筍街で敗死。成都府城西門外。"
+    },
+    "c8976591e": {
+      "name": "泉子湖",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "quanzihu",
+      "note": "至元十一年（1274）伯顏が藤湖から漢江へ入り郢州将趙文義を泉子湖で破る。承天府東。位置は低確度。"
+    },
+    "c882d940d": {
+      "name": "井澳",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "jingao",
+      "note": "景炎二年（1277）張世傑が端宗を奉じて井澳へ至り颶風で舟師大損。香山縣条にあるため候補の廣東|肇慶府を 廣東|廣州府 に補正。横琴山下。"
+    },
+    "c20868fe5": {
+      "name": "扶桑壩",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "fusangba",
+      "note": "景炎三年（1278）元将不花が重慶を攻め張珏を扶桑壩で破る。重慶府東。位置は低確度。"
+    },
+    "c1e4fd280": {
+      "name": "石嶺關",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "shilingguan",
+      "note": "至正二十三年（1363）擴廓帖木兒が孛羅帖木兒を石嶺關で大破。太原府東北百二十里。原文は至正二十年の境界守備記事も併記。"
+    },
+    "c4940e193": {
+      "name": "舊館",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "jiuguan",
+      "note": "原文は明初とし、通説は至正二十六年（1366）徐達が張士誠の援軍を舊館で破り湖州を下す。湖州府東三十里。"
+    },
+    "cae18b790": {
+      "name": "清水灣",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "qingshuiwan",
+      "note": "至正十二年（1352）星吉が池州を復し清水灣で趙普勝を大破。原文は「或云、在縣南」とし、池州府石埭縣南。位置は低確度。"
+    },
+    "c8cdf4e92": {
+      "name": "鮑婆嶺",
+      "status": "approved",
+      "batch": "batch07",
+      "linked_site_id": "baopoling",
+      "note": "原文は明初とし、通説は至正十八年（1358）李文忠が別将を間道させ鮑婆嶺・碧雞塢から迂回して張士誠軍を破る。嚴州府東北。位置は低確度。"
     }
   }
 }
