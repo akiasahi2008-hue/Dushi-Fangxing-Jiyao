@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "purpose": "未収録候補バックログの人手レビュー記録。candidate_id は build_strategy_candidates.py が地名から生成する安定ID。",
+    "updated": "2026-12-26",
+    "batches": [
+      {
+        "batch": "batch01",
+        "date": "2026-12-26",
+        "site_ids": [
+          "lixiacheng",
+          "yecheng",
+          "shiting",
+          "shimenzhen",
+          "shitoucheng",
+          "fangtoucheng",
+          "dengcheng",
+          "qicheng",
+          "gubeikou",
+          "xinting"
+        ],
+        "note": "候補抽出・スコア上位から、原文の戦闘記述と位置比定が明確な10件を検証して SITES / SITE_META に追加。"
+      }
+    ]
+  },
+  "overrides": {
+    "c33b1d467": {"name": "歷下城", "status": "approved", "batch": "batch01", "linked_site_id": "lixiacheng", "note": "韓信が齊の歷下軍を破る前204年の戦い。位置は濟南府城西・歷山北麓。"},
+    "cac81927e": {"name": "鄴城", "status": "approved", "batch": "batch01", "linked_site_id": "yecheng", "note": "曹操が袁尚の鄴を陥落させる204年の戦い。唐代以降の鄴城ではなく明代彰德府臨漳県の故城。"},
+    "c29f7ef94": {"name": "石亭", "status": "approved", "batch": "batch01", "linked_site_id": "shiting", "note": "陸遜が曹休を破る228年の石亭の戦い。位置は安慶府東北・潛山桐城間で確度は中。"},
+    "cb4fc717c": {"name": "石門鎮", "status": "approved", "batch": "batch01", "linked_site_id": "shimenzhen", "note": "中平五年（188）孟溢・公孫瓚が張純を破る。蓟州東・遵化西の石門峡。"},
+    "cc52f7fad": {"name": "石頭城", "status": "approved", "batch": "batch01", "linked_site_id": "shitoucheng", "note": "王濬が石頭に入り孫皓が降る280年。南京市清涼山の六朝建康西部門戸。"},
+    "c706bc7f4": {"name": "枋頭城", "status": "approved", "batch": "batch01", "linked_site_id": "fangtoucheng", "note": "桓温が前燕に敗れる369年の枋頭の戦い。淇水下流・明代大名府濬県西南。"},
+    "c011f1e69": {"name": "鄧城", "status": "approved", "batch": "batch01", "linked_site_id": "dengcheng", "note": "永泰元年（498）北魏が南斉の崔慧景・蕭衍を破る。襄陽北西の鄧城遺址。"},
+    "c06c5bcad": {"name": "戚城", "status": "approved", "batch": "batch01", "linked_site_id": "qicheng", "note": "梁貞明五年（919）李嗣源が王瓚を破る。明代開州北の戚城遺址。"},
+    "cbd937f32": {"name": "古北口", "status": "approved", "batch": "batch01", "linked_site_id": "gubeikou", "note": "梁乾化三年（913）劉光濬が劉守光から古北口を攻略。燕山の長城関。"},
+    "cc286d93a": {"name": "新亭", "status": "approved", "batch": "batch01", "linked_site_id": "xinting", "note": "建炎四年（1130）岳飛が兀朮を新亭で邀撃。位置は建康南・江寧県南で確度は中。"}
+  }
+}
