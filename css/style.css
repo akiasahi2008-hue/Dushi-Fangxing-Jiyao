@@ -351,7 +351,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
   border-color: rgba(184, 130, 24, 0.45);
   color: #7c520a;
 }
-/* 左上ステータスバーの「戦役 14件」クイックバッジ（クリックで歴史レイヤーをON） */
+/* 左上ステータスバーの「戦役 16件」クイックバッジ（クリックで歴史レイヤーをON） */
 .cfg-chip-btn {
   pointer-events: auto; cursor: pointer; font-family: inherit; font-weight: 600; line-height: 1.35;
   display: inline-flex; align-items: center; gap: 3px;
@@ -818,8 +818,29 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .key-sg-ico .ks-fill { fill: rgba(178, 122, 18, 0.22); }
 .key-sg-ico .ks-crossing { stroke: #1f7680; }
 .key-sg-route-ico { width: 26px; height: 11px; flex-shrink: 0; overflow: visible; }
-.key-sg-hint { font-size: 9.5px; color: var(--text-muted); white-space: nowrap; }
+.key-sg-hint { font-size: 9.5px; color: var(--text-muted); white-space: normal; }
+.key-sg-disclaimer {
+  flex-basis: 100%; display: block; white-space: normal;
+  font-size: 9px; line-height: 1.45; color: var(--text-muted);
+}
 .key-sg { font-style: normal; color: var(--vermilion); font-size: 11px; line-height: 1; }
+.sg-layer-note {
+  margin: 4px 0 0; padding: 4px 6px; border-radius: 5px;
+  background: rgba(43,38,34,0.035); border-left: 2px solid rgba(181,69,47,0.35);
+  font-size: 9.5px; line-height: 1.5; color: var(--text-secondary);
+}
+.sg-sub-badge {
+  display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 600; line-height: 1.5;
+  padding: 1px 6px; border-radius: 999px; white-space: nowrap;
+  color: var(--era-color, #7a3b2a); background: rgba(255,255,255,0.74);
+  border: 1px dashed var(--era-color, #7a3b2a);
+  border-color: color-mix(in srgb, var(--era-color, #7a3b2a) 60%, #fff);
+}
+.sg-local-badge {
+  display: inline-flex; align-items: center; font-size: 9px; font-weight: 700; line-height: 1.5;
+  padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+  color: #5b4a12; background: rgba(178,122,18,0.14); border: 1px solid rgba(138,94,12,0.45);
+}
 
 /* 該当府州の光環 */
 .fu-point .sg-halo { fill: rgba(214,158,46,0.16); stroke: #c58a1c; stroke-width: 1.7; stroke-dasharray: 2.6 2; pointer-events: none; }
@@ -842,14 +863,19 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .sg-site.sg-mk-fort .sg-glyph { stroke: #8a5e0c; fill: rgba(178,122,18,0.22); }
 .sg-site.sg-mk-crossing .sg-site-bg { stroke: #1f7680; }
 .sg-site.sg-mk-crossing .sg-glyph { stroke: #1f7680; }
-.sg-site.is-dim { opacity: 0.26; }
+.sg-site.is-overview { opacity: 0.42; }
+.sg-site.is-overview:hover, .sg-site.is-overview:focus { opacity: 0.95; }
+.sg-site.is-dim { opacity: 0.3; }
 .sg-site.is-dim:hover, .sg-site.is-dim:focus { opacity: 0.9; }
 .sg-site.is-campaign .sg-site-bg { fill: #fff7e3; stroke-width: 2.5; }
+.sg-site.is-campaign .sg-site-ring { opacity: 0.4; }
+.sg-site.is-focus .sg-site-ring { opacity: 0.95; }
 
 /* 戦役ルート・矢印・番号バッジ */
 .sg-route { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
 .sg-route.is-campaign { stroke-width: 2.7; }
 .sg-route.is-era { stroke-width: 1.5; opacity: 0.5; stroke-dasharray: 2.4 2.2; }
+.sg-route.is-era.is-context { opacity: 0.32; }
 .sg-route.is-anim { stroke-dasharray: 100; stroke-dashoffset: 100; animation: sg-draw var(--sg-dur, 1s) linear var(--sg-delay, 0s) forwards; }
 .sg-route.is-retreat { stroke-dasharray: 2.8 2.2; }
 .sg-route.is-campaign.is-retreat.is-drawing { stroke-dasharray: 100; }
@@ -864,7 +890,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 }
 .sg-arrow { opacity: 0; animation: sg-arrow-in .25s ease-out var(--sg-arrow-delay, 0s) forwards; pointer-events: none; }
 .sg-arrow.is-static { opacity: 1; animation: none; }
-.sg-arrow.is-dimmed { opacity: 0.5; }
+.sg-arrow.is-dimmed { opacity: 0.4; }
 .sg-arrow path { pointer-events: none; }
 .sg-arrow.sg-mode-attack path { fill: #b5452f; }
 .sg-arrow.sg-mode-defend path { fill: #2e5f85; }
@@ -1079,6 +1105,108 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
   font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 5px;
   border: 1px solid var(--vermilion); background: var(--vermilion); color: #fff; cursor: pointer;
 }
+
+/* 戦史メタ情報：年・対戦勢力・結果・位置確度・原典抜粋・段階・ルート根拠 */
+.sg-brief-badges { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+.sg-brief-basis { border-left-color: #7a5a32; background: rgba(122,90,50,0.06); }
+.sg-brief-basis dt { color: #6b4d26; }
+.sg-sub-group { margin-bottom: 5px; }
+.sg-sub-group-head { display: flex; align-items: baseline; gap: 5px; margin: 2px 0; }
+.sg-sub-label { font-size: 10px; font-weight: 700; color: var(--text-secondary); }
+.sg-sub-span { font-size: 9px; color: var(--text-muted); }
+.sg-sub-group .sg-camp-item { margin-bottom: 2px; }
+.sg-facts {
+  margin: 4px 0 6px; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 3px 6px;
+}
+.sg-fact {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px; align-items: baseline;
+  background: rgba(255,255,255,0.62); border: 1px solid rgba(43,38,34,0.08);
+  border-radius: 5px; padding: 2px 5px;
+}
+.sg-fact dt { font-size: 9.5px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+.sg-fact dd { margin: 0; font-size: 10.5px; line-height: 1.45; color: var(--text-main); }
+.sg-fact-sub { font-size: 9.5px; color: var(--text-muted); font-weight: 400; }
+.sg-source {
+  margin: 5px 0; padding: 5px 8px; border-left: 3px solid #9a7b4f;
+  background: rgba(247,242,232,0.75); border-radius: 0 6px 6px 0;
+}
+.sg-source .sg-note-label { color: #6f5632; }
+.sg-source-quote {
+  margin: 2px 0; padding: 0; font-family: var(--serif-stack);
+  font-size: 12px; line-height: 1.65; color: var(--text-main);
+}
+.sg-source-note { display: block; font-size: 9px; color: var(--text-muted); }
+.sg-battle-links, .sg-phase-battles { display: flex; flex-wrap: wrap; gap: 3px; }
+.sg-battle-link {
+  display: inline-flex; align-items: baseline; gap: 4px; font-family: var(--sans-stack);
+  font-size: 10px; line-height: 1.5; padding: 1px 6px; border-radius: 5px;
+  border: 1px solid rgba(43,38,34,0.16); background: rgba(255,255,255,0.82);
+  color: var(--text-main); cursor: pointer;
+}
+.sg-battle-link:hover { border-color: var(--vermilion); color: var(--vermilion); background: var(--vermilion-soft); }
+.sg-battle-link:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 1px; }
+.sg-bl-name { font-family: var(--serif-stack); font-weight: 600; font-size: 11px; }
+.sg-bl-meta { font-size: 9px; color: var(--text-muted); }
+.sg-battle-link.sg-bl-battlefield { border-left: 2px solid #b5452f; }
+.sg-battle-link.sg-bl-pass { border-left: 2px solid #2e5f85; }
+.sg-battle-link.sg-bl-fort { border-left: 2px solid #a27112; }
+.sg-battle-link.sg-bl-crossing { border-left: 2px solid #1f7680; }
+.sg-phase-list {
+  list-style: none; margin: 0 0 4px; padding: 0 0 0 9px;
+  border-left: 2px solid rgba(181,69,47,0.22); display: flex; flex-direction: column; gap: 6px;
+}
+.sg-phase-item {
+  position: relative; padding: 3px 6px 4px 8px;
+  background: rgba(255,255,255,0.62); border: 1px solid var(--hairline); border-radius: 0 6px 6px 0;
+}
+.sg-phase-item::before {
+  content: ''; position: absolute; left: -14px; top: 8px; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--vermilion); border: 1px solid #fff;
+  box-shadow: 0 0 0 1px rgba(181,69,47,0.35);
+}
+.sg-phase-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; }
+.sg-phase-name { font-family: var(--serif-stack); font-size: 12px; }
+.sg-phase-year { font-size: 10px; font-weight: 600; color: var(--vermilion); white-space: nowrap; }
+.sg-phase-note { margin: 1px 0 3px; font-size: 10.5px; line-height: 1.5; color: var(--text-secondary); }
+.sg-note-basis { border-left-color: #7a5a32; background: rgba(122,90,50,0.06); }
+.sg-note-basis .sg-note-label { color: #6b4d26; }
+.sg-panel-disclaimer {
+  margin-top: 8px; padding-top: 5px; border-top: 1px dashed rgba(43,38,34,0.18);
+  font-size: 9.5px; line-height: 1.5; color: var(--text-muted);
+}
+.sg-site-camp-list { flex-direction: column; gap: 5px; }
+.sg-site-camp-row {
+  display: flex; flex-direction: column; gap: 2px; padding: 4px 6px;
+  border: 1px solid var(--hairline); border-radius: 6px; background: rgba(255,255,255,0.6);
+}
+.sg-site-camp-basis { font-size: 9.5px; color: var(--text-secondary); }
+.sg-basis-details summary { cursor: pointer; font-size: 9.5px; color: #6b4d26; font-weight: 600; }
+.sg-basis-details p { margin: 2px 0 0; font-size: 10px; line-height: 1.5; color: var(--text-secondary); }
+.sg-local-note {
+  margin: 4px 0; padding: 4px 7px; font-size: 10px; line-height: 1.5;
+  color: #5b4a12; background: rgba(178,122,18,0.09);
+  border-left: 3px solid rgba(138,94,12,0.55); border-radius: 0 5px 5px 0;
+}
+.sg-kind-tag.is-local { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5); }
+.sg-tl-intro { margin: 0 0 6px; font-size: 10px; line-height: 1.55; color: var(--text-muted); }
+.sg-tl-jump {
+  background: transparent; border: none; padding: 0; cursor: pointer;
+  color: var(--text-main); text-align: left;
+}
+.sg-tl-jump:hover, .sg-tl-jump:focus-visible { color: var(--vermilion); text-decoration: underline; }
+.sg-tl-jump:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 2px; }
+.sg-tl-year { font-size: 10px; font-weight: 600; color: var(--vermilion); white-space: nowrap; }
+.sg-tl-phases { margin: 4px 0; font-size: 10.5px; }
+.sg-tl-phases summary { cursor: pointer; font-weight: 600; color: #6b4d26; }
+.sg-tl-phase-list {
+  list-style: none; margin: 4px 0 0; padding: 0 0 0 8px;
+  border-left: 2px solid rgba(181,69,47,0.2); display: flex; flex-direction: column; gap: 4px;
+}
+.sg-tl-phase { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 5px; font-size: 10px; }
+.sg-tl-phase-year { font-weight: 600; color: var(--vermilion); white-space: nowrap; }
+.sg-tl-phase-name { font-family: var(--serif-stack); }
+.sg-tl-basis { margin: 3px 0 2px; font-size: 10px; color: var(--text-secondary); }
 
 @media (max-width: 860px) {
   .sg-campaign-panel { top: 42px; left: 8px; width: 282px; max-height: calc(100% - 150px); }

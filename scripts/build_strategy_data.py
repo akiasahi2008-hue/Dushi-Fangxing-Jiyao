@@ -366,40 +366,172 @@ def build():
     era_ids = [x["id"] for x in ERAS]
     camp_ids = [c["id"] for c in CAMPAIGNS]
     site_ids = [s["id"] for s in SITES]
+    ID_RE = re.compile(r"^[a-z0-9_]+$")
+    # 子時代 id -> 親時代 id
+    sub_era_parent = {}
+    for e in ERAS:
+        if not ID_RE.match(e.get("id", "")):
+            bad.append("era bad id: %s" % e.get("id"))
+        for se in e.get("subEras", []):
+            sid = se.get("id", "")
+            if not ID_RE.match(sid):
+                bad.append("subEra bad id: %s" % sid)
+            if sid in sub_era_parent:
+                bad.append("duplicate subEra id: %s" % sid)
+            sub_era_parent[sid] = e["id"]
     if len(set(era_ids)) != len(era_ids):
         bad.append("duplicate era id")
     if len(set(camp_ids)) != len(camp_ids):
         bad.append("duplicate campaign id")
     if len(set(site_ids)) != len(site_ids):
         bad.append("duplicate site id")
+    for i in era_ids + camp_ids + site_ids:
+        if not ID_RE.match(i):
+            bad.append("bad id format: %s" % i)
+
+    # 府州キー -> 収録巻（source.state と source.vol の整合検証用）
+    key_vols = {}
+    for pv in ds["provinces"]:
+        for st in pv["states"]:
+            key_vols[pv["name"] + "|" + st["name"]] = set(st.get("vols") or [])
+    vol_text_cache = {}
+
+    def norm_vol_text(vol):
+        if vol not in vol_text_cache:
+            vol_text_cache[vol] = norm(clean_wiki(raw["volumes"][str(vol)]["wikitext"], keep_annotate=True))
+        return vol_text_cache[vol]
+
+    def check_bounds(label, lng, lat):
+        if not (97.0 <= lng <= 130.0 and 18.0 <= lat <= 46.0):
+            bad.append("%s out of bounds (%.2f, %.2f)" % (label, lng, lat))
+
+    VALID_KINDS = ("battlefield", "pass", "fort", "crossing")
+    VALID_CONF = ("高", "中", "低")
+    VALID_BASIS = ("原文記述", "地形推定", "原文記述・地形推定")
+    camp_by_id = {c["id"]: c for c in CAMPAIGNS}
+    site_by_id = {s["id"]: s for s in SITES}
+
     for s in SITES:
-        for k in ([s["state"]] if s.get("state") else []) + list(s.get("states", [])):
-            if k not in valid_keys:
-                bad.append("site %s -> %s" % (s["id"], k))
+        sid = s["id"]
+        if s.get("state") and s["state"] not in valid_keys:
+            bad.append("site %s state -> %s" % (sid, s["state"]))
+        if s.get("kind") not in VALID_KINDS:
+            bad.append("site %s bad kind %s" % (sid, s.get("kind")))
+        if not s.get("eras"):
+            bad.append("site %s has no eras" % sid)
         for e in s.get("eras", []):
             if e not in era_ids:
-                bad.append("site %s era %s" % (s["id"], e))
+                bad.append("site %s era %s" % (sid, e))
+        se = s.get("subEra")
+        if se not in sub_era_parent:
+            bad.append("site %s subEra %s" % (sid, se))
+        elif sub_era_parent[se] not in s.get("eras", []):
+            bad.append("site %s subEra %s parent %s not in eras" % (sid, se, sub_era_parent[se]))
         for cid in s.get("campaigns", []):
             if cid not in camp_ids:
-                bad.append("site %s campaign %s" % (s["id"], cid))
-        if not (97.0 <= s.get("lng", 0) <= 130.0 and 18.0 <= s.get("lat", 0) <= 46.0):
-            bad.append("site %s out of bounds (%.2f, %.2f)" % (s["id"], s.get("lng", 0), s.get("lat", 0)))
+                bad.append("site %s campaign %s" % (sid, cid))
+            elif sid not in (camp_by_id[cid].get("battle_ids") or []):
+                bad.append("site %s lists campaign %s but campaign.battle_ids lacks it" % (sid, cid))
+        if not isinstance(s.get("year"), int):
+            bad.append("site %s year not int: %s" % (sid, s.get("year")))
+        for k in ("sides", "outcome"):
+            if not isinstance(s.get(k), str) or not s.get(k).strip():
+                bad.append("site %s missing %s" % (sid, k))
+        if s.get("confidence") not in VALID_CONF:
+            bad.append("site %s confidence %s" % (sid, s.get("confidence")))
+        if not isinstance(s.get("local"), bool):
+            bad.append("site %s local not bool" % sid)
+        if not isinstance(s.get("priority"), int) or s.get("priority", -1) < 0:
+            bad.append("site %s priority invalid: %s" % (sid, s.get("priority")))
+        src = s.get("source")
+        if not isinstance(src, dict):
+            bad.append("site %s missing source" % sid)
+        else:
+            svol, sstate, sexc = src.get("vol"), src.get("state"), src.get("excerpt")
+            if not isinstance(svol, int) or str(svol) not in raw.get("volumes", {}):
+                bad.append("site %s source.vol invalid: %s" % (sid, svol))
+            else:
+                if sstate not in valid_keys:
+                    bad.append("site %s source.state -> %s" % (sid, sstate))
+                elif svol not in key_vols.get(sstate, set()):
+                    bad.append("site %s source.vol %s not in vols of %s %s" % (sid, svol, sstate, sorted(key_vols.get(sstate, set()))))
+                if not isinstance(sexc, str) or not sexc.strip():
+                    bad.append("site %s source.excerpt empty" % sid)
+                elif norm(sexc) not in norm_vol_text(svol):
+                    bad.append("site %s source.excerpt not found in vol %s: %s" % (sid, svol, sexc[:30]))
+        check_bounds("site %s" % sid, s.get("lng", 0), s.get("lat", 0))
+
     for c in CAMPAIGNS:
+        cid = c["id"]
         if c["era"] not in era_ids:
-            bad.append("campaign %s era %s" % (c["id"], c["era"]))
+            bad.append("campaign %s era %s" % (cid, c["era"]))
+        cse = c.get("subEra")
+        if cse not in sub_era_parent:
+            bad.append("campaign %s subEra %s" % (cid, cse))
+        elif sub_era_parent[cse] != c["era"]:
+            bad.append("campaign %s subEra %s parent %s != era %s" % (cid, cse, sub_era_parent[cse], c["era"]))
+        if not isinstance(c.get("startYear"), int) or not isinstance(c.get("endYear"), int):
+            bad.append("campaign %s startYear/endYear not int" % cid)
+        elif c["startYear"] > c["endYear"]:
+            bad.append("campaign %s startYear > endYear" % cid)
+        if c.get("routeBasis") not in VALID_BASIS:
+            bad.append("campaign %s routeBasis %s" % (cid, c.get("routeBasis")))
+        if not isinstance(c.get("routeNote"), str) or not c.get("routeNote").strip():
+            bad.append("campaign %s missing routeNote" % cid)
+        bids = c.get("battle_ids")
+        if not isinstance(bids, list) or not bids:
+            bad.append("campaign %s battle_ids empty" % cid)
+            bids = []
+        if len(set(bids)) != len(bids):
+            bad.append("campaign %s duplicate battle_ids" % cid)
+        for bid in bids:
+            if bid not in site_by_id:
+                bad.append("campaign %s battle_id %s not found" % (cid, bid))
+            elif cid not in (site_by_id[bid].get("campaigns") or []):
+                bad.append("campaign %s battle_ids includes %s but site.campaigns lacks it" % (cid, bid))
+            else:
+                bs = site_by_id[bid]
+                if sub_era_parent.get(bs.get("subEra")) != c["era"] or bs.get("subEra") != cse:
+                    bad.append("campaign %s battle_id %s era/subEra mismatch (site %s/%s vs campaign %s/%s)" % (
+                        cid, bid, bs.get("subEra"), sub_era_parent.get(bs.get("subEra")), cse, c["era"]))
+        phases = c.get("phases")
+        used_by_phases = set()
+        if not isinstance(phases, list) or not phases:
+            bad.append("campaign %s phases empty" % cid)
+        else:
+            for ph in phases:
+                if not isinstance(ph.get("name"), str) or not ph.get("name").strip():
+                    bad.append("campaign %s phase missing name" % cid)
+                if not isinstance(ph.get("year"), int):
+                    bad.append("campaign %s phase %s year not int" % (cid, ph.get("name")))
+                pb = ph.get("battle_ids")
+                if not isinstance(pb, list) or not pb:
+                    bad.append("campaign %s phase %s battle_ids empty" % (cid, ph.get("name")))
+                    continue
+                for bid in pb:
+                    if bid not in bids:
+                        bad.append("campaign %s phase %s battle_id %s not in campaign.battle_ids" % (cid, ph.get("name"), bid))
+                    else:
+                        used_by_phases.add(bid)
+                if not isinstance(ph.get("note"), str) or not ph.get("note").strip():
+                    bad.append("campaign %s phase %s missing note" % (cid, ph.get("name")))
+        missing_phase = [b for b in bids if b not in used_by_phases]
+        if missing_phase:
+            bad.append("campaign %s battle_ids not listed in any phase: %s" % (cid, ", ".join(missing_phase)))
         for k in c.get("states", []):
             if k not in valid_keys:
-                bad.append("campaign %s -> %s" % (c["id"], k))
+                bad.append("campaign %s -> %s" % (cid, k))
         if not c.get("steps"):
-            bad.append("campaign %s has no steps" % c["id"])
+            bad.append("campaign %s has no steps" % cid)
         for st in c.get("steps", []):
             if len(st.get("coords", [])) < 2:
-                bad.append("campaign %s step %s coords<2" % (c["id"], st.get("label")))
+                bad.append("campaign %s step %s coords<2" % (cid, st.get("label")))
             if st.get("mode") not in ("attack", "defend", "flank", "retreat"):
-                bad.append("campaign %s step %s bad mode %s" % (c["id"], st.get("label"), st.get("mode")))
+                bad.append("campaign %s step %s bad mode %s" % (cid, st.get("label"), st.get("mode")))
             for pt in st.get("coords", []):
-                if not (97.0 <= pt[0] <= 130.0 and 18.0 <= pt[1] <= 46.0):
-                    bad.append("campaign %s step %s point out of bounds %s" % (c["id"], st.get("label"), pt))
+                check_bounds("campaign %s step %s point" % (cid, st.get("label")), pt[0], pt[1])
+    # 局地戦（local=true）は必ずしも戦役に属さないが、戦役に属する史跡は campaigns と battle_ids が双方向で一致すること
+    # （上記ループで両方向を検査済み）
     if bad:
         raise SystemExit("INVALID REFERENCES:\n" + "\n".join(bad))
 
@@ -416,8 +548,12 @@ def build():
                 "形勢論は Wikisource『讀史方輿紀要』原文から各府州の該当段落を自動抽出したもの"
                 "（OpenCC s2t による字体正規化・Wikitext 除去済み、要約・補完なし。"
                 "日本語要約 gist と現代語訳 yaku は全抽出府州に人手で付与した参考要約・参考訳であり、原典の代替ではない）。"
-                "古戦場・関隘・戦役ルート・時代区分は scripts/strategy_curation.py に人手キュレーションした参考データであり、"
-                "座標は現代比定地の概略、原文の記述・学術的比定を保証するものではない。"
+                "古戦場・関隘・城塞・渡河点および局地戦（local=true）の史跡、戦役ルート（steps）・段階（phases）・"
+                "紐づく局地戦（battle_ids）、時代区分・子時代区分（subEras）は scripts/strategy_curation.py に人手キュレーションした参考データである。"
+                "座標は明代の府州・関隘を基準にした現代の概略比定地であり、背景地図の比定座標・概略区画も明代基準であって、"
+                "各時代の国境線・勢力範囲を示すものではない。時代別レイヤーは戦史・要衝の抽出表示であり、当時の領域界ではない。"
+                "原文抜粋（source.excerpt）は Wikisource 原文（正規化済み）との部分一致をビルド時に検証している。"
+                "ルートは原文記述と地形からの推定を含み（routeBasis / routeNote）、原文の記述・学術的比定を保証するものではない。"
             ),
         },
         "eras": ERAS,
