@@ -141,6 +141,7 @@
       prevEra: null,         // 戦役選択前の時代フィルター（解除時に復帰）
       campaignId: null,      // 選択中の戦役 id
       focusSiteId: null,     // 選択中の史跡 id
+      siteCardPos: null,     // 史跡カードをドラッグ移動した位置（#viewport-frame 基準の left/top）
       panelCollapsed: false,
       autoCollapsed: false,  // 史跡カード等との重なりを避けるため自動で折りたたんだか
       userOverride: false,   // 自動折りたたみ中にユーザーが手動で展開したか
@@ -1790,6 +1791,35 @@
     }
   }
 
+  /* 史跡カードのドラッグ位置を #viewport-frame 内に収める */
+  function clampSiteCardPosition(left, top) {
+    const frame = $('viewport-frame');
+    const card = $('sg-site-card');
+    if (!frame || !card) return { left: Math.max(0, left), top: Math.max(0, top) };
+    const fr = frame.getBoundingClientRect();
+    const maxLeft = Math.max(0, fr.width - card.offsetWidth);
+    const maxTop = Math.max(0, fr.height - card.offsetHeight);
+    return {
+      left: Math.max(0, Math.min(maxLeft, left)),
+      top: Math.max(0, Math.min(maxTop, top)),
+    };
+  }
+
+  /* ユーザーがドラッグした位置があれば、自動レイアウトより優先して適用する */
+  function applyDraggedSiteCardPosition() {
+    const card = $('sg-site-card');
+    const pos = state.strategy.siteCardPos;
+    if (!card || !pos) return false;
+    const c = clampSiteCardPosition(pos.left, pos.top);
+    card.style.left = c.left + 'px';
+    card.style.top = c.top + 'px';
+    card.style.right = 'auto';
+    card.style.bottom = 'auto';
+    card.style.transform = 'none';
+    state.strategy.siteCardPos = c;
+    return true;
+  }
+
   /* 地図上のフローティング要素（府州カード・戦役パネル・史跡カード）の重なりを避けて配置する */
   function layoutStrategyOverlays() {
     const frame = $('viewport-frame');
@@ -1882,15 +1912,19 @@
       const sw = Math.max(200, Math.min(430, sbW || 430));
       const sl = sbW > 0 ? sbL + (sbW - sw) / 2 : (FW - sw) / 2;
       const headerReserve = panelVisible ? 56 : 0;
-      siteCard.style.left = sl + 'px';
-      siteCard.style.right = 'auto';
-      siteCard.style.transform = 'none';
       siteCard.style.width = sw + 'px';
-      siteCard.style.bottom = Math.max(12, FH - bottomLimit) + 'px';
       siteCard.style.maxHeight = Math.max(130, Math.min(FH * 0.52, bottomLimit - topLimit - headerReserve)) + 'px';
+      if (!applyDraggedSiteCardPosition()) {
+        siteCard.style.left = sl + 'px';
+        siteCard.style.right = 'auto';
+        siteCard.style.top = 'auto';
+        siteCard.style.transform = 'none';
+        siteCard.style.bottom = Math.max(12, FH - bottomLimit) + 'px';
+      }
     } else {
-      siteCard.style.left = ''; siteCard.style.right = ''; siteCard.style.transform = '';
-      siteCard.style.width = ''; siteCard.style.bottom = ''; siteCard.style.maxHeight = '';
+      siteCard.style.left = ''; siteCard.style.right = ''; siteCard.style.top = '';
+      siteCard.style.transform = ''; siteCard.style.width = ''; siteCard.style.bottom = '';
+      siteCard.style.maxHeight = '';
     }
   }
 
@@ -2867,6 +2901,74 @@
     block._sgAttnTimer = setTimeout(() => block.classList.remove('is-attn'), 1900);
   }
 
+  /* 史跡カードのヘッダーをドラッグハンドルにして、マウス／タッチで移動できるようにする */
+  function setupStrategySiteCardDrag() {
+    const card = $('sg-site-card');
+    const handle = card ? card.querySelector('.sg-site-card-header') : null;
+    const frame = $('viewport-frame');
+    if (!card || !handle || !frame) return;
+    let drag = null;
+
+    function endDrag(ev) {
+      if (!drag) return;
+      if (ev && ev.pointerId !== undefined && ev.pointerId !== drag.pointerId) return;
+      const pointerId = drag.pointerId;
+      drag = null;
+      card.classList.remove('is-dragging');
+      document.body.classList.remove('sg-site-card-dragging');
+      try {
+        if (handle.hasPointerCapture && handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);
+      } catch (e) { /* noop */ }
+    }
+
+    handle.addEventListener('pointerdown', (ev) => {
+      if (card.classList.contains('is-hidden')) return;
+      if (ev.button !== undefined && ev.button !== 0) return;
+      if (ev.isPrimary === false) return;
+      if (ev.target.closest('button, a, input, select, textarea')) return;
+      const fr = frame.getBoundingClientRect();
+      const cr = card.getBoundingClientRect();
+      if (fr.width <= 0 || fr.height <= 0 || cr.width <= 0 || cr.height <= 0) return;
+      if (ev.cancelable) ev.preventDefault();
+      drag = {
+        pointerId: ev.pointerId,
+        startX: ev.clientX,
+        startY: ev.clientY,
+        left: cr.left - fr.left,
+        top: cr.top - fr.top,
+        width: cr.width,
+        height: cr.height,
+        frameW: fr.width,
+        frameH: fr.height,
+      };
+      state.strategy.siteCardPos = { left: drag.left, top: drag.top };
+      card.style.left = drag.left + 'px';
+      card.style.top = drag.top + 'px';
+      card.style.right = 'auto';
+      card.style.bottom = 'auto';
+      card.style.transform = 'none';
+      card.classList.add('is-dragging');
+      document.body.classList.add('sg-site-card-dragging');
+      try { handle.setPointerCapture(ev.pointerId); } catch (e) { /* noop */ }
+    });
+
+    window.addEventListener('pointermove', (ev) => {
+      if (!drag || ev.pointerId !== drag.pointerId) return;
+      const maxLeft = Math.max(0, drag.frameW - drag.width);
+      const maxTop = Math.max(0, drag.frameH - drag.height);
+      const left = Math.max(0, Math.min(maxLeft, drag.left + (ev.clientX - drag.startX)));
+      const top = Math.max(0, Math.min(maxTop, drag.top + (ev.clientY - drag.startY)));
+      card.style.left = left + 'px';
+      card.style.top = top + 'px';
+      state.strategy.siteCardPos = { left: left, top: top };
+      if (ev.cancelable) ev.preventDefault();
+    });
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    window.addEventListener('blur', () => endDrag());
+    handle.addEventListener('lostpointercapture', endDrag);
+  }
+
   /* ---------- UI 初期化（時代チップ・戦役セレクト・パネル操作） ---------- */
   function setupStrategyUI() {
     if (!SG) {
@@ -2965,6 +3067,7 @@
     });
     const closeSite = $('act-close-site');
     if (closeSite) closeSite.addEventListener('click', closeStrategySiteCard);
+    setupStrategySiteCardDrag();
 
     // 右パネルの簡易解説カード内「× 戦役表示を解除」
     const briefEl = $('sg-side-brief');

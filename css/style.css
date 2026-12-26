@@ -1011,7 +1011,16 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .sg-site-card-header {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
   border-bottom: 1px solid var(--hairline); padding-bottom: 5px; margin-bottom: 6px; flex-shrink: 0;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
 }
+.sg-site-card-header .icon-close { cursor: pointer; }
+.sg-site-card.is-dragging .sg-site-card-header { cursor: grabbing; }
+.sg-site-card.is-dragging { box-shadow: 0 12px 30px rgba(43,38,34,0.28); }
+.sg-site-drag-grip {
+  font-size: 13px; line-height: 1; letter-spacing: -3px; color: var(--text-muted);
+  flex-shrink: 0; margin-right: 1px;
+}
+body.sg-site-card-dragging { user-select: none; -webkit-user-select: none; }
 .sg-site-card-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .sg-site-card-title-wrap strong { font-family: var(--serif-stack); font-size: 16px; }
 .sg-site-card-body { overflow-y: auto; font-size: 11.5px; line-height: 1.58; }
