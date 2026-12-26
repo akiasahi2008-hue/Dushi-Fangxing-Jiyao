@@ -36,6 +36,23 @@
           "zengshancheng"
         ],
         "note": "スコア上位の關隘・城塞・古戰場から、府州別巻に原文抜粋が取れる10件を検証して追加。沙苑・白水關は原文の年次表記と通説が異なるため注記付き。"
+      },
+      {
+        "batch": "batch03",
+        "date": "2026-12-26",
+        "site_ids": [
+          "yalujiang",
+          "lucheng",
+          "cangtingjin",
+          "xingpu",
+          "zhuling",
+          "hubeikou",
+          "fangang",
+          "tanfeiji",
+          "yundingshan",
+          "banjing"
+        ],
+        "note": "春秋・三国・東晋・五代・宋元・元末の時代と遼東・浙江・福建の初出地域を補う10件。鴨淥江は原文の至正二十年と通説の至正二十四年（1364）が異なるため注記付き。"
       }
     ]
   },
@@ -59,6 +76,16 @@
     "ca6cc02d0": {"name": "軹關", "status": "approved", "batch": "batch02", "linked_site_id": "zhiguan", "note": "咸和三年（328）後趙石虎が軹關から西入し前趙河東を擊つ。濟源県西北十五里の軹關陘。"},
     "c8f5350f5": {"name": "水洛城", "status": "approved", "batch": "batch02", "linked_site_id": "shuiluocheng", "note": "永安三年（530）爾朱天光が水洛城の王慶雲・万俟道洛を討ち東城を拔く。靜寧州西南百里。"},
     "c2568bf56": {"name": "白水關", "status": "approved", "batch": "batch02", "linked_site_id": "baishuiguan", "note": "劉璋が楊懷・高沛を白水關に置き、劉備が二人を斬り涪城へ進む。原文は建安十六年、通説は十七年（212）。寧羌州西南九十里。"},
-    "cc26c9430": {"name": "甑山城", "status": "approved", "batch": "batch02", "linked_site_id": "zengshancheng", "note": "天和二年（567）陳の程靈洗が舟師で甑山城を攻拔。漢川県東南十里。"}
+    "cc26c9430": {"name": "甑山城", "status": "approved", "batch": "batch02", "linked_site_id": "zengshancheng", "note": "天和二年（567）陳の程靈洗が舟師で甑山城を攻拔。漢川県東南十里。"},
+    "c96cf81b2": {"name": "鴨淥江", "status": "approved", "batch": "batch03", "linked_site_id": "yalujiang", "note": "元末に元が擁立した德興君を送り込む軍が鴨淥江で高麗の伏兵に敗れ十七騎のみ帰還。原文は「元至正二十年」とするが、高麗史・元史の年次は至正二十四年（1364）。位置は遼東都指揮使司東五百六十里、長白山を源とする鴨淥江。"},
+    "c02b49d57": {"name": "魯城", "status": "approved", "batch": "batch03", "linked_site_id": "lucheng", "note": "定公八年（前502）陽虎の乱で公斂處父が成人を率い上東門から入り南門外で陽虎と戦う。兗州府曲阜県の魯城故址。"},
+    "ccfcd878a": {"name": "倉亭津", "status": "approved", "batch": "batch03", "linked_site_id": "cangtingjin", "note": "建安六年（201）曹操が倉亭津で袁紹を破る。光和末の皇甫嵩、興平初の程昱、永和六年の冉閔の戦も同地。東昌府範県東北の古黄河津。"},
+    "cad77394c": {"name": "邢浦", "status": "approved", "batch": "batch03", "linked_site_id": "xingpu", "note": "隆安四年（400）孫恩が上虞を破り邢浦へ進む。劉宣之が一時撃退するも再襲で官軍敗れ謝琰戦死。紹興府東北、山陰北三十五里。蟶浦が訛りともいう。"},
+    "cfae798d9": {"name": "竹嶺", "status": "approved", "batch": "batch03", "linked_site_id": "zhuling", "note": "義熙十年（414）仇池の楊盛が後秦を圧迫し、秦州守将姚嵩が竹嶺で敗死。元興年間にも乞伏乾歸が楊盛に敗れた。鞏昌府秦州西南二百里の南山竹嶺。"},
+    "c3b247930": {"name": "虎北口", "status": "approved", "batch": "batch03", "linked_site_id": "hubeikou", "note": "清泰三年（936）契丹が虎北口から晉陽へ救援し後唐軍を破る。石敬瑭が北門を出て契丹主に会見した地。太原府西北、汾水北。"},
+    "c0527f88a": {"name": "樊港", "status": "approved", "batch": "batch03", "linked_site_id": "fangang", "note": "乾寧四年（897）汴将朱友恭が樊港に浮橋を架けて武昌寨を抜く。建安十三年の劉備樊口屯も同地。武昌府武昌県西北五里、樊山南麓。"},
+    "c4b163a0c": {"name": "潭飛漈", "status": "approved", "batch": "batch03", "linked_site_id": "tanfeiji", "note": "紹定三年（1230）晏頭陀の乱で劉純らが連城県南郷の潭飛漈を破り連城七十二砦を降す。原文は「紹定間」とのみ。宋は後に南平寨を置く。"},
+    "cfbef81b5": {"name": "雲頂山", "status": "approved", "batch": "batch03", "linked_site_id": "yundingshan", "note": "寶祐六年（1258）蒙古の紐璘が雲頂山城を降し成都・彭・漢州を陥す。淳祐三年余玠が築城した金堂県南五十里の石城山。"},
+    "c5e2f3ba5": {"name": "半涇", "status": "approved", "batch": "batch03", "linked_site_id": "banjing", "note": "至正十四年（1354）董搏霄が方國珍を半涇で撃退、十七年（1357）張士誠将呂珍が方國珍を大破。蘇州府太倉州東三里の潮水の咽。"}
   }
 }
