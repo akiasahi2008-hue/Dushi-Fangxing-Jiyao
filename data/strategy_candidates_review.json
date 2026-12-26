@@ -151,6 +151,33 @@
           "baopoling"
         ],
         "note": "スコア上位に加え、春秋・三国・南北朝・唐五代・宋元・元明の候補20件。春秋（滍水・泓水・韓原）・三国（白狼山・首山）・東晋南北朝（青泥城・高侯原・桑落洲）・安史の乱（清渠・安陽河）・唐末（樂亭・新城）・宋元（石筍街・泉子湖・井澳・扶桑壩）・元末明初（石嶺關・舊館・清水灣・鮑婆嶺）の各時代と、河南・陝西・北直・山東・山西・江西・廣東・四川・湖廣・南直・浙江の地域を補う。韓原は state None を 陝西|西安府、樂亭は state None を 山東|兗州府 に補正。白狼山は建安十二年（207）のため sanguo_hh とし、井澳は原文が香山縣条のため候補の 廣東|肇慶府 を 廣東|廣州府 に補正。舊館・鮑婆嶺は原文「明初」を通説の1366年・1358年で注記。高侯原・泉子湖・扶桑壩・清水灣・鮑婆嶺・韓原は位置比定が不確実なため confidence 低。"
+      },
+      {
+        "batch": "batch08",
+        "date": "2026-12-26",
+        "site_ids": [
+          "fucheng",
+          "licheng",
+          "xinxingcheng",
+          "lingxi",
+          "zhicheng",
+          "pingting",
+          "zhuoshuishu",
+          "chousigang",
+          "sanglin",
+          "liangtianbei",
+          "majiakou",
+          "yangcun",
+          "youxi",
+          "chiling",
+          "houzhaochuan",
+          "xiaoshangqiao",
+          "wumashan",
+          "lingdingyang",
+          "kongkeng",
+          "yantouzhai"
+        ],
+        "note": "スコア上位と著名な戦跡を組み合わせた20件。春秋（父城・櫟城）・東晋南北朝（新興城・靈溪・治城・平亭・濁水戍）・安史の乱（愁思岡）・唐末五代（桑林・梁田陂・馬家口・楊村・尤溪・赤嶺）・宋金元（侯趙川・小商橋・五馬山・零丁洋・空坑）・明末（巖頭寨）の各時代と、陝西・北直・河南・湖廣・山東・四川・福建・江西・廣東の地域を補う。梁田陂・馬家口は state None を原文の地理により西安府・兗州府に、零丁洋は肇慶府を廣州府に補正。濁水戍は原文の元嘉十年・二年を『宋書』『資治通鑑』の元嘉十九年（442）・二十年（443）に補正し、巖頭寨は原文「萬曆末」を通説の天啓四年（1624）に補正して注記。靈溪は原文「元興年」のため404年、尤溪は天福中を940年とした。濁水戍・桑林・赤嶺・空坑・巖頭寨は位置比定が不確実なため confidence 低。"
       }
     ]
   },
@@ -854,6 +881,146 @@
       "batch": "batch07",
       "linked_site_id": "baopoling",
       "note": "原文は明初とし、通説は至正十八年（1358）李文忠が別将を間道させ鮑婆嶺・碧雞塢から迂回して張士誠軍を破る。嚴州府東北。位置は低確度。"
+    },
+    "cea10e8fc": {
+      "name": "父城",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "fucheng",
+      "note": "秦の始皇22年（前225）李信・蒙恬が城父で楚に破られた戦い。春秋昭19年の楚の城父築城記事も併記。河南|汝州郟縣西40里。主年は前225年。"
+    },
+    "c3b3c4dbd": {
+      "name": "櫟城",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "licheng",
+      "note": "春秋昭4年（前538）呉が楚の櫟に入った戦い。南北朝の斉・魏の櫟城戍記事も併記。河南|汝寧府新蔡縣北25里。主年は前538年。"
+    },
+    "c58e161d4": {
+      "name": "新興城",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "xinxingcheng",
+      "note": "東晋太元9年（384）慕容垂が鄴攻囲中に肥鄉へ築き輜重を置いた新興城。太元21年（396）拓跋珪が退屯した新城も同城。北直|廣平府。"
+    },
+    "ca487fcd3": {
+      "name": "靈溪",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "lingxi",
+      "note": "原文「元興年」の何無忌討桓振で桓振が靈溪に大勝した戦い。主年を元興3年（404）とした。湖廣|荊州府東20里。桓玄の零口到達記事も併記。"
+    },
+    "cca69d25d": {
+      "name": "治城",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "zhicheng",
+      "note": "宋元嘉6年（429）西秦乞伏暮末が治城で北涼の興國を擒えた戦い。元嘉8年（431）赫連定の治城濟河記事も併記。陝西|河州衛西北110里。"
+    },
+    "c7d03904a": {
+      "name": "平亭",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "pingting",
+      "note": "北魏永安3年（530）万俟醜奴が平亭に柵を置き賀抜岳・爾朱天光に破られた戦い。陝西|平涼府涇州北。"
+    },
+    "ca08489ce": {
+      "name": "濁水戍",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "zhuoshuishu",
+      "note": "原文は裴方明の苻弘祖破斬を元嘉10年、胡崇之被擒・姜道盛敗死を2年とするが、『宋書』『資治通鑑』では元嘉19年（442）・20年（443）の事。主年を442年に補正し注記。陝西|鞏昌府。"
+    },
+    "c4d924020": {
+      "name": "愁思岡",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "chousigang",
+      "note": "唐乾元元年（758）郭子儀が衛州を抜き鄴へ進軍、安慶緒が愁思岡で拒戦した戦い。河南|彰德府城南15里。"
+    },
+    "c4427cdfa": {
+      "name": "桑林",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "sanglin",
+      "note": "唐興元初（784）王武俊が桑林に伏兵を置き朱滔を大敗させた戦い。北直|順德府、經城縣西南。位置は低確度。"
+    },
+    "cd4a4ab80": {
+      "name": "梁田陂",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "liangtianbei",
+      "note": "唐中和2年（882）李克用ら諸道兵が梁田陂で黄巣将尚讓ら15万を大敗させた戦い。state Noneを陝西|西安府（同州蒲城縣西30里）に補正。"
+    },
+    "c9ad74115": {
+      "name": "馬家口",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "majiakou",
+      "note": "後晋天福9年（944）契丹が馬家口から濟河し李守貞に敗れた戦い。五代唐同光初（923頃）郭崇韜の渡河築城記事も併記。state Noneを山東|兗州府（鄆州西北）に補正。主年944年。"
+    },
+    "c1a0fcbca": {
+      "name": "楊村",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "yangcun",
+      "note": "後唐同光初（923）王彥章が楊村で舟を具し德勝を攻めた戦い。後梁貞明5年（919）王瓚の楊村浮橋記事も併記。北直|大名府（澶州西南15里）。"
+    },
+    "c587404b2": {
+      "name": "尤溪",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "youxi",
+      "note": "五代晋天福中（936–942）閩主曦が尤口に兵を屯し建州を襲おうとして敗れた戦い。原文の年代は幅があるため主年を940年とした。福建|延平府尤溪縣北70里。"
+    },
+    "cf1f48da9": {
+      "name": "赤嶺",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "chiling",
+      "note": "後晋開運2年（945）南唐が赤嶺に屯し王延政を破った戦い。福建|建寧府崇安縣南（或曰赤石廢驛）。位置は低確度。"
+    },
+    "cc36b5c35": {
+      "name": "侯趙川",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "houzhaochuan",
+      "note": "宋建炎元年（1127）嶽飛が新鄉を復し侯趙川で金を破った戦い。河南|衛輝府輝縣西北30里・湯陰縣界。"
+    },
+    "c3088678d": {
+      "name": "小商橋",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "xiaoshangqiao",
+      "note": "宋紹興10年（1140）岳飛が郾城で金を大敗、楊再興が小商橋で兀術を敗走させた戦い。河南|開封府臨潁縣南。"
+    },
+    "cc016853f": {
+      "name": "五馬山",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "wumashan",
+      "note": "宋宝祐元年（1253）彭義彬が蒙古と內黃の五馬山で戦い兵潰・戦死。北直|大名府內黃縣西。宝祐はsym_songyuan期。"
+    },
+    "cdc48c88d": {
+      "name": "零丁洋",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "lingdingyang",
+      "note": "宋末文天祥が元に敗れ捕らえられ零丁洋を経た記事。state 廣東|肇慶府を原文の香山縣条により廣東|廣州府に補正。主年を1279年とした。"
+    },
+    "cfd08dd91": {
+      "name": "空坑",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "kongkeng",
+      "note": "宋景炎2年（1277）文天祥が方石嶺で敗れ空坑で兵尽き、妻子・幕僚を捕らえられた戦い。江西|贛州府興國縣境。位置は低確度。"
+    },
+    "c6c2c6437": {
+      "name": "巖頭寨",
+      "status": "approved",
+      "batch": "batch08",
+      "linked_site_id": "yantouzhai",
+      "note": "原文は「萬曆末、魯欽が巖頭寨を克し織金堡で敗績」と記す。通説は天啓4年（1624）7月魯欽・劉超が巖頭寨を克ち、天啓5年正月織金方面で敗死。主年を1624年に補正し注記。四川|遵義府西南100里。位置低確度。"
     }
   }
 }
