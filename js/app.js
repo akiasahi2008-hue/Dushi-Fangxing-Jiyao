@@ -3042,7 +3042,7 @@
     }
   }
 
-  /* ---------- Search (府州・直隸州・屬州・屬縣・衛所・羈縻) ---------- */
+  /* ---------- Search (府州・直隸州・屬州・屬縣・衛所・羈縻・史跡) ---------- */
   function buildIndex() {
     const idx = [];
     RG.provinces.forEach((p, pi) => {
@@ -3063,6 +3063,20 @@
         });
       });
     });
+    // 形勢・戦史レイヤーの史跡（古戦場・関隘・城塞・渡河点）も検索対象に含める。
+    // クリック時は activateStrategySite() でレイヤーON・該当時代へ切替・地点カード表示を行う。
+    if (SG && Array.isArray(SG.sites)) {
+      SG.sites.forEach((site) => {
+        const kindLbl = (SG_KIND[site.kind] && SG_KIND[site.kind].label) || '史跡';
+        const stateTxt = site.state ? site.state.replace('|', '・') : '';
+        const volTxt = (site.source && site.source.vol) ? `卷${site.source.vol}` : '';
+        const sub = ['史跡・' + (site.local ? '局地戦 ' : '') + kindLbl]
+          .concat(stateTxt ? [stateTxt] : [])
+          .concat(volTxt ? [volTxt] : [])
+          .join('・');
+        idx.push({ name: site.name, type: '史跡', siteId: site.id, sub });
+      });
+    }
     return idx;
   }
 
@@ -3072,7 +3086,12 @@
       .replace(/臨/g, '临').replace(/寧/g, '宁').replace(/開/g, '开').replace(/順/g, '顺')
       .replace(/慶/g, '庆').replace(/鳳/g, '凤').replace(/陽/g, '阳').replace(/懷/g, '怀')
       .replace(/澤/g, '泽').replace(/遼/g, '辽').replace(/兗/g, '兖').replace(/黃/g, '黄')
-      .replace(/萬/g, '万').replace(/眞/g, '真').replace(/鎭/g, '镇').replace(/衞/g, '卫');
+      .replace(/萬/g, '万').replace(/眞/g, '真').replace(/鎭/g, '镇').replace(/衞/g, '卫')
+      // 史跡名（關隘・城塞など）で使う字の異体・簡体差を吸収
+      .replace(/關/g, '关').replace(/関/g, '关').replace(/門/g, '门').replace(/劍/g, '剑')
+      .replace(/嶺/g, '岭').replace(/陰/g, '阴').replace(/陘/g, '陉').replace(/渦/g, '涡')
+      .replace(/軹/g, '轵').replace(/濟/g, '济').replace(/鄴/g, '邺').replace(/鄧/g, '邓')
+      .replace(/歷/g, '历').replace(/頭/g, '头').replace(/陝/g, '陕').replace(/鄭/g, '郑');
   }
 
   function setupSearch() {
@@ -3095,11 +3114,15 @@
       }
       hits.forEach((e) => {
         const li = document.createElement('li');
-        const sub = `${e.type}・${RG.provinces[e.pi].name}` +
-          (e.vol ? `・${e.vol}` : e.parent ? `・${e.parent}` : '');
+        const sub = e.siteId
+          ? e.sub
+          : `${e.type}・${RG.provinces[e.pi].name}` +
+            (e.vol ? `・${e.vol}` : e.parent ? `・${e.parent}` : '');
         li.innerHTML = `<span>${esc(e.name)}</span><span class="sres-sub">${esc(sub)}</span>`;
         li.addEventListener('click', () => {
-          if (e.fi == null) {
+          if (e.siteId) {
+            activateStrategySite(e.siteId);
+          } else if (e.fi == null) {
             setProvince(e.pi);
           } else {
             if (!isAllProv() && state.activeProv !== e.pi) setProvince(e.pi);
