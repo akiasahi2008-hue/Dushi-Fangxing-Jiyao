@@ -332,7 +332,8 @@ def extract_xingshi_with_brief(raw, ds):
 # ---------------------------------------------------------------------------
 # 2. キュレーション・データ（時代・古戦場・関隘・戦役ルート）
 # ---------------------------------------------------------------------------
-from strategy_gist import XINGSHI_GIST, XINGSHI_YAKU  # noqa: E402
+from strategy_gist import XINGSHI_GIST  # noqa: E402
+from strategy_yaku import XINGSHI_YAKU  # noqa: E402
 from strategy_curation import ERAS, SITES, CAMPAIGNS  # noqa: E402
 
 
@@ -345,7 +346,7 @@ def build():
     for key, gist in XINGSHI_GIST.items():
         if key in xingshi:
             xingshi[key]["gist"] = gist
-    # 現代語訳（参考）を付与（任意の府州。未設定の府州は gist のみ）
+    # 現代語訳（参考）を付与（全抽出府州）
     for key, yaku in XINGSHI_YAKU.items():
         if key in xingshi:
             xingshi[key]["yaku"] = yaku
@@ -414,7 +415,7 @@ def build():
             "note": (
                 "形勢論は Wikisource『讀史方輿紀要』原文から各府州の該当段落を自動抽出したもの"
                 "（OpenCC s2t による字体正規化・Wikitext 除去済み、要約・補完なし。"
-                "日本語要約 gist は全抽出府州に人手で付与した参考要約、現代語訳 yaku は一部の府州に付与した参考訳であり、原典の代替ではない）。"
+                "日本語要約 gist と現代語訳 yaku は全抽出府州に人手で付与した参考要約・参考訳であり、原典の代替ではない）。"
                 "古戦場・関隘・戦役ルート・時代区分は scripts/strategy_curation.py に人手キュレーションした参考データであり、"
                 "座標は現代比定地の概略、原文の記述・学術的比定を保証するものではない。"
             ),

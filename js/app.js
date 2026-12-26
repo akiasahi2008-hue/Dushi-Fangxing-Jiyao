@@ -2452,7 +2452,7 @@
       const origId = 'sg-orig-' + (++sgOrigUid);
       const tools = document.createElement('div');
       tools.className = 'sg-orig-tools';
-      const toggleLabel = `▸ 漢文原文を読む（${briefTxt.length.toLocaleString()}字）`;
+      const toggleLabel = `▸ 漢文原文を読む（${fullTxt.length.toLocaleString()}字）`;
       tools.innerHTML =
         (hasYaku
           ? `<button type="button" class="sg-orig-link" data-sg-toggle-orig="1" aria-expanded="false" aria-controls="${origId}" data-label-closed="${esc(toggleLabel)}">${esc(toggleLabel)}</button>`
