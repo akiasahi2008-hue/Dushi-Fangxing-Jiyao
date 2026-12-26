@@ -1089,10 +1089,8 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sg-route.is-anim { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
-  .sg-route.is-campaign.is-retreat.is-drawing { stroke-dasharray: 2.8 2.2; }
-  .sg-arrow, .sg-step-badge { animation: none; opacity: 1; }
-  .sg-route-flow { display: none; }
+  /* 戦役ルートの再生はユーザーが選択・再生ボタンで明示的に開始するため、
+     ここでは無効化せず、自動的なフェード・注意喚起のみ抑える */
   .sg-brief.is-enter { animation: none; }
   .sg-layer-block.is-attn { animation: none; outline: 2px solid rgba(181, 69, 47, 0.45); outline-offset: 2px; }
 }

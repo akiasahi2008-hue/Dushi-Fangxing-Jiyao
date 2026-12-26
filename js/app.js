@@ -2079,7 +2079,9 @@
     grpSgRoutes.innerHTML = '';
     const P = state.proj;
     const camp = sgCampaignById(state.strategy.campaignId);
-    const doAnim = Boolean(animate) && !SG_REDUCED_MOTION;
+    // 戦役ルートの描画は選択・再生ボタンによる明示操作時のみ行うため、
+    // 動きを抑える設定（prefers-reduced-motion）でも再生ボタンではアニメーションする
+    const doAnim = Boolean(animate);
 
     if (camp) {
       // 選択された戦役：進軍・防衛・迂回・退却の各ルートを順に描画する
