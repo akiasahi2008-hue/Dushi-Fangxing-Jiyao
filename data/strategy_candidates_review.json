@@ -70,6 +70,33 @@
           "leishuipu"
         ],
         "note": "スコア上位から時代・地域を補う10件。廣西（都狼山）・雲南（壘水舖）・貴州（白杵營）・陝西行都司（洪池嶺）の初出地域と明代後期（sym_wanming）の局地戦を補う。界橋は原文の初平三年（192）と通説の191年が異なり、長寧山・都狼山・白杵營・壘水舖は位置比定が不確実なため confidence 低。"
+      },
+      {
+        "batch": "batch05",
+        "date": "2026-12-26",
+        "site_ids": [
+          "dongfucheng",
+          "jitoushan",
+          "pengchengzhou",
+          "ruoyeshan",
+          "jinmashan",
+          "huangniubao",
+          "jinjiang",
+          "geling",
+          "jijin",
+          "heilongtan",
+          "xiaogushan",
+          "mengshan",
+          "jiumencheng",
+          "beiyan",
+          "fangshiling",
+          "yanqiao",
+          "langu",
+          "dongzhangcheng",
+          "shaqiao",
+          "tazhongshu"
+        ],
+        "note": "スコア上位から時代・地域を補う20件。春秋（棘津）・楚漢（東張城）・三国（雁橋・沓中戍）・東晋（藍谷・沙橋）・南北朝（東府城・頭山・彭城洲・若耶山）・安史の乱（九門城・北崦）・五代（蒙山）・宋金（葛嶺・黑龍潭・黃牛堡）・宋元（方石嶺）・元明（小孤山・禁江・金馬山）の各時代と、江西・浙江・山西・雲南・南直・北直・河南・湖廣・四川・陝西の地域を補う。金馬山は原文の至正末を明氏実録の天統二年（1363）とし、元史順帝紀の至正二十二年（1362）と年次が異なるため注記。黃牛堡・禁江・北崦・方石嶺・藍谷・沙橋・沓中戍・棘津・黑龍潭は位置比定が不確実なため confidence 低。"
       }
     ]
   },
@@ -113,6 +140,26 @@
     "c6d15f4b6": {"name": "長寧山", "status": "approved", "batch": "batch04", "linked_site_id": "changningshan", "note": "寶祐六年（1258）蒙古が劍州から長寧山を圍み宋兵を破り、鵝頂堡を降す。保寧府昭化県西南九十里。現在の蒼溪・劍閣交界とされるが原文の里程と合わず位置確度は低。"},
     "c07f651a1": {"name": "白杵營", "status": "approved", "batch": "batch04", "linked_site_id": "baichuying", "note": "天啓二年（1622）安邦彥の亂で洪邊土司宋萬化が龍里を據り、救援の別將楊愈懋・郭象儀らが江門白杵營で戰死。貴陽府龍里衛東南。位置確度は低。"},
     "c8b2050c5": {"name": "都狼山", "status": "approved", "batch": "batch04", "linked_site_id": "dulangshan", "note": "唐末、黄巢に呼応した溪峒蠻が桂州へ迫り、守將于向が都狼山で連勝するも洛陽坡で敗死し桂管陥落。桂林府永寧州北六十里（今の永福県百寿鎮北）。位置確度は低。"},
-    "ccbbbe761": {"name": "壘水舖", "status": "approved", "batch": "batch04", "linked_site_id": "leishuipu", "note": "天啓二年（1622）安邦彥の亂で普安・安南を救援する雲南官軍が、賊將羅應奎の偽降に誘われ壘水舖で伏兵に遭い全滅（李天常戦死）。曲靖府霑益州南二百里。明史紀事本末は疊水鋪に作る。位置確度は低。"}
+    "ccbbbe761": {"name": "壘水舖", "status": "approved", "batch": "batch04", "linked_site_id": "leishuipu", "note": "天啓二年（1622）安邦彥の亂で普安・安南を救援する雲南官軍が、賊將羅應奎の偽降に誘われ壘水舖で伏兵に遭い全滅（李天常戦死）。曲靖府霑益州南二百里。明史紀事本末は疊水鋪に作る。位置確度は低。"},
+    "c1fed823e": {"name": "東府城", "status": "approved", "batch": "batch05", "linked_site_id": "dongfucheng", "note": "太清二年（548）侯景が東府を陥れ蕭推を殺し、三年（549）蕭會理らが東府城北で敗れ台城陥落。承聖初（552）には侯子鑑が東府に拠る。建康皇城西安門外・青溪橋東、南直應天府上元県。"},
+    "ca01d3e04": {"name": "頭山", "status": "approved", "batch": "batch05", "linked_site_id": "jitoushan", "note": "隋開皇二年（582）突厥入寇し韓増寿が雞頭山（笄頭山・牽屯山）で破る。後漢建武七年の雞頭道、晋咸和七年の石生、北魏永安三年の万俟道洛も同山。平涼府西四十里、崆峒山西。"},
+    "c35c071bc": {"name": "彭城洲", "status": "approved", "batch": "batch05", "linked_site_id": "pengchengzhou", "note": "元嘉三年（426）謝晦の乱で孔延秀が彭城洲の蕭欣を破り洲口柵を攻破、到彥之は隱磯へ退保。岳州府城東北の長江中洲。"},
+    "c7a30022f": {"name": "若耶山", "status": "approved", "batch": "batch05", "linked_site_id": "ruoyeshan", "note": "梁大寶初、張彪が若耶で起兵し侯景を討つ。紹泰初（555）陳蒨・章昭達が會稽を襲い、若耶へ敗走した張彪を追斬。紹興府東南四十五里、若耶渓上流。"},
+    "cfc3973a7": {"name": "金馬山", "status": "approved", "batch": "batch05", "linked_site_id": "jinmashan", "note": "至正末、明玉珍の将万勝が雲南を攻め梁王孛羅が金馬山へ走る。明氏実録は天統二年（1363）、元史順帝紀は至正二十二年（1362）に明玉珍が金馬山へ屯したとする。雲南府東二十五里、碧雞山と滇池を挟んで相対。"},
+    "cee665bc2": {"name": "黃牛堡", "status": "approved", "batch": "batch05", "linked_site_id": "huangniubao", "note": "嘉定十二年（1219）吳政が黃牛堡で金軍と戦い戦死、金軍は武休関へ。紹興三十一年（1161）にも吳玠が援けて金軍を退ける。漢中府鳳県西北百五十里、大散関西南。位置確度は低。"},
+    "c04f05da2": {"name": "禁江", "status": "approved", "batch": "batch05", "linked_site_id": "jinjiang", "note": "至正二十三年（1363）鄱陽湖の戦いで陳友諒が涇江へ遁走し、涇江口の伏兵に邀撃され戦死。九江府湖口県東北九十里、涇江・涇港とも。位置確度は低。"},
+    "c6710202f": {"name": "葛嶺", "status": "approved", "batch": "batch05", "linked_site_id": "geling", "note": "建炎二年（1128）金人が臨安を陥れ、尉曹将金勝らが葛嶺で竹と泥の罠により金騎兵を大破。杭州府城西北、宝石山西。"},
+    "c17f518ab": {"name": "棘津", "status": "approved", "batch": "batch05", "linked_site_id": "jijin", "note": "春秋昭公十七年（前525）晋の荀吳が棘津から渡河し陸渾を滅ぼす。僖公二十八年、晋の南河濟もこの津。永嘉六年（312）石勒が棘津から渡河し向冰を破る。衛輝府汲県北の黄河旧津。位置確度は低。"},
+    "c79059cc3": {"name": "黑龍潭", "status": "approved", "batch": "batch05", "linked_site_id": "heilongtan", "note": "建炎二年（1128）嶽飛が胙城で金人を大破し、黑龍潭でも再び大敗させる。衛輝府城西の旧黄河決壊跡。位置確度は低。"},
+    "c6f2775ae": {"name": "小孤山", "status": "approved", "batch": "batch05", "linked_site_id": "xiaogushan", "note": "至正十二年（1352）星吉が江州を復し王惟恭を小孤山に柵るも賊に敗れ戦死。餘闕・胡伯顏の安慶防衛、至正十八年（1358）陳友諒の安慶攻めも。九江府彭澤県北十里の江中孤峰。"},
+    "c66379ce5": {"name": "蒙山", "status": "approved", "batch": "batch05", "linked_site_id": "mengshan", "note": "後唐清泰三年（936）契丹が太原を救援し張敬達を汾曲で破る。唐天復二年（902）李嗣昭らが西山に依ったのもここ。太原県西北五里、晋陽の西山。"},
+    "ccf595163": {"name": "九門城", "status": "approved", "batch": "batch05", "linked_site_id": "jiumencheng", "note": "天寶十四載（755）安祿山が常山を陥し九門も賊守。至德元載（756）郭子儀・李光弼が九門城南で史思明を大敗し九門を回復。真定府藁城県西北二十五里。"},
+    "ca90b56c2": {"name": "北崦", "status": "approved", "batch": "batch05", "linked_site_id": "beiyan", "note": "至德二載（757）王師が曲沃で賊を追い、回紇が南山に伏兵し北崦に控えて新店で大敗させる。河南府陝州西。位置確度は低。"},
+    "c86ed0224": {"name": "方石嶺", "status": "approved", "batch": "batch05", "linked_site_id": "fangshiling", "note": "景炎二年（1277）文天祥が永豐から興國へ帰る途次、李恆に追及され方石嶺で敗績。統制鞏信は短兵接戦し戦死。吉安府南百里。位置確度は低。"},
+    "cbe791ad2": {"name": "雁橋", "status": "approved", "batch": "batch05", "linked_site_id": "yanqiao", "note": "建安十八年（213）劉璋の将張任が雁橋で劉備軍に敗れ戦死。後唐同光四年（926）李紹琛も金雁橋で任圜に敗れ捕わる。成都府漢州州治北一里の金雁橋。"},
+    "c1e86680a": {"name": "藍谷", "status": "approved", "batch": "batch05", "linked_site_id": "langu", "note": "永嘉六年（312）劉曜が蒙山から遁帰し拓跋猗盧に藍谷で大敗。建興初（313）劉琨が進拠。太原県西南、蒙山南西。位置確度は低。"},
+    "cd539ced0": {"name": "東張城", "status": "approved", "batch": "batch05", "linked_site_id": "dongzhangcheng", "note": "漢二年（前205）曹參が魏将孫軍を東張で大破。平陽府虞郷県西、張楊故城。"},
+    "c2f151d3c": {"name": "沙橋", "status": "approved", "batch": "batch05", "linked_site_id": "shaqiao", "note": "義熙元年（405）桓振が鄖城から江陵を襲破し、劉懷肅が沙橋で迎撃し桓振を斬り江陵を回復。宋元嘉年にも劉粹が沙橋で周超に敗れる。荊州府北。位置確度は低。"},
+    "c1bc64bd0": {"name": "沓中戍", "status": "approved", "batch": "batch05", "linked_site_id": "tazhongshu", "note": "景耀六年（263）司馬昭の蜀伐ちで鄧艾が王頎を遣わし沓中で姜維を攻む。景耀五年（262）姜維は侯和の敗後ここへ退いた。洮州衛西南。位置確度は低。"}
   }
 }
