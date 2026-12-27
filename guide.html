@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>はじめに・使い方ガイド｜讀史方輿紀要 明代天下輿図GIS</title>
+  <meta name="description" content="『讀史方輿紀要』明代天下輿図GISの初心者向け使い方ガイド。何ができるサイトなのか、地図の操作方法、画面の見方、出典レイヤーの違い、形勢・戦史レイヤーの使い方、見どころ、データの注意点をわかりやすく解説します。" />
+  <meta name="theme-color" content="#f3eee4" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/guide.css?v=20261228a" />
+</head>
+<body>
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <a class="guide-brand" href="index.html" aria-label="明代天下輿図を開く">
+        <span class="seal-mark">方輿紀要</span>
+        <span class="brand-text">
+          <span class="brand-title">明代天下輿図</span>
+          <span class="brand-sub">使い方ガイド</span>
+        </span>
+      </a>
+      <nav class="guide-nav" aria-label="ページ内目次">
+        <a href="#quickstart">まず使う</a>
+        <a href="#screen">画面の見方</a>
+        <a href="#layers">レイヤー</a>
+        <a href="#strategy">戦史レイヤー</a>
+        <a href="#highlights">見どころ</a>
+        <a href="#notes">注意点</a>
+      </nav>
+      <a class="open-map-btn" href="index.html">地図を開く <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-badge">はじめての方へ</span>
+        <h1>顧祖禹が見た明代の天下を、<br class="sp-br" />現代の地図でたどる。</h1>
+        <p class="hero-lead">
+          『讀史方輿紀要』明代天下輿図GISは、明末清初の学者・顧祖禹が著した歴史地理書『讀史方輿紀要』を、インタラクティブな地図として読むためのサイトです。明代十五部の府州・屬州・屬縣・衛所・羈縻土司を、四至八到や京師里程、顧祖禹の形勢論、そして古戦場・戦役ルートとあわせて読めます。むずかしい漢文の知識は不要。気になる地名や史跡をクリックするだけで、原典の記述と現代の地図がつながります。
+        </p>
+        <div class="hero-actions">
+          <a class="open-map-btn large" href="index.html">地図を開いてみる <span aria-hidden="true">→</span></a>
+          <a class="ghost-btn" href="#quickstart">まずは使い方を見る</a>
+        </div>
+        <div class="hero-stats" aria-label="収録データ">
+          <div class="hero-stat"><strong>15</strong><span>部（両京十三省）</span></div>
+          <div class="hero-stat"><strong>213</strong><span>府州・鎮衛</span></div>
+          <div class="hero-stat"><strong>1,171</strong><span>屬縣</span></div>
+          <div class="hero-stat"><strong>914</strong><span>史跡</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <svg viewBox="0 0 560 390" role="img" aria-label="明代十五部の比定地図と、史跡・戦役ルートを重ねたイメージ">
+          <defs>
+            <linearGradient id="g-terrain" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f2eadb" />
+              <stop offset="0.55" stop-color="#e2e6db" />
+              <stop offset="1" stop-color="#cfdcda" />
+            </linearGradient>
+            <pattern id="g-grid" width="35" height="35" patternUnits="userSpaceOnUse">
+              <path d="M 35 0 L 0 0 0 35" fill="none" stroke="rgba(43,38,34,0.085)" stroke-width="1" />
+            </pattern>
+            <filter id="g-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#2b2622" flood-opacity="0.18" />
+            </filter>
+          </defs>
+          <rect x="0" y="0" width="560" height="390" rx="26" fill="url(#g-terrain)" />
+          <rect x="0" y="0" width="560" height="390" rx="26" fill="url(#g-grid)" />
+
+          <!-- 陸地（明代十五部のイメージ） -->
+          <path d="M 44 96 C 78 44, 170 32, 262 40 C 344 48, 426 44, 478 86 C 520 120, 536 186, 510 250 C 486 308, 422 350, 346 355 C 274 360, 196 350, 134 318 C 78 288, 46 230, 42 170 Z" fill="#efe8da" stroke="#c7bba6" stroke-width="2" />
+          <path d="M 56 188 C 96 170, 118 208, 168 196 S 252 176, 286 210 S 322 284, 276 318 C 214 344, 128 318, 88 280 C 58 250, 40 220, 56 188 Z" fill="rgba(197,176,137,0.20)" />
+          <path d="M 352 216 C 392 200, 438 230, 462 270 C 444 312, 398 340, 352 342 C 326 318, 324 256, 352 216 Z" fill="rgba(150,170,140,0.16)" />
+
+          <!-- 省界のイメージ -->
+          <g fill="none" stroke="rgba(43,38,34,0.16)" stroke-width="1.1">
+            <path d="M 322 48 C 318 92, 330 126, 322 168 S 310 230, 320 268" />
+            <path d="M 392 52 C 386 96, 398 132, 390 172 S 384 226, 396 262" />
+            <path d="M 452 70 C 444 110, 452 146, 446 184 S 450 236, 430 270" />
+            <path d="M 232 50 C 224 96, 236 130, 228 170 S 222 232, 236 286" />
+            <path d="M 140 70 C 152 112, 144 152, 158 190 S 172 252, 166 300" />
+            <path d="M 180 164 C 238 154, 300 166, 360 156 S 446 142, 508 154" />
+            <path d="M 132 232 C 196 222, 262 238, 330 226 S 438 218, 496 230" />
+            <path d="M 286 270 C 328 278, 374 274, 414 282 S 470 292, 492 276" />
+          </g>
+
+          <!-- 山川（明代水系のイメージ） -->
+          <path d="M 88 150 C 124 130, 150 94, 194 98 C 226 102, 222 136, 256 140 C 298 146, 318 122, 358 128 C 398 134, 428 148, 476 130 C 498 122, 512 126, 534 120" fill="none" stroke="#fffaf0" stroke-width="12" stroke-linecap="round" opacity="0.8" />
+          <path d="M 88 150 C 124 130, 150 94, 194 98 C 226 102, 222 136, 256 140 C 298 146, 318 122, 358 128 C 398 134, 428 148, 476 130 C 498 122, 512 126, 534 120" fill="none" stroke="#2f7598" stroke-width="4.2" stroke-linecap="round" />
+          <path d="M 94 270 C 132 252, 166 274, 206 268 C 244 262, 262 242, 300 248 C 338 254, 360 280, 398 274 C 436 268, 452 242, 498 248 C 514 250, 526 248, 540 242" fill="none" stroke="#fffaf0" stroke-width="13" stroke-linecap="round" opacity="0.8" />
+          <path d="M 94 270 C 132 252, 166 274, 206 268 C 244 262, 262 242, 300 248 C 338 254, 360 280, 398 274 C 436 268, 452 242, 498 248 C 514 250, 526 248, 540 242" fill="none" stroke="#3d8a86" stroke-width="4.6" stroke-linecap="round" />
+
+          <!-- 地名（抜粋） -->
+          <g fill="#5d554c" font-size="11" font-weight="600" font-family="'Noto Serif JP', 'Noto Serif SC', serif">
+            <text x="392" y="100">北直</text>
+            <text x="430" y="148">山東</text>
+            <text x="342" y="156">山西</text>
+            <text x="346" y="198">河南</text>
+            <text x="262" y="184">陝西</text>
+            <text x="436" y="204">南直</text>
+            <text x="300" y="234">湖廣</text>
+            <text x="182" y="220">四川</text>
+            <text x="456" y="232">浙江</text>
+            <text x="386" y="232">江西</text>
+            <text x="440" y="276">福建</text>
+            <text x="388" y="314">廣東</text>
+            <text x="310" y="306">廣西</text>
+            <text x="186" y="304">雲南</text>
+            <text x="252" y="270">貴州</text>
+          </g>
+
+          <!-- 戦役ルート（赤い破線＋矢印） -->
+          <path d="M 330 200 C 350 208, 362 232, 394 268" fill="none" stroke="#fffaf0" stroke-width="7" stroke-linecap="round" opacity="0.7" />
+          <path d="M 330 200 C 350 208, 362 232, 394 268" fill="none" stroke="#b5452f" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 6" />
+          <path d="M 394 268 l -9.5 -3.2 l 3.1 4.8 l -1.8 5.4 Z" fill="#b5452f" />
+
+          <!-- 史跡マーカー：関隘・城塞・渡河点 -->
+          <g>
+            <circle cx="474" cy="104" r="7.5" fill="#fbf8f1" stroke="#2e5f85" stroke-width="2.2" />
+            <path d="M 469.5 106.5 v -4.2 l 4.5 -2.4 l 4.5 2.4 v 4.2 M 471.7 106.5 v -3.2 M 476.3 106.5 v -3.2" fill="none" stroke="#2e5f85" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <circle cx="402" cy="112" r="7.5" fill="#fbf8f1" stroke="#8a5a32" stroke-width="2.2" />
+            <path d="M 398.2 115.2 v -4.6 h 1.7 v 1.3 h 1.2 v -1.3 h 1.8 v 1.3 h 1.2 v -1.3 h 1.7 v 4.6 Z" fill="#8a5a32" />
+
+            <circle cx="224" cy="224" r="7.5" fill="#fbf8f1" stroke="#8a5a32" stroke-width="2.2" />
+            <path d="M 220.2 227.2 v -4.6 h 1.7 v 1.3 h 1.2 v -1.3 h 1.8 v 1.3 h 1.2 v -1.3 h 1.7 v 4.6 Z" fill="#8a5a32" />
+
+            <circle cx="318" cy="190" r="7.5" fill="#fbf8f1" stroke="#2e5f85" stroke-width="2.2" />
+            <path d="M 313.8 192.4 v -3.6 l 4.2 -2.2 l 4.2 2.2 v 3.6 M 315.8 192.4 v -2.8 M 320.2 192.4 v -2.8" fill="none" stroke="#2e5f85" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <circle cx="438" cy="250" r="7.5" fill="#fbf8f1" stroke="#3d8a86" stroke-width="2.2" />
+            <path d="M 433.8 249.8 q 2.1 -2 4.2 0 t 4.2 0 M 433.8 253.2 q 2.1 -2 4.2 0 t 4.2 0" fill="none" stroke="#3d8a86" stroke-width="1.3" stroke-linecap="round" />
+          </g>
+
+          <!-- 選択中の史跡（赤壁）：点滅リング＋波紋＋跳ねる矢印 -->
+          <g>
+            <circle cx="398" cy="274" r="17" fill="none" stroke="#e03a1e" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.55" />
+            <circle cx="398" cy="274" r="23" fill="none" stroke="#e03a1e" stroke-width="1.2" opacity="0.28" />
+            <path d="M 398 254 L 405.5 243 L 400.7 243 L 400.7 234 L 395.3 234 L 395.3 243 L 390.5 243 Z" fill="#e03a1e" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill" />
+            <circle cx="398" cy="274" r="9" fill="#fbf8f1" stroke="#b5452f" stroke-width="2.5" />
+            <path d="M 394.2 278 L 401.8 270.4 M 401.8 278 L 394.2 270.4 M 393.9 274.8 L 396.9 277.8 M 402.1 274.8 L 399.1 277.8" fill="none" stroke="#b5452f" stroke-width="1.6" stroke-linecap="round" />
+            <text x="414" y="270" fill="#8a2e20" font-size="13" font-weight="700" font-family="'Noto Serif JP', 'Noto Serif SC', serif">赤壁</text>
+          </g>
+
+          <!-- ミニ解説カード -->
+          <g transform="translate(368, 20)">
+            <rect width="170" height="70" rx="12" fill="rgba(255,253,248,0.93)" stroke="rgba(43,38,34,0.14)" />
+            <text x="12" y="19" fill="#b5452f" font-size="8.5" font-weight="700" letter-spacing="1.2" font-family="'Noto Sans JP', sans-serif">形勢・戦史レイヤー</text>
+            <text x="12" y="35" fill="#2b2622" font-size="11.5" font-weight="700" font-family="'Noto Serif JP', serif">史跡 914件 ／ 戦役 16件</text>
+            <circle cx="17" cy="49" r="3.5" fill="#b5452f" />
+            <circle cx="29" cy="49" r="3.5" fill="#2e5f85" />
+            <circle cx="41" cy="49" r="3.5" fill="#8a5a32" />
+            <circle cx="53" cy="49" r="3.5" fill="#2e7f7b" />
+            <rect x="66" y="46" width="88" height="5" rx="2.5" fill="rgba(43,38,34,0.16)" />
+            <rect x="12" y="58" width="118" height="5" rx="2.5" fill="rgba(181,69,47,0.25)" />
+          </g>
+        </svg>
+        <div class="hero-float-card" aria-hidden="true">
+          <div class="float-kicker">選択中の史跡を強調</div>
+          <div class="float-title">赤壁（赤壁の戦い・208年）</div>
+          <div class="float-text">跳ねる赤い矢印、点滅リング、レーダー状の波紋で、多数のマーカーの中でも一目で特定できます。</div>
+          <div class="float-tags"><span>三国</span><span>子区分：後漢末</span><span>⚔ 戦役16件</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <section id="quickstart" class="section">
+        <div class="section-head">
+          <span class="eyebrow">3分でわかる</span>
+          <h2>まずは、この4つだけ覚えれば大丈夫</h2>
+          <p>むずかしい操作はありません。地図を動かして、探して、気になる場所をクリックする。それだけで『讀史方輿紀要』の天下に入れます。</p>
+        </div>
+
+        <div class="step-grid">
+          <article class="step-card">
+            <span class="step-num">1</span>
+            <h3>地図を動かす</h3>
+            <p>地図をドラッグすると移動、ホイールや右下の「＋」「－」で拡大縮小できます。見失ったときは「全体表示」で全国に戻ります。下段ドックの「全国」と十五部のタブで、部ごとに切り替えられます。</p>
+            <div class="step-hint">ドラッグ ／ ホイール ／ ＋ － ／ 全体表示 ／ 下段ドック</div>
+          </article>
+          <article class="step-card">
+            <span class="step-num">2</span>
+            <h3>地名や史跡を探す</h3>
+            <p>ヘッダー中央の検索ボックスに、府州・州・縣・衛所・史跡名を入力します。日本語の新字体や簡体字・異体字の一部も吸収して検索できます。</p>
+            <div class="step-hint">例：武関・武关 → 武關 ／ 眞定 → 真定 ／ 真定・開封・赤壁</div>
+          </article>
+          <article class="step-card">
+            <span class="step-num">3</span>
+            <h3>府州や史跡をクリックして読む</h3>
+            <p>地図上の府州・史跡アイコン、右パネルの一覧、検索結果をクリックするとカードが開きます。府州カードは「形勢・戦史」と「考証（四至・管轄・原文）」の2つのタブで読めます。史跡カードはドラッグで移動でき、選択中のマーカーは赤い矢印と点滅リングで強調されます。</p>
+            <div class="step-hint">「右欄へ」でサイドバー固定 ／ 史跡カードはドラッグ移動 ／ 検索結果から時代も自動切替</div>
+          </article>
+          <article class="step-card">
+            <span class="step-num">4</span>
+            <h3>見せ方を切り替える</h3>
+            <p>「出典レイヤー」パネルで、地形・現代省界・明代水系・明代両京十三省 概略境界・四至ベクトル・屬県ポイント・形勢・戦史レイヤーなどをON/OFFできます。左上の「⚔ 戦役 16件」からも戦史レイヤーを開けます。</p>
+            <div class="step-hint">出典レイヤー ／ 文字サイズ A- A+ ／ ⚔ 戦役 16件</div>
+          </article>
+        </div>
+
+        <div class="callout">
+          <span class="callout-mark">💡</span>
+          <p><strong>迷ったら：</strong>地図画面のヘッダーにある「はじめに」ボタンから、いつでもこのガイドに戻れます。「出典・検証」には収録データ・検証サマリー・出典レイヤーの説明があります。史書ポータルへは、ヘッダー左の「← 史書ポータル」から移動できます。</p>
+        </div>
+      </section>
+    </div>
+
+    <section id="screen" class="section">
+      <div class="section-head">
+        <span class="eyebrow">画面の見取り図</span>
+        <h2>地図画面は、4つのエリアに分かれています</h2>
+        <p>最初は情報量に驚くかもしれませんが、役割はシンプルです。下の図と一緒に確認してみてください。</p>
+      </div>
+
+      <div class="screen-map-layout">
+        <div class="screen-mock" aria-hidden="true">
+          <div class="sm-header">
+            <span class="sm-brand">方輿紀要</span>
+            <span class="sm-pill sm-search-pill">府州・州・縣・衛所・史跡を検索...</span>
+            <span class="sm-pill">A- 90% A+</span>
+            <span class="sm-pill sm-guide">はじめに</span>
+            <span class="sm-pill">出典・検証</span>
+            <span class="sm-pill">Wikisource ↗</span>
+          </div>
+          <div class="sm-main">
+            <div class="sm-map">
+              <svg viewBox="0 0 520 290" preserveAspectRatio="xMidYMid slice">
+                <rect width="520" height="290" fill="#dfe6dd" />
+                <path d="M 26 68 C 58 26, 144 18, 224 26 C 300 34, 372 30, 420 68 C 458 98, 474 154, 450 208 C 428 256, 370 286, 300 288 C 236 290, 164 280, 108 250 C 60 224, 28 178, 26 124 Z" fill="#efe8da" stroke="#c7bba6" stroke-width="1.8" />
+                <path d="M 30 118 C 76 104, 108 132, 158 120 S 232 92, 280 112 S 330 170, 386 150 S 444 130, 498 142" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linecap="round" opacity="0.8" />
+                <path d="M 30 118 C 76 104, 108 132, 158 120 S 232 92, 280 112 S 330 170, 386 150 S 444 130, 498 142" fill="none" stroke="#2f7598" stroke-width="3.6" stroke-linecap="round" />
+                <path d="M 44 214 C 88 198, 124 222, 168 214 S 242 186, 288 198 S 350 232, 400 218 S 450 196, 500 198" fill="none" stroke="#fffaf0" stroke-width="11" stroke-linecap="round" opacity="0.8" />
+                <path d="M 44 214 C 88 198, 124 222, 168 214 S 242 186, 288 198 S 350 232, 400 218 S 450 196, 500 198" fill="none" stroke="#3d8a86" stroke-width="4" stroke-linecap="round" />
+                <g fill="none" stroke="rgba(43,38,34,0.15)" stroke-width="1">
+                  <path d="M 300 28 C 296 76, 306 116, 300 160 S 294 218, 304 256" />
+                  <path d="M 362 34 C 356 82, 366 122, 360 164 S 356 220, 366 260" />
+                  <path d="M 418 52 C 410 92, 418 130, 414 170 S 416 220, 398 254" />
+                  <path d="M 204 30 C 198 78, 208 116, 200 158 S 194 216, 208 264" />
+                  <path d="M 168 152 C 224 144, 282 154, 338 144 S 416 132, 478 142" />
+                  <path d="M 120 212 C 180 202, 242 218, 304 206 S 402 200, 462 210" />
+                </g>
+                <path d="M 290 132 C 312 142, 326 164, 356 202" fill="none" stroke="#b5452f" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 5" />
+                <path d="M 356 202 l -8.6 -2.8 l 2.8 4.3 l -1.6 4.9 Z" fill="#b5452f" />
+                <circle cx="418" cy="82" r="5.5" fill="#fbf8f1" stroke="#2e5f85" stroke-width="2" />
+                <circle cx="356" cy="84" r="5.5" fill="#fbf8f1" stroke="#8a5a32" stroke-width="2" />
+                <circle cx="184" cy="178" r="5.5" fill="#fbf8f1" stroke="#8a5a32" stroke-width="2" />
+                <circle cx="292" cy="124" r="5.5" fill="#fbf8f1" stroke="#2e5f85" stroke-width="2" />
+                <circle cx="420" cy="214" r="5.5" fill="#fbf8f1" stroke="#3d8a86" stroke-width="2" />
+                <circle cx="356" cy="202" r="9" fill="none" stroke="#e03a1e" stroke-width="1.4" stroke-dasharray="3.2 2.4" />
+                <circle cx="356" cy="202" r="6.5" fill="#fbf8f1" stroke="#b5452f" stroke-width="2" />
+                <path d="M 356 185 L 361.5 177 L 358.2 177 L 358.2 171 L 353.8 171 L 353.8 177 L 350.5 177 Z" fill="#e03a1e" stroke="#fffaf0" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke fill" />
+                <text x="308" y="92" fill="#5d554c" font-size="10" font-weight="600" font-family="'Noto Serif JP', serif">北直</text>
+                <text x="404" y="140" fill="#5d554c" font-size="10" font-weight="600" font-family="'Noto Serif JP', serif">山東</text>
+                <text x="252" y="152" fill="#5d554c" font-size="10" font-weight="600" font-family="'Noto Serif JP', serif">河南</text>
+                <text x="330" y="176" fill="#8a2e20" font-size="11" font-weight="700" font-family="'Noto Serif JP', serif">赤壁</text>
+                <text x="430" y="222" fill="#5d554c" font-size="10" font-weight="600" font-family="'Noto Serif JP', serif">南直</text>
+                <text x="386" y="262" fill="#5d554c" font-size="10" font-weight="600" font-family="'Noto Serif JP', serif">浙江</text>
+                <text x="150" y="246" fill="#5d554c" font-size="10" font-weight="600" font-family="'Noto Serif JP', serif">湖廣</text>
+                <text x="70" y="180" fill="#5d554c" font-size="10" font-weight="600" font-family="'Noto Serif JP', serif">四川</text>
+              </svg>
+              <div class="sm-map-top">
+                <span>方輿紀要十五部</span>
+                <span>213府州・鎮衛</span>
+                <span class="sm-chip-warn">要考証 55</span>
+                <span class="sm-chip-war">⚔ 戦役 16件</span>
+              </div>
+              <span class="sm-map-label">ドラッグで移動・ホイールで拡大縮小</span>
+            </div>
+            <div class="sm-panel">
+              <div class="sm-search">府州・史跡を検索...</div>
+              <div class="sm-panel-banner"><strong>北直</strong><span>11ユニット</span></div>
+              <div class="sm-quick-chips"><span class="is-active">すべて</span><span>形勢論あり</span><span>⚔ 戦史あり</span></div>
+              <div class="sm-panel-title">所屬府州・直隷州・鎮衛一覧</div>
+              <div class="sm-tabs"><span class="is-active">形勢・戦史</span><span>考証（四至・原文）</span></div>
+              <div class="sm-item is-selected">順天府（卷2）</div>
+              <div class="sm-item">保定府</div>
+              <div class="sm-item">真定府</div>
+              <div class="sm-item">河間府</div>
+              <div class="sm-item">永平府</div>
+              <div class="sm-panel-title">形勢・戦史レイヤー</div>
+              <div class="sm-chips"><span>春秋戦国</span><span>楚漢</span><span>三国</span><span>南北朝</span><span>唐・五代</span><span>宋金・元明</span></div>
+            </div>
+          </div>
+          <div class="sm-dock">
+            <span class="sm-dock-btn is-active">全国</span>
+            <span class="sm-dock-btn">北直</span>
+            <span class="sm-dock-btn">南直</span>
+            <span class="sm-dock-btn">山東</span>
+            <span class="sm-dock-btn">山西</span>
+            <span class="sm-dock-btn">河南</span>
+            <span class="sm-dock-btn">陝西</span>
+            <span class="sm-spacer"></span>
+            <span class="sm-dock-nav">‹ 北直 ›</span>
+          </div>
+        </div>
+
+        <ol class="screen-notes">
+          <li>
+            <span class="num">①</span>
+            <div>
+              <strong>ヘッダー（上部）</strong>
+              <p>左に史書ポータルへの戻りとタイトル、中央に検索、右に文字サイズ（A-／スライダー／A+）、はじめに、出典・検証、Wikisourceリンクを配置しています。「出典・検証」では収録データの検証サマリーと出典を確認できます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">②</span>
+            <div>
+              <strong>地図（中央左）</strong>
+              <p>明代の府州・屬県・水系・両京十三省の概略境界、史跡・戦役ルートが表示されます。左上に集計チップと「出典レイヤー」、左下に凡例と操作ガイド、右下に拡大縮小・全体表示と「1明里≈0.576km」の参考換算があります。ドラッグで移動、ホイールや「＋」「－」で拡大縮小できます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">③</span>
+            <div>
+              <strong>右パネル</strong>
+              <p>選択中の部の解説と府州一覧です。全国・各部ビュー上部のクイック絞り込み「すべて／形勢論あり／⚔ 戦史あり」で一覧を絞れます。府州や史跡を選ぶと詳細カードが開き、府州カードは「右欄へ」でこのパネルに固定できます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">④</span>
+            <div>
+              <strong>下段ドック</strong>
+              <p>「全国」と十五部のタブ、前後の部へ移動する「‹」「›」ボタンがあります。部を選ぶとその部へズームし、右パネルが切り替わります。まずは気になる部を選んで、全体を眺めてみるのがおすすめです。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="band">
+      <section id="layers" class="section">
+        <div class="section-head">
+          <span class="eyebrow">レイヤーの見方</span>
+          <h2>2つの「境界」レイヤーの違いを知っておこう</h2>
+          <p>「出典レイヤー」ボタンから、地形・水系・境界・四至・屬県・戦史などの表示を切り替えられます。特に紛らわしい2つの境界レイヤーの性格を押さえておくと、地図を読み違えずに済みます。</p>
+        </div>
+
+        <div class="layer-compare">
+          <article class="layer-card layer-bg">
+            <div class="layer-top">
+              <span class="layer-swatch"></span>
+              <h3>明代両京十三省 概略境界（初期ON）</h3>
+            </div>
+            <p>Wikimedia Commonsのオープンライセンス原図（Furfur作、CC BY-SA 4.0）から作成した15省の概略境界です。現代省界や地形と重ねて、明代の大まかな位置関係をつかむのに向いています。</p>
+            <ul>
+              <li>両京十三省15面（北直・南直ほか十三省）</li>
+              <li>原図の年代表示は1407–1428年頃</li>
+              <li>交州・奴兒干都司・遼陽都司・哈密・烏斯藏都司・朵甘都司は除外</li>
+              <li>1600年時点の厳密な境界を示すものではない</li>
+            </ul>
+          </article>
+          <article class="layer-card layer-red">
+            <div class="layer-top">
+              <span class="layer-swatch"></span>
+              <h3>部仮領域・四至仮ポリゴン（初期OFF）</h3>
+            </div>
+            <p>収録した治所座標の凸包（部仮領域）や、原文の四至里程から自動生成した仮ポリゴン（選択府州のみ）です。外部史料ではなく、形を概観するための参考表示です。</p>
+            <ul>
+              <li>部仮領域＝収録治所座標からの凸包網目</li>
+              <li>四至仮ポリゴン＝原文四至里程から自動生成（1明里≈0.576km）</li>
+              <li>いずれも非外部史料・デフォルトOFF</li>
+              <li>原文の四至欠損や座標の幅をそのまま反映</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="layer-note">
+          <span class="layer-note-mark">！</span>
+          <p><strong>どちらも「本当の境界線」ではありません。</strong>背景地図・座標は明代基準の比定座標・概略区画であり、時代別レイヤーは戦史・要衝の抽出表示で当時の国境線・勢力範囲を示すものではありません。境界を学術的に調べる際は、原典・校勘本・専門研究をご確認ください。</p>
+        </div>
+
+        <div class="other-layers">
+          <h3>そのほかの主なレイヤー</h3>
+          <div class="other-layer-grid">
+            <div><strong>地形陰影</strong><span>現代標高の陰影を薄く重ねる背景</span></div>
+            <div><strong>現代省界（参考背景）</strong><span>現在の省級行政区画を薄く表示</span></div>
+            <div><strong>明代水系・山川ラベル</strong><span>1600年基準（黃河奪淮故道）＋Natural Earth。ラベルは原文準拠</span></div>
+            <div><strong>原文四至ベクトル</strong><span>原文の方位線・里程を表示（実線＝収録治所へ／破線＝方位角投影）</span></div>
+            <div><strong>要考証治所ハイライト</strong><span>遷治・水没・現代市中心との乖離などを◈で表示</span></div>
+            <div><strong>屬県ポイント（1,171属県）</strong><span>初期OFF。ON時は拡大2.5×以上で表示（州配下299県含む）</span></div>
+            <div><strong>形勢・戦史レイヤー</strong><span>初期OFF。史跡914件・戦役16件・時代6区分／子区分17</span></div>
+            <div><strong>文字サイズ調整</strong><span>ヘッダーのA-／スライダー／A+で地図ラベルの大きさを調整（60〜170%）</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="strategy" class="section">
+      <div class="section-head">
+        <span class="eyebrow">形勢・戦史レイヤー</span>
+        <h2>古戦場と戦役ルートを、地図の上でたどる</h2>
+        <p>「形勢・戦史レイヤー」は、顧祖禹の戦略評と、史跡914件・戦役16件を地図で追体験するためのレイヤーです。初期状態はOFF。左上の「⚔ 戦役 16件」を押すとONになり、出典レイヤーパネルの戦史コントロールが開きます。</p>
+      </div>
+
+      <div class="mode-grid">
+        <article class="mode-card" style="--mode-color:#2e5f85;">
+          <span class="mode-name">時代チップ（6区分）</span>
+          <h3>まずは時代で絞り込む</h3>
+          <p>春秋戦国／楚漢／三国／南北朝／唐・五代／宋金・元明の単一選択。選んだ時代の史跡だけを表示し、該当府州をハイライト、同時代の全戦役を細い破線で背景表示します。各時代には計17の子区分（安史の乱・五代十国・靖難の役・土木堡の変など）があります。</p>
+          <span class="mode-use">こんなとき：まずは特定の時代の戦いを眺めたい</span>
+        </article>
+        <article class="mode-card" style="--mode-color:#b5452f;">
+          <span class="mode-name">戦役ルート（16件）</span>
+          <h3>進軍ルートをアニメーションで追う</h3>
+          <p>「時代→子区分→戦役」のドロップダウンから戦役を選ぶと、進軍・防衛・迂回・退却のルートを矢印付きで描画します。流線とアニメーションで進行方向を表示し、「▶ 再生」で何度でも再生可能。ルート色は戦闘性格（攻撃＝赤／防衛＝青／迂回＝黄／退却＝灰）で塗り分けます。</p>
+          <span class="mode-use">こんなとき：赤壁・官渡・井陘などの進路を地図で確かめたい</span>
+        </article>
+        <article class="mode-card" style="--mode-color:#8a5a32;">
+          <span class="mode-name">史跡マーカー（914件）</span>
+          <h3>古戦場・関隘・城塞・渡河点</h3>
+          <p>古戦場（剣・赤系）、関隘（門・青系）、城塞（城壁・茶系）、渡河点（波・緑青系）の4種類を専用アイコンで表示します。時代未選択の「すべて」では全体表示付近で主要史跡に間引き、2.6×以上に拡大すると全914件が表示されます。</p>
+          <span class="mode-use">こんなとき：近くの古戦場や関隘を拾いたい</span>
+        </article>
+        <article class="mode-card" style="--mode-color:#2e7f7b;">
+          <span class="mode-name">選択中の史跡を強調</span>
+          <h3>多数のマーカーから一目で見つける</h3>
+          <p>クリックや検索で選んだ史跡は常に最前面に描画され、赤い点線リングが速く点滅。レーダー状の波紋が2重に広がり、マーカー直上で赤い矢印が跳ねます。史跡カードが開いていてもマーカーがカードの裏に隠れないよう、カメラ位置を自動で調整します。</p>
+          <span class="mode-use">こんなとき：検索した史跡がどれかすぐ知りたい</span>
+        </article>
+        <article class="mode-card" style="--mode-color:#b06a24;">
+          <span class="mode-name">史跡カードと戦役パネル</span>
+          <h3>年・勢力・結果・原典抜粋を読む</h3>
+          <p>史跡カードには年・子区分・対戦勢力・結果・位置確度・原典抜粋（巻・府州キー）・所属戦役のルート根拠を表示します。カードはドラッグで移動でき、戦役パネルの「× 解除」またはカード下部の解除ボタンで時代選択の概観へ戻れます。</p>
+          <span class="mode-use">こんなとき：史跡の背景と出典を確かめたい</span>
+        </article>
+        <article class="mode-card" style="--mode-color:#6b4f8c;">
+          <span class="mode-name">この地の戦史年表</span>
+          <h3>府州カードから地図へ飛ぶ</h3>
+          <p>府州カードの「形勢・戦史」タブには、その府州に紐づく史跡と戦役を時代・子区分順に全件表示した年表があります。地点名をクリックすると地図上の史跡へ、戦役名をクリックすると進軍ルートの再生へ移動します。</p>
+          <span class="mode-use">こんなとき：この土地で何が起きたのか年表で追いたい</span>
+        </article>
+      </div>
+
+      <h3 class="section-subhead">史跡アイコンの4種類</h3>
+      <div class="kind-grid">
+        <div class="kind-card kind-battlefield"><strong>古戦場 <em>311</em></strong><span>剣のアイコン・赤系</span></div>
+        <div class="kind-card kind-pass"><strong>関隘 <em>94</em></strong><span>門のアイコン・青系</span></div>
+        <div class="kind-card kind-fort"><strong>城塞 <em>355</em></strong><span>城壁のアイコン・茶系</span></div>
+        <div class="kind-card kind-crossing"><strong>渡河点 <em>154</em></strong><span>波のアイコン・緑青系</span></div>
+      </div>
+
+      <div class="try-box">
+        <div>
+          <span class="eyebrow">収録している戦役16件</span>
+          <h3>古代から明末まで、16の戦役ルート</h3>
+          <p>戦役を選ぶと、関連する局地戦の史跡と段階年表が連動して表示されます。局地戦・史跡889件は進軍ルートを持たない地点です。</p>
+        </div>
+        <div class="try-chips campaign-chips" aria-label="戦役一覧">
+          <span>長平の戦い</span>
+          <span>馬陵の戦い</span>
+          <span>井陘の戦い</span>
+          <span>垓下の戦い</span>
+          <span>官渡の戦い</span>
+          <span>赤壁の戦い</span>
+          <span>淝水の戦い</span>
+          <span>玉壁の戦い</span>
+          <span>安史の乱</span>
+          <span>高平の戦い</span>
+          <span>岳飛の北伐（郾城・朱仙鎮）</span>
+          <span>襄陽・樊城の戦い</span>
+          <span>鄱陽湖の戦い</span>
+          <span>崖山の戦い</span>
+          <span>土木の変</span>
+          <span>靖難の役</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <section id="highlights" class="section">
+        <div class="section-head">
+          <span class="eyebrow">見どころ</span>
+          <h2>このサイトならではの楽しみ方</h2>
+          <p>単なる地図ではなく、原典・現代語訳・歴史地理・地形・戦史をひとつにつなげて読めるのが特徴です。</p>
+        </div>
+
+        <div class="highlight-grid">
+          <article class="highlight-card">
+            <div class="hl-kicker">読む</div>
+            <h3>顧祖禹の形勢論を、現代語訳と原文で。</h3>
+            <p>『讀史方輿紀要』のハイライトは、顧祖禹が府州ごとに地理と攻守の利害を論じた「形勢論」。原文から抽出した204府州について、現代語訳・日本語要約（参考）、要害語、漢文原文（注記除去版）を読めます。要約の下の「▸ 漢文原文を読む」で原文を開閉できます。</p>
+            <div class="hl-foot">形勢論 204府州 ／ 日本語要約・現代語訳 204 ／ Wikisource巻原文リンク</div>
+          </article>
+          <article class="highlight-card">
+            <div class="hl-kicker">たどる</div>
+            <h3>16の戦役を、進軍ルートと段階年表で追う。</h3>
+            <p>長平・井陘・垓下・官渡・赤壁・淝水から、安史の乱・岳飛の北伐・靖難の役・土木の変まで。戦役ごとに時系列の段階（phases）と関連する局地戦を持ち、右パネルに段階年表・関連局地戦・ルート根拠（原文記述／地形推定）を表示します。</p>
+            <div class="hl-foot">戦役 16件 ／ 時代6区分・子区分17 ／ 進軍・防衛・迂回・退却ルート</div>
+          </article>
+          <article class="highlight-card">
+            <div class="hl-kicker">訪ねる</div>
+            <h3>914の史跡を、地図から拾い集める。</h3>
+            <p>古戦場311・関隘94・城塞355・渡河点154。局地戦・史跡889件は進軍ルートを持たない地点として、時代や戦役に紐づけて表示されます。マーカーをクリックすると年・対戦勢力・結果・位置確度・原典抜粋が開きます。</p>
+            <div class="hl-foot">古戦場311 ／ 関隘94 ／ 城塞355 ／ 渡河点154</div>
+          </article>
+          <article class="highlight-card">
+            <div class="hl-kicker">くらべる</div>
+            <h3>明代十五部と、現代の地形・省界を重ねる。</h3>
+            <p>明代両京十三省の概略境界、現代省界、地形陰影、1600年基準の明代水系を重ねて表示。十五部213府州・鎮衛、217屬州、1,171屬縣の位置を、現代のどこにあたるのか視覚的に確かめられます。</p>
+            <div class="hl-foot">十五部 ／ 213府州・鎮衛 ／ 217屬州 ／ 1,171屬縣</div>
+          </article>
+          <article class="highlight-card">
+            <div class="hl-kicker">はかる</div>
+            <h3>四至八到と京師里程を、原文どおりに。</h3>
+            <p>原文の四至（東西南北の距離）と京師・南京・布政司への里程を照合して表示。選択府州では四至ベクトルを実線（収録治所へ連結）と破線（方位角投影）で描き、1明里≈0.576km換算の四至仮ポリゴンも参考表示できます。</p>
+            <div class="hl-foot">四至照合済201 ／ 四至欠損12 ／ 1明里≈0.576km（参考換算）</div>
+          </article>
+          <article class="highlight-card">
+            <div class="hl-kicker">しらべる</div>
+            <h3>屬縣・衛所・羈縻土司まで、十五部の行政単位。</h3>
+            <p>州配下299県を含む1,171屬縣は拡大2.5×以上のポイント表示に対応。59衛所、127羈縻土司も収録し、遷治・水没などで要考証となった治所は◈で区別しています。缺字・誤記・未確認項目は補完せず保持しています。</p>
+            <div class="hl-foot">府州・鎮衛213 ／ 屬州217 ／ 屬縣1,171 ／ 衛所59 ／ 羈縻土司127</div>
+          </article>
+        </div>
+
+        <div class="try-box">
+          <div>
+            <span class="eyebrow">検索の入口</span>
+            <h3>こんな言葉から検索してみよう</h3>
+            <p>表示は繁体字（旧字体）のままですが、主要な新字体・簡体字・異体字の差は吸収して検索できます。府州名でも史跡名でも、思いついた地名を気軽に入力してみてください。</p>
+          </div>
+          <div class="try-chips" aria-label="検索例">
+            <span>真定</span>
+            <span>開封</span>
+            <span>武關</span>
+            <span>赤壁</span>
+            <span>山海関</span>
+            <span>藍田故城</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="notes" class="section">
+      <div class="section-head">
+        <span class="eyebrow">データの読み方</span>
+        <h2>楽しく読むための、ちょっとした注意点</h2>
+        <p>歴史地理の復元にはどうしても幅があります。以下の点を知っておくと、地図と文章をより正確に楽しめます。</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <h3>表示の漢字と検索</h3>
+          <p>地図・原文・府州名は底本の繁体字（旧字体）を中心に表示し、UIと解説は日本語です。検索は主要な新字体・簡体字・異体字の差を吸収するので、<strong>「武関」「武关」で「武關」</strong>、<strong>「眞定」で「真定」</strong>が見つかります。</p>
+        </article>
+        <article class="note-card">
+          <h3>位置の精度には幅がある</h3>
+          <p>治所座標は現代の比定地（概略）です。遷治・ダム水没・羈縻土司などは「要考証」（◈）とし、座標未確認の項目は地図に描画せず一覧で「座標未確認」と表示します。四至欠損12件も補完せず保持しています。</p>
+        </article>
+        <article class="note-card">
+          <h3>形勢・戦史は参考データ</h3>
+          <p>史跡914件・戦役16件・時代区分・子区分・進軍ルートは編集部がキュレーションした参考データです。位置・ルートには原文記述と地形推定が含まれ、当時の国境線・勢力範囲を示すものではありません。原典・校勘本・専門研究もあわせてご確認ください。</p>
+        </article>
+        <article class="note-card warn">
+          <h3>現在の正確な地図ではありません</h3>
+          <p>このサイトは歴史地理の復元・学習のためのものです。現在の行政界・河川改修・災害情報などを確認する目的には使えません。地形・現代省界・明代両京十三省の概略境界は参考情報として表示しています。</p>
+        </article>
+      </div>
+
+      <div class="sources">
+        <h3>主なデータ出典</h3>
+        <div class="source-chips">
+          <span>底本：Wikisource『讀史方輿紀要』</span>
+          <span>明代両京十三省 概略境界：Wikimedia Commons（Furfur作・CC BY-SA 4.0）</span>
+          <span>地形：現代標高陰影</span>
+          <span>現代省界：参考用省級行政区画</span>
+          <span>明代水系：Natural Earth＋歴史流路補正（1600年基準・黃河奪淮故道）</span>
+          <span>形勢・史跡・戦役：編集部キュレーション（参考）</span>
+        </div>
+        <p>データの構成・精度検証・ライセンスの詳細は、地図画面の「出典・検証」ボタンから確認できます。</p>
+      </div>
+    </section>
+
+    <section class="final-cta-wrap">
+      <div class="final-cta">
+        <span class="eyebrow">準備はできましたか？</span>
+        <h2>地図を開いて、明代の天下を歩いてみましょう。</h2>
+        <p>最初は「真定」や「開封」と検索して府州カードを開くところから。左上の「⚔ 戦役 16件」を押して、赤壁や官渡の進軍ルートを再生してみるのもおすすめです。</p>
+        <a class="open-map-btn large" href="index.html">明代天下輿図を開く <span aria-hidden="true">→</span></a>
+        <p class="final-note">地図画面のヘッダーにある「はじめに」から、いつでもこのガイドに戻れます。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="guide-footer">
+    <div class="guide-footer-inner">
+      <div class="footer-brand">
+        <span class="seal-mark small">方輿紀要</span>
+        <span>明代天下輿図</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">明代天下輿図</a>
+        <a href="#quickstart">使い方</a>
+        <a href="#notes">データの注意点</a>
+        <a href="../史書.html">史書ポータル</a>
+      </div>
+      <p class="footer-note">『讀史方輿紀要』の世界を、現代の地図で。</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -17,7 +17,9 @@ REMOTE_PARTS = ["public_html", "hobby", "史書", "読史方輿紀要"]
 
 FILES = [
     "index.html",
+    "guide.html",
     "css/style.css",
+    "css/guide.css",
     "js/app.js",
     "js/china_geo_data.js",
     "js/chgis_ming_layer.js",
