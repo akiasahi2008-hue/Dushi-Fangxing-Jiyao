@@ -2034,10 +2034,11 @@
     }
   }
 
-  /* 低倍率時の表示優先度：選択中戦役の関連史跡 ＞ 選択中史跡 ＞ 時代フィルター該当 ＞ 主要史跡（site.priority） ＞ 戦役数・種類・時代数 */
+  /* 低倍率時の表示優先度：選択中史跡 ＞ 選択中戦役の関連史跡 ＞ 時代フィルター該当 ＞ 主要史跡（site.priority） ＞ 戦役数・種類・時代数
+     （選択中史跡は最優先で描画＝DOM 順で最前面に置き、強調表示が他のマーカーに隠れないようにする） */
   function sgSitePriority(site, camp, era) {
+    if (state.strategy.focusSiteId === site.id) return 2000000;
     if (camp && (site.campaigns || []).indexOf(camp.id) !== -1) return 1000000;
-    if (state.strategy.focusSiteId === site.id) return 900000;
     let score = (site.priority || 0) * 1000;
     if (!score) {
       score = (site.campaigns || []).length * 100 + (SG_SITE_KIND_WEIGHT[site.kind] || 10) + (site.eras || []).length * 3;
@@ -2153,9 +2154,28 @@
         'aria-label': `${site.name}（${kindLabel}）`,
       }, grpSgSites);
       const geom = el('g', { class: 'inv-scale-geom' }, g);
-      el('circle', { r: 14.5, class: 'sg-site-ring' }, geom);
-      el('circle', { r: 10.2, class: 'sg-site-bg' }, geom);
-      sgSiteGlyph(geom, site.kind);
+      if (focus) {
+        // 選択中史跡：レーダー状の波紋＋点滅リング＋跳ねる矢印＋名称タグで、多数のマーカーの中でも一目で分かるようにする
+        el('circle', { r: 14.5, class: 'sg-focus-ping sg-focus-ping-b' }, geom);
+        el('circle', { r: 14.5, class: 'sg-focus-ping sg-focus-ping-a' }, geom);
+        el('circle', { r: 14.5, class: 'sg-site-ring' }, geom);
+        el('circle', { r: 10.2, class: 'sg-site-bg' }, geom);
+        sgSiteGlyph(geom, site.kind);
+        const callout = el('g', { class: 'sg-focus-callout', 'aria-hidden': 'true' }, geom);
+        const arrow = el('g', { class: 'sg-focus-arrow' }, callout);
+        const arrowD = 'M0 -19.5 L10.5 -35 L3.7 -35 L3.7 -50 L-3.7 -50 L-3.7 -35 L-10.5 -35 Z';
+        el('path', { class: 'sg-focus-arrow-halo', d: arrowD }, arrow);
+        el('path', { class: 'sg-focus-arrow-body', d: arrowD }, arrow);
+        const labelW = Math.max(50, Array.from(site.name).length * 13 + 22);
+        const label = el('g', { class: 'sg-focus-label', transform: 'translate(0,-68)' }, callout);
+        el('rect', { class: 'sg-focus-label-bg', x: (-labelW / 2).toFixed(1), y: '-12', width: labelW.toFixed(1), height: '24', rx: '6' }, label);
+        const labelTxt = el('text', { class: 'sg-focus-label-txt', x: '0', y: '4.7', 'text-anchor': 'middle' }, label);
+        labelTxt.textContent = site.name;
+      } else {
+        el('circle', { r: 14.5, class: 'sg-site-ring' }, geom);
+        el('circle', { r: 10.2, class: 'sg-site-bg' }, geom);
+        sgSiteGlyph(geom, site.kind);
+      }
       const tt = el('title', {}, g);
       const eraTxt = (site.eras || []).map((id) => { const e = sgEraById(id); return e ? e.label : id; }).join('・');
       tt.textContent = `${site.name}（${kindLabel}・${sgYearLabel(site.year)}・${eraTxt}）\n${site.title || ''}`;
@@ -2584,13 +2604,26 @@
       if (r.width > 0 && r.height > 0) bottomPx = Math.min(bottomPx, r.top - rect.top - 6);
     });
     if (bottomPx < fh * 0.5) bottomPx = fh - 12;
-    // 史跡カードが開いているときは、そのカードより上の領域を空き領域にする
+    // 史跡カードが開いているときは、そのカードを避けた領域を空き領域にする
+    // （上に十分な高さがあればカードの上、なければカードの左右で広い側の帯を使い、選択中マーカーがカードに隠れないようにする）
     const siteCard = $('sg-site-card');
     if (siteCard && !siteCard.classList.contains('is-hidden')) {
       const sr = siteCard.getBoundingClientRect();
       if (sr.width > 0 && sr.height > 0) {
+        const sL = sr.left - rect.left, sR = sr.right - rect.left;
         const sTop = sr.top - rect.top - 8;
-        if (sTop - topPx >= 90) bottomPx = Math.min(bottomPx, sTop);
+        const rightRoom = bandR - (sR + 12);
+        const leftRoom = (sL - 12) - bandL;
+        // カード上の領域は、選択中マーカーの矢印・名称タグ（上方向に約70px）も収まる高さがあるときだけ使う
+        if (sTop - topPx >= 170) {
+          bottomPx = Math.min(bottomPx, sTop);
+        } else if (rightRoom >= 170 && rightRoom >= leftRoom) {
+          bandL = Math.max(bandL, sR + 12);
+        } else if (leftRoom >= 170) {
+          bandR = Math.min(bandR, sL - 12);
+        } else if (sTop - topPx >= 90) {
+          bottomPx = Math.min(bottomPx, sTop);
+        }
       }
     }
 
