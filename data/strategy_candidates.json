@@ -2100,45 +2100,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c6c162f38",
-      "rank": 57,
-      "tier": "B",
-      "name": "和州",
-      "name_class": "fort_admin",
-      "is_fort_candidate": false,
-      "vol": 29,
-      "vols": [
-        29
-      ],
-      "state": "南直|和州",
-      "total_score": 63,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 9,
-        "coverage": 12,
-        "location": 6,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 3
-      },
-      "flags": [
-        "broad_admin",
-        "short_name"
-      ],
-      "cue": "拒守",
-      "cue_count": 1,
-      "era_hint": "春秋/戦国/秦",
-      "excerpt": "宋紹興中，金人犯含山，進逼歷陽。葉夢得曰：金人得和州，長江不可保矣，因趣諸軍拒守，及金亮南侵，軍於和州，而兩淮為之殘弊。開禧中，金人南犯，僕散揆奪安豐，圍和州，屯瓦梁河見六合縣，以控真、揚諸州之衝，張旗幟於沿江上下，江表大震。",
-      "entry_len": 833,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "cd9cdc4cd",
-      "rank": 58,
+      "rank": 57,
       "tier": "B",
       "name": "冷泉",
       "name_class": "nature",
@@ -2175,7 +2138,7 @@
     },
     {
       "candidate_id": "c99c0614c",
-      "rank": 59,
+      "rank": 58,
       "tier": "B",
       "name": "龍山",
       "name_class": "nature",
@@ -2213,7 +2176,7 @@
     },
     {
       "candidate_id": "c3fe7f381",
-      "rank": 60,
+      "rank": 59,
       "tier": "B",
       "name": "徐州",
       "name_class": "fort_admin",
@@ -2244,6 +2207,43 @@
       "era_hint": "春秋/戦国/秦",
       "excerpt": "後漢亦為楚國，章帝改為彭城國。晉因之，仍立徐州，以為重鎮東晉初，徐州陷沒，元帝僑置徐州於淮南，又置南徐州於江南，其後移改不恆。太元九年，復置徐州於此。義熙七年，又改為北徐州。",
       "entry_len": 1518,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
+      "candidate_id": "c6c162f38",
+      "rank": 60,
+      "tier": "B",
+      "name": "和州",
+      "name_class": "fort_admin",
+      "is_fort_candidate": false,
+      "vol": 29,
+      "vols": [
+        29
+      ],
+      "state": "南直|和州",
+      "total_score": 60,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 9,
+        "coverage": 9,
+        "location": 6,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 3
+      },
+      "flags": [
+        "broad_admin",
+        "short_name"
+      ],
+      "cue": "拒守",
+      "cue_count": 1,
+      "era_hint": "春秋/戦国/秦",
+      "excerpt": "宋紹興中，金人犯含山，進逼歷陽。葉夢得曰：金人得和州，長江不可保矣，因趣諸軍拒守，及金亮南侵，軍於和州，而兩淮為之殘弊。開禧中，金人南犯，僕散揆奪安豐，圍和州，屯瓦梁河見六合縣，以控真、揚諸州之衝，張旗幟於沿江上下，江表大震。",
+      "entry_len": 833,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
