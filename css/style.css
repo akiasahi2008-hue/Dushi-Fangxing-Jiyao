@@ -854,7 +854,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .sg-site:hover .sg-site-bg, .sg-site:focus .sg-site-bg { fill: #fff; stroke-width: 2.6; }
 .sg-site .sg-glyph { fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .sg-site .sg-site-ring { fill: none; stroke: #b5452f; stroke-width: 1.7; stroke-dasharray: 3 2.4; opacity: 0; pointer-events: none; }
-.sg-site.is-focus .sg-site-ring { opacity: 0.95; }
+.sg-site.is-focus .sg-site-ring { opacity: 0.95; animation: sg-ring-blink 1.1s ease-in-out infinite; }
 .sg-site.sg-mk-battlefield .sg-site-bg { stroke: #b5452f; }
 .sg-site.sg-mk-battlefield .sg-glyph { stroke: #b5452f; }
 .sg-site.sg-mk-pass .sg-site-bg { stroke: #2e5f85; }
@@ -869,7 +869,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .sg-site.is-dim:hover, .sg-site.is-dim:focus { opacity: 0.9; }
 .sg-site.is-campaign .sg-site-bg { fill: #fff7e3; stroke-width: 2.5; }
 .sg-site.is-campaign .sg-site-ring { opacity: 0.4; }
-.sg-site.is-focus .sg-site-ring { opacity: 0.95; }
+.sg-site.is-focus .sg-site-ring { opacity: 0.95; animation: sg-ring-blink 1.1s ease-in-out infinite; }
 
 /* 戦役ルート・矢印・番号バッジ */
 .sg-route { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
@@ -905,6 +905,8 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 @keyframes sg-flow-in { to { opacity: 0.95; } }
 @keyframes sg-arrow-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sg-pop { from { opacity: 0; } to { opacity: 1; } }
+/* 選択中の史跡マーカー外周の点線リングを点滅させる */
+@keyframes sg-ring-blink { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.1; } }
 
 /* 戦役・時代の解説パネル（左上） */
 .sg-campaign-panel {
@@ -1230,4 +1232,5 @@ body.sg-site-card-dragging { user-select: none; -webkit-user-select: none; }
      ここでは無効化せず、自動的なフェード・注意喚起のみ抑える */
   .sg-brief.is-enter { animation: none; }
   .sg-layer-block.is-attn { animation: none; outline: 2px solid rgba(181, 69, 47, 0.45); outline-offset: 2px; }
+  /* 選択した史跡の点線リング点滅はユーザー操作で明示的に始まるため、ここでは止めない */
 }
