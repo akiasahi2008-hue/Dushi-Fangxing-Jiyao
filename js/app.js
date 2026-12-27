@@ -2155,7 +2155,7 @@
       }, grpSgSites);
       const geom = el('g', { class: 'inv-scale-geom' }, g);
       if (focus) {
-        // 選択中史跡：レーダー状の波紋＋点滅リング＋跳ねる矢印＋名称タグで、多数のマーカーの中でも一目で分かるようにする
+        // 選択中史跡：レーダー状の波紋＋点滅リング＋跳ねる矢印で、多数のマーカーの中でも一目で分かるようにする
         el('circle', { r: 14.5, class: 'sg-focus-ping sg-focus-ping-b' }, geom);
         el('circle', { r: 14.5, class: 'sg-focus-ping sg-focus-ping-a' }, geom);
         el('circle', { r: 14.5, class: 'sg-site-ring' }, geom);
@@ -2166,11 +2166,6 @@
         const arrowD = 'M0 -19.5 L10.5 -35 L3.7 -35 L3.7 -50 L-3.7 -50 L-3.7 -35 L-10.5 -35 Z';
         el('path', { class: 'sg-focus-arrow-halo', d: arrowD }, arrow);
         el('path', { class: 'sg-focus-arrow-body', d: arrowD }, arrow);
-        const labelW = Math.max(50, Array.from(site.name).length * 13 + 22);
-        const label = el('g', { class: 'sg-focus-label', transform: 'translate(0,-68)' }, callout);
-        el('rect', { class: 'sg-focus-label-bg', x: (-labelW / 2).toFixed(1), y: '-12', width: labelW.toFixed(1), height: '24', rx: '6' }, label);
-        const labelTxt = el('text', { class: 'sg-focus-label-txt', x: '0', y: '4.7', 'text-anchor': 'middle' }, label);
-        labelTxt.textContent = site.name;
       } else {
         el('circle', { r: 14.5, class: 'sg-site-ring' }, geom);
         el('circle', { r: 10.2, class: 'sg-site-bg' }, geom);
@@ -2614,7 +2609,7 @@
         const sTop = sr.top - rect.top - 8;
         const rightRoom = bandR - (sR + 12);
         const leftRoom = (sL - 12) - bandL;
-        // カード上の領域は、選択中マーカーの矢印・名称タグ（上方向に約70px）も収まる高さがあるときだけ使う
+        // カード上の領域は、選択中マーカーの跳ねる矢印（上方向に約50px）も収まる高さがあるときだけ使う
         if (sTop - topPx >= 170) {
           bottomPx = Math.min(bottomPx, sTop);
         } else if (rightRoom >= 170 && rightRoom >= leftRoom) {

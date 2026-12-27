@@ -869,7 +869,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .sg-site.is-campaign .sg-site-bg { fill: #fff7e3; stroke-width: 2.5; }
 .sg-site.is-campaign .sg-site-ring { opacity: 0.4; }
 
-/* 選択中史跡の強調表示（最前面・減光しない・点滅リング＋レーダー波紋＋跳ねる矢印＋名称タグ） */
+/* 選択中史跡の強調表示（最前面・減光しない・点滅リング＋レーダー波紋＋跳ねる矢印） */
 .sg-site.is-focus { opacity: 1; }
 .sg-site.is-focus .sg-site-bg { fill: #fff; stroke-width: 2.8; }
 .sg-site.is-focus .sg-glyph { stroke-width: 2.2; }
@@ -888,8 +888,6 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .sg-focus-arrow { animation: sg-focus-arrow-bounce 0.75s ease-in-out infinite alternate; }
 .sg-focus-arrow-halo { fill: #fff; stroke: #fff; stroke-width: 4.5; stroke-linejoin: round; }
 .sg-focus-arrow-body { fill: #e03a1e; stroke: #7e1f10; stroke-width: 0.8; stroke-linejoin: round; }
-.sg-focus-label-bg { fill: #c8371c; stroke: #fff; stroke-width: 1.8; filter: drop-shadow(0 1px 2.5px rgba(43,38,34,0.45)); }
-.sg-focus-label-txt { fill: #fff; font-family: var(--sans-stack); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; user-select: none; }
 
 /* 戦役ルート・矢印・番号バッジ */
 .sg-route { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
