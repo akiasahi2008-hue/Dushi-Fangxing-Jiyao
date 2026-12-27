@@ -28,8 +28,8 @@
       "by_tier": {
         "S": 19,
         "A": 23,
-        "B": 20,
-        "C": 9,
+        "B": 19,
+        "C": 10,
         "D": 1
       },
       "by_status": {
@@ -2213,45 +2213,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c6c162f38",
-      "rank": 60,
-      "tier": "B",
-      "name": "和州",
-      "name_class": "fort_admin",
-      "is_fort_candidate": false,
-      "vol": 29,
-      "vols": [
-        29
-      ],
-      "state": "南直|和州",
-      "total_score": 60,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 13,
-        "importance": 9,
-        "coverage": 9,
-        "location": 6,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 3
-      },
-      "flags": [
-        "broad_admin",
-        "short_name"
-      ],
-      "cue": "拒守",
-      "cue_count": 1,
-      "era_hint": "春秋/戦国/秦",
-      "excerpt": "宋紹興中，金人犯含山，進逼歷陽。葉夢得曰：金人得和州，長江不可保矣，因趣諸軍拒守，及金亮南侵，軍於和州，而兩淮為之殘弊。開禧中，金人南犯，僕散揆奪安豐，圍和州，屯瓦梁河見六合縣，以控真、揚諸州之衝，張旗幟於沿江上下，江表大震。",
-      "entry_len": 833,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "c3b68b8c8",
-      "rank": 61,
+      "rank": 60,
       "tier": "B",
       "name": "橫山",
       "name_class": "nature",
@@ -2289,7 +2252,7 @@
     },
     {
       "candidate_id": "c169edf38",
-      "rank": 62,
+      "rank": 61,
       "tier": "B",
       "name": "魯江",
       "name_class": "nature",
@@ -2327,7 +2290,7 @@
     },
     {
       "candidate_id": "cde34a1f6",
-      "rank": 63,
+      "rank": 62,
       "tier": "C",
       "name": "島山",
       "name_class": "nature",
@@ -2365,7 +2328,7 @@
     },
     {
       "candidate_id": "ca459e0e0",
-      "rank": 64,
+      "rank": 63,
       "tier": "C",
       "name": "野馬澗",
       "name_class": "nature",
@@ -2399,7 +2362,7 @@
     },
     {
       "candidate_id": "cd61fc741",
-      "rank": 65,
+      "rank": 64,
       "tier": "C",
       "name": "藍鄉",
       "name_class": "other",
@@ -2436,7 +2399,7 @@
     },
     {
       "candidate_id": "c6ac9ac2e",
-      "rank": 66,
+      "rank": 65,
       "tier": "C",
       "name": "石橋",
       "name_class": "nature",
@@ -2472,7 +2435,7 @@
     },
     {
       "candidate_id": "c3aedc881",
-      "rank": 67,
+      "rank": 66,
       "tier": "C",
       "name": "平陽鄉",
       "name_class": "other",
@@ -2506,7 +2469,7 @@
     },
     {
       "candidate_id": "ce4e269f2",
-      "rank": 68,
+      "rank": 67,
       "tier": "C",
       "name": "同塚",
       "name_class": "other",
@@ -2542,7 +2505,7 @@
     },
     {
       "candidate_id": "caccdc737",
-      "rank": 69,
+      "rank": 68,
       "tier": "C",
       "name": "獨戰山",
       "name_class": "nature",
@@ -2576,7 +2539,7 @@
     },
     {
       "candidate_id": "cd81b3b1f",
-      "rank": 70,
+      "rank": 69,
       "tier": "C",
       "name": "雞鹿塞",
       "name_class": "other",
@@ -2610,7 +2573,7 @@
     },
     {
       "candidate_id": "c48d6cba8",
-      "rank": 71,
+      "rank": 70,
       "tier": "C",
       "name": "章山",
       "name_class": "nature",
@@ -2639,6 +2602,43 @@
       "era_hint": "晋/唐",
       "excerpt": "《左傳》定四年蔡侯、吳子、唐侯伐楚，舍舟於淮，自豫章與楚夾漢。《圖經》雲：「豫章即章山也。一名障山。晉太安二年華宏討義陽賊張昌於江夏，敗於障山，即此。一名立章山。",
       "entry_len": 101,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
+      "candidate_id": "c6c162f38",
+      "rank": 71,
+      "tier": "C",
+      "name": "和州",
+      "name_class": "fort_admin",
+      "is_fort_candidate": false,
+      "vol": 29,
+      "vols": [
+        29
+      ],
+      "state": "南直|和州",
+      "total_score": 54,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 13,
+        "importance": 9,
+        "coverage": 3,
+        "location": 6,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 3
+      },
+      "flags": [
+        "broad_admin",
+        "short_name"
+      ],
+      "cue": "拒守",
+      "cue_count": 1,
+      "era_hint": "春秋/戦国/秦",
+      "excerpt": "宋紹興中，金人犯含山，進逼歷陽。葉夢得曰：金人得和州，長江不可保矣，因趣諸軍拒守，及金亮南侵，軍於和州，而兩淮為之殘弊。開禧中，金人南犯，僕散揆奪安豐，圍和州，屯瓦梁河見六合縣，以控真、揚諸州之衝，張旗幟於沿江上下，江表大震。",
+      "entry_len": 833,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
