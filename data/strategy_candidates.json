@@ -2024,46 +2024,8 @@
       "note": ""
     },
     {
-      "candidate_id": "c3fe7f381",
-      "rank": 55,
-      "tier": "B",
-      "name": "徐州",
-      "name_class": "fort_admin",
-      "is_fort_candidate": false,
-      "vol": 29,
-      "vols": [
-        29
-      ],
-      "state": "南直|徐州",
-      "total_score": 65,
-      "manual_adjust": 0,
-      "scores": {
-        "clarity": 16,
-        "importance": 11,
-        "coverage": 12,
-        "location": 6,
-        "strategy": 10,
-        "meta": 10,
-        "unique": 0
-      },
-      "flags": [
-        "existing_mention:henancheng",
-        "broad_admin",
-        "short_name"
-      ],
-      "cue": "陷沒",
-      "cue_count": 1,
-      "era_hint": "春秋/戦国/秦",
-      "excerpt": "後漢亦為楚國，章帝改為彭城國。晉因之，仍立徐州，以為重鎮東晉初，徐州陷沒，元帝僑置徐州於淮南，又置南徐州於江南，其後移改不恆。太元九年，復置徐州於此。義熙七年，又改為北徐州。",
-      "entry_len": 1518,
-      "status": "new",
-      "batch": null,
-      "linked_site_id": null,
-      "note": ""
-    },
-    {
       "candidate_id": "caf07907f",
-      "rank": 56,
+      "rank": 55,
       "tier": "B",
       "name": "積利城",
       "name_class": "fort_admin",
@@ -2101,7 +2063,7 @@
     },
     {
       "candidate_id": "c4473791f",
-      "rank": 57,
+      "rank": 56,
       "tier": "B",
       "name": "虞江",
       "name_class": "nature",
@@ -2139,7 +2101,7 @@
     },
     {
       "candidate_id": "c6c162f38",
-      "rank": 58,
+      "rank": 57,
       "tier": "B",
       "name": "和州",
       "name_class": "fort_admin",
@@ -2176,7 +2138,7 @@
     },
     {
       "candidate_id": "cd9cdc4cd",
-      "rank": 59,
+      "rank": 58,
       "tier": "B",
       "name": "冷泉",
       "name_class": "nature",
@@ -2213,7 +2175,7 @@
     },
     {
       "candidate_id": "c99c0614c",
-      "rank": 60,
+      "rank": 59,
       "tier": "B",
       "name": "龍山",
       "name_class": "nature",
@@ -2244,6 +2206,44 @@
       "era_hint": "",
       "excerpt": "龍山，（在漢江東南。萬曆中倭敗於平壤，遁還龍山，李如松從間道襲倭，盡焚其積粟處也。又天寶山，在王城西境。萬曆中李如松遣將屯寶山以拒倭，即此。）",
       "entry_len": 71,
+      "status": "new",
+      "batch": null,
+      "linked_site_id": null,
+      "note": ""
+    },
+    {
+      "candidate_id": "c3fe7f381",
+      "rank": 60,
+      "tier": "B",
+      "name": "徐州",
+      "name_class": "fort_admin",
+      "is_fort_candidate": false,
+      "vol": 29,
+      "vols": [
+        29
+      ],
+      "state": "南直|徐州",
+      "total_score": 62,
+      "manual_adjust": 0,
+      "scores": {
+        "clarity": 16,
+        "importance": 11,
+        "coverage": 9,
+        "location": 6,
+        "strategy": 10,
+        "meta": 10,
+        "unique": 0
+      },
+      "flags": [
+        "existing_mention:henancheng",
+        "broad_admin",
+        "short_name"
+      ],
+      "cue": "陷沒",
+      "cue_count": 1,
+      "era_hint": "春秋/戦国/秦",
+      "excerpt": "後漢亦為楚國，章帝改為彭城國。晉因之，仍立徐州，以為重鎮東晉初，徐州陷沒，元帝僑置徐州於淮南，又置南徐州於江南，其後移改不恆。太元九年，復置徐州於此。義熙七年，又改為北徐州。",
+      "entry_len": 1518,
       "status": "new",
       "batch": null,
       "linked_site_id": null,
