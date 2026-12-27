@@ -20,7 +20,7 @@ OUT_PATH = os.path.join(ROOT, "data", "wikisource_raw.json")
 API_URL = "https://zh.wikisource.org/w/api.php"
 USER_AGENT = (
     "DushiFangyuJiyaoGIS/2.0 "
-    "(https://github.com/akiasahi2008-hue/Dushi-Fangxing-Jiyao; academic historical GIS)"
+    "(https://github.com/akiasahi2008-hue/Dushi-Fangyu-Jiyao; academic historical GIS)"
 )
 
 ZH_DIGITS = {"零": 0, "〇": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}

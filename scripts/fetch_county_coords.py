@@ -23,7 +23,7 @@ OUT_PATH = os.path.join(ROOT, "data", "wikidata_counties_raw.json")
 
 USER_AGENT = (
     "DushiFangyuJiyaoGIS/2.0 "
-    "(https://github.com/akiasahi2008-hue/Dushi-Fangxing-Jiyao; academic historical GIS)"
+    "(https://github.com/akiasahi2008-hue/Dushi-Fangyu-Jiyao; academic historical GIS)"
 )
 SPARQL_URL = "https://query.wikidata.org/sparql"
 ZHWIKI_API = "https://zh.wikipedia.org/w/api.php"
