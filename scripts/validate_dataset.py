@@ -313,6 +313,131 @@ def main():
                 if req_k not in u:
                     fail(f"Unit {pn}/{u['name']} missing unified audit field '{req_k}'")
 
+        # 8. 第3回検証対応：封域注記の在郭内・別見・附見の展開と集計
+        totals = ds.get("meta", {}).get("totals", {})
+        expected_totals = {
+            "units": 212, "core_vol_units": 205, "appendix_vol_units": 7,
+            "sub_prefectures": 218, "counties": 1171, "garrisons": 101,
+            "jimi_tusi": 120, "jimi_wei": 5, "count_mismatches": 5,
+            "needs_verification_coords": 55, "unverified_coords": 7,
+            "sizhi_verified": 200, "sizhi_missing": 12,
+        }
+        for k, v in expected_totals.items():
+            if totals.get(k) != v:
+                fail(f"totals.{k} expected {v}, got {totals.get(k)}")
+
+        def unit_of(pn, un):
+            return next((x for x in prov_map[pn]["states"] if x["name"] == un), None)
+
+        def check_garrison_counts(pn, un, wei, suo, former=0, note=""):
+            u = unit_of(pn, un)
+            if not u:
+                fail(f"Missing unit for garrison check: {pn}/{un}")
+                return None
+            gs = u.get("garrisons", [])
+            w = sum(1 for g in gs if g.get("kind") == "衛")
+            s = sum(1 for g in gs if g.get("kind") == "千戶所")
+            if (w, s) != (wei, suo):
+                fail(f"{pn}/{un} garrisons (衛,所)=({w},{s}) expected ({wei},{suo}) {note}")
+            if len(u.get("former_garrisons", [])) != former:
+                fail(f"{pn}/{un} former_garrisons len={len(u.get('former_garrisons', []))} expected {former}")
+            return u
+
+        # 萬全都司：現役15衛3所＋舊・廢3
+        u = check_garrison_counts("北直", "萬全都指揮使司", 15, 3, former=3)
+        if u:
+            fnames = [g["name"] for g in u["former_garrisons"]]
+            if fnames != ["興和所", "舊開平衛", "舊大寧衛"]:
+                fail(f"萬全都司 former_garrisons unexpected: {fnames}")
+            if u["count_verification"]["status"] != "matched":
+                fail(f"萬全都司 count_verification expected matched, got {u['count_verification']}")
+            if "在郭內" not in (u.get("garrison_source_note") or ""):
+                fail("萬全都司 garrison_source_note missing 在郭內 explanation")
+
+        # 遼東都司：25衛2州
+        u = check_garrison_counts("山東", "遼東都指揮使司", 25, 0)
+        if u:
+            zs = [z["name"] for z in u.get("sub_prefectures", [])]
+            if zs != ["自在州", "安樂州"]:
+                fail(f"遼東都司 sub_prefectures unexpected: {zs}")
+            if u["count_verification"]["status"] != "matched":
+                fail(f"遼東都司 count_verification expected matched, got {u['count_verification']}")
+
+        # 陝西行都司：12衛4所＋羈縻衛5、注記7衛との差は mismatch として保持
+        u = check_garrison_counts("陝西", "陝西行都指揮使司", 12, 4)
+        if u:
+            jw = [g["name"] for g in u.get("jimi_wei", [])]
+            if jw != ["沙州衛", "赤斤蒙古衛", "罕東衛", "安定衛", "曲先衛"]:
+                fail(f"陝西行都司 jimi_wei unexpected: {jw}")
+            if u["count_verification"]["status"] != "mismatch" or "屬衛七" not in u["count_verification"]["note"]:
+                fail(f"陝西行都司 expected mismatch note for 屬衛七, got {u['count_verification']}")
+
+        # 四川行都司：6衛8所・長官司5、昌州は土司・鎮西/迷易は所
+        u = check_garrison_counts("四川", "四川行都指揮使司", 6, 8)
+        if u:
+            jt = [t["name"] for t in u.get("jimi_tusi", [])]
+            if jt != ["昌州", "威龍", "普濟", "邛部", "馬剌"]:
+                fail(f"四川行都司 jimi_tusi unexpected: {jt}")
+            gnames = {g["name"] for g in u["garrisons"]}
+            if not {"建昌前衛", "鎮西所", "迷易所"} <= gnames:
+                fail(f"四川行都司 missing 建昌前衛/鎮西所/迷易所: {sorted(gnames)}")
+            if u["count_verification"]["status"] != "matched":
+                fail(f"四川行都司 count_verification expected matched, got {u['count_verification']}")
+
+        # 貴州5衛：屬所15を羈縻土司から衛所へ是正
+        gz_expected = {"普安衛": 4, "五開衛": 5, "安莊衛": 1, "畢節衛": 1, "赤水衛": 4}
+        for wname, n_exp in gz_expected.items():
+            u = check_garrison_counts("貴州", wname, 0, n_exp)
+            if u:
+                if u.get("jimi_tusi"):
+                    fail(f"貴州/{wname} still has jimi_tusi: {[t['name'] for t in u['jimi_tusi']]}")
+                if not all(g["name"].endswith("所") and g.get("note") for g in u["garrisons"]):
+                    fail(f"貴州/{wname} garrisons should have 所 names and source notes")
+                if u["count_verification"]["status"] != "matched":
+                    fail(f"貴州/{wname} count_verification expected matched, got {u['count_verification']}")
+
+        # 臨安府の連結土司2分割（左能寨・落恐甸）と大理府十二關
+        u = unit_of("雲南", "臨安府")
+        if not u or len(u.get("jimi_tusi", [])) != 9:
+            fail(f"臨安府 expected 9 jimi_tusi, got {u and len(u.get('jimi_tusi', []))}")
+        elif not {"左能寨", "落恐甸"} <= {t["name"] for t in u["jimi_tusi"]}:
+            fail("臨安府 missing split tusi 左能寨/落恐甸")
+        elif u["count_verification"]["status"] != "matched":
+            fail(f"臨安府 count_verification expected matched, got {u['count_verification']}")
+        u = unit_of("雲南", "大理府")
+        if not u or [t["name"] for t in u.get("jimi_tusi", [])] != ["十二關"]:
+            fail(f"大理府 expected jimi_tusi [十二關], got {u and [t['name'] for t in u.get('jimi_tusi', [])]}")
+
+        # 抽出漏れのない現役衛所 kind と、count mismatch の内訳
+        for pn, u in all_units:
+            for g in u.get("garrisons", []):
+                if g.get("kind") not in ("衛", "千戶所"):
+                    fail(f"Unexpected garrison kind in {pn}/{u['name']}: {g}")
+        mm_pairs = sorted((m["province"], m["unit"]) for m in audit.get("count_mismatches", []))
+        expected_mm = sorted([
+            ("山東", "東昌府"), ("陝西", "陝西行都指揮使司"), ("湖廣", "衡州府"),
+            ("廣西", "柳州府"), ("貴州", "貴陽軍民府"),
+        ])
+        if mm_pairs != expected_mm:
+            fail(f"count_mismatches unexpected: {mm_pairs}")
+        for pn, un in expected_mm:
+            u = unit_of(pn, un)
+            if not u or u["count_verification"]["status"] != "mismatch":
+                fail(f"{pn}/{un} should have count_verification.status == mismatch")
+
+        # 要考証55件の分類と meta/audit 同期
+        nvb = ds.get("meta", {}).get("needs_verification_breakdown")
+        if not nvb or audit.get("needs_verification_breakdown") != nvb:
+            fail("needs_verification_breakdown missing or out of sync between dataset and audit_report")
+        else:
+            if nvb.get("total") != 55 or nvb.get("unverified_coords_count") != 7 or nvb.get("coord_review_count") != 48:
+                fail(f"needs_verification_breakdown counts unexpected: {nvb}")
+            if sum(x["count"] for x in nvb.get("by_province", [])) != nvb.get("total"):
+                fail("needs_verification_breakdown.by_province does not sum to total")
+            nv_actual = sum(1 for _, u in all_units if (u.get("coord_meta") or {}).get("needs_verification"))
+            if nv_actual != nvb.get("total"):
+                fail(f"needs_verification actual count {nv_actual} != breakdown total {nvb.get('total')}")
+
     print(f"=== VALIDATION REPORT ===")
     print(f"  Units checked: {len(all_units)}")
     print(f"  Coord x sizhi cross-checks run: {xcheck_checked}")

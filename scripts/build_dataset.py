@@ -664,7 +664,7 @@ def parse_item_list_with_notes(raw_line: str):
     return items
 
 
-def classify_sub_item(name: str, note: str, parent_declared_tusi: bool, parent_declared_wei: bool, is_guizhou_tusi_ctx: bool):
+def classify_sub_item(name: str, note: str, parent_declared_tusi: bool, parent_declared_wei: bool, is_guizhou_tusi_ctx: bool, parent_declared_suo: bool = False):
     """
     Strictly classify a child entry under a 府/州/衛 into:
       'county' | 'garrison' | 'jimi_tusi' | 'ignore'
@@ -687,6 +687,9 @@ def classify_sub_item(name: str, note: str, parent_declared_tusi: bool, parent_d
             return "county"
         return "county"
     # Bare names without suffix (e.g. 程番, 小程番, 韋番, 木瓜, 水東, 寧谷, 都勻...)
+    # 衛の「屬所N」注記に続く裸名（樂民・平夷など）は土司ではなく所。
+    if parent_declared_suo:
+        return "garrison"
     if parent_declared_tusi or is_guizhou_tusi_ctx:
         return "jimi_tusi"
     if parent_declared_wei:
@@ -836,6 +839,9 @@ def parse_overview_volume(prov_name: str, ov_wikitext: str):
                 "sub_prefectures": [],
                 "garrisons": [],
                 "jimi_tusi": [],
+                "jimi_wei": [],
+                "former_garrisons": [],
+                "garrison_source_note": None,
             }
             units.append(cur_unit)
             cur_zhou = None
@@ -920,8 +926,9 @@ def parse_overview_volume(prov_name: str, ov_wikitext: str):
             items = parse_item_list_with_notes(body)
             is_u_wei = cur_unit["unit_type"] in ("都指揮使司", "行都指揮使司", "衛", "鎮")
             is_u_tusi = bool(cur_unit["declared_counts"]["tusi"]) or cur_unit["unit_type"] in ("宣慰使司", "羈縻")
+            is_u_suo = bool(cur_unit["declared_counts"]["suo"]) and cur_zhou is None
             for it in items:
-                cls = classify_sub_item(it["name"], it["note"], is_u_tusi, is_u_wei, False)
+                cls = classify_sub_item(it["name"], it["note"], is_u_tusi, is_u_wei, False, is_u_suo)
                 if cls == "county":
                     cur_unit["counties"].append({
                         "name": it["name"], "parent_zhou": None,
@@ -958,16 +965,34 @@ def parse_overview_volume(prov_name: str, ov_wikitext: str):
                 continue
 
             items = parse_item_list_with_notes(body)
+            # 封域一覧で句読点なしに連結された別個の土司（卷113新化州「左能寨落恐甸」）。
+            # 詳細卷115に「左能寨長官司」「落恐甸長官司」が別々に立つため2件として展開する。
+            expanded = []
+            for it in items:
+                parts = CONCATENATED_TUSI_SPLITS.get(it["name"])
+                if parts:
+                    for pt in parts:
+                        expanded.append({
+                            "name": pt,
+                            "note": f"封域原文「{it['name']}」を卷115の見出し（左能寨長官司・落恐甸長官司）に従い2件に分割",
+                            "is_fuguo": False,
+                        })
+                else:
+                    expanded.append(it)
+            items = expanded
             z_is_tusi = bool(cur_zhou and cur_zhou.get("_is_tusi_ctx"))
             u_has_tusi = bool(cur_unit["declared_counts"]["tusi"])
+            u_has_suo = bool(cur_unit["declared_counts"]["suo"])
             u_is_wei = cur_unit["unit_type"] in ("都指揮使司", "行都指揮使司", "衛", "鎮")
-            # Determine if this line specifically belongs to a 州 that declares 屬縣 vs 長官司
-            parent_decl_tusi = z_is_tusi or (cur_zhou is None and u_has_tusi)
+            # 州配下でも、府全体の封域注記が長官司を宣言していれば裸名は土司。
+            parent_decl_tusi = z_is_tusi or u_has_tusi
+            parent_decl_suo = (cur_zhou is None and u_has_suo)
             for it in items:
                 cls = classify_sub_item(
                     it["name"], it["note"],
                     parent_decl_tusi, u_is_wei,
                     z_is_tusi or (prov_name == "貴州" and not it["name"].endswith("縣") and not it["name"].endswith("衛") and not it["name"].endswith("所")),
+                    parent_decl_suo,
                 )
                 if cls == "county":
                     pz = cur_zhou["name"] if (cur_zhou and not cur_zhou.get("_is_virtual")) else None
@@ -980,7 +1005,18 @@ def parse_overview_volume(prov_name: str, ov_wikitext: str):
                     if pz:
                         cur_zhou["counties"].append(it["name"])
                 elif cls == "garrison":
-                    cur_unit["garrisons"].append({"name": it["name"], "kind": "衛所", "note": it["note"]})
+                    gname = it["name"]
+                    gnote = it["note"]
+                    if parent_decl_suo and not gname.endswith(("衛", "所")):
+                        # 「屬所四。樂民，平夷…」のような裸名を所名として表示
+                        gnote = (f"原文「{gname}」（封域注記「屬所{cur_unit['declared_counts']['suo']}」の一）"
+                                 + (f"；{gnote}" if gnote else ""))
+                        gname = gname + "所"
+                    cur_unit["garrisons"].append({
+                        "name": gname,
+                        "kind": "衛" if gname.endswith("衛") else "千戶所",
+                        "note": gnote,
+                    })
                 elif cls == "jimi_tusi":
                     cur_unit["jimi_tusi"].append({"name": it["name"], "kind": "羈縻", "note": it["note"]})
                     if cur_zhou and not cur_zhou.get("_is_virtual"):
@@ -993,6 +1029,228 @@ def parse_overview_volume(prov_name: str, ov_wikitext: str):
             z.pop("_is_virtual", None)
 
     return units
+
+
+# ---------------- Source-verified subunit patches (封域注記の館内・別見・附見) ----------------
+# 封域一覧で句読点なしに連結された別個の土司名（詳細巻の見出しで裏付け）
+CONCATENATED_TUSI_SPLITS = {
+    "左能寨落恐甸": ["左能寨", "落恐甸"],
+}
+
+# 封域注記の宣言数と抽出結果が食い違う理由（原文内部の記載差。抽出漏れではないもの）
+COUNT_MISMATCH_EXPLANATIONS = {
+    ("山東", "東昌府"): "封域注記「屬州二，縣十六」に対し、同巻一覧は州3・縣15。注記と一覧の差",
+    ("陝西", "陝西行都指揮使司"): "封域注記「屬衛七」に対し、同巻一覧は8衛、卷63本文は甘州五衛を分記して12衛、明史地理志も12衛。原文内の記載差として保持",
+    ("湖廣", "衡州府"): "封域注記の縣八に対し、同巻一覧は縣九。注記と一覧の差",
+    ("廣西", "柳州府"): "封域注記の縣七に対し、同巻一覧は縣十。注記と一覧の差",
+    ("貴州", "貴陽軍民府"): "封域注記は安撫司1・長官司17（計18）とするが、同巻一覧は定番州13・金築安撫司1・木瓜等3の計17。原文内の記載差として保持",
+}
+
+
+def _mk_garrison(name, note=None, kind=None):
+    if kind is None:
+        kind = "衛" if name.endswith("衛") else "千戶所"
+    return {"name": name, "kind": kind, "note": note}
+
+
+def _mk_former_garrison(name, kind, note=None):
+    return {"name": name, "kind": kind, "note": note}
+
+
+def _mk_sub_prefecture(name, note=None):
+    return {
+        "name": name,
+        "declared_xian_count": None,
+        "declared_tusi_count": None,
+        "counties": [],
+        "jimi_tusi": [],
+        "note": note,
+    }
+
+
+def _mk_jimi(name, note=None, kind="羈縻"):
+    return {"name": name, "kind": kind, "note": note}
+
+
+def apply_source_verified_subunit_patches(prov_name: str, units):
+    """
+    封域注記（「又有…俱在郭內」「別見」「附見」）にしか列挙されない衛所・屬州を、
+    原典の該当行に基づいて明示的に補完する。封域注記の宣言数と照合できるよう、
+    現役の衛所・屬州だけを garrisons / sub_prefectures に入れ、舊衛・廢所は分離する。
+    """
+    by_key = {clean_unit_key(u["name"]): u for u in units}
+
+    def get(name):
+        return by_key.get(clean_unit_key(name))
+
+    # ---- 北直・萬全都指揮使司（封域卷10、詳細卷17・18・44）----
+    if prov_name == "北直":
+        u = get("萬全都指揮使司")
+        if u:
+            u["garrisons"] = [
+                _mk_garrison("宣府左衛", "卷10宣府左衛注「又有宣府右衛、前衛及興和所，俱在郭內」。"),
+                _mk_garrison("宣府右衛", "卷10宣府左衛注。卷18「附郭。今左、右二衛省」。"),
+                _mk_garrison("宣府前衛", "卷10宣府左衛注。卷18「附郭。今仍設前衛」。"),
+                _mk_garrison("萬全左衛"),
+                _mk_garrison("萬全右衛"),
+                _mk_garrison("懷安衛"),
+                _mk_garrison("保安右衛", "卷10懷安衛注「保安右衛在郭內」。卷18「在懷安城內」。"),
+                _mk_garrison("懷來衛"),
+                _mk_garrison("延慶右衛", "卷10懷來衛注「延慶右衛在郭內」。卷18「在懷來城內」。"),
+                _mk_garrison("開平衛"),
+                _mk_garrison("龍門衛", "卷10注「蔚州、延慶左、永寧、保安四衛別見」。"),
+                _mk_garrison("蔚州衛", "卷10龍門衛注「別見」。卷44「宣德五年改隸萬全都司」。"),
+                _mk_garrison("延慶左衛", "卷10龍門衛注「延慶左…別見」。卷17延慶衛条注「又有延慶左衛…宣德五年移入永寧縣」。"),
+                _mk_garrison("永寧衛", "卷10龍門衛注「別見」。卷17「在永寧縣治西」。"),
+                _mk_garrison("保安衛", "卷10龍門衛注「別見」。卷17「在州治西北」。"),
+                _mk_garrison("龍門所", "卷10「龍門所」。卷18「龍門守禦千戶所」。"),
+                _mk_garrison("廣昌所", "卷10龍門所注「廣昌、美峪二所別見」。卷44廣昌守禦千戶所。"),
+                _mk_garrison("美峪所", "卷10龍門所注「美峪…別見」。卷17「美峪守禦千戶所」。"),
+            ]
+            u["former_garrisons"] = [
+                _mk_former_garrison("興和所", "廢所", "卷10宣府左衛注「興和所俱在郭內」。卷18「今所廢」のため現役屬所3に含めない。"),
+                _mk_former_garrison("舊開平衛", "舊衛", "卷10「舊開平衛，附」。卷18「廢開平衛」。"),
+                _mk_former_garrison("舊大寧衛", "舊衛", "卷10「舊大寧衛，附」。卷18「廢大寧衛」。"),
+            ]
+            u["garrison_source_note"] = (
+                "封域注記（卷10「屬衛十五，所三」）の「在郭內」「別見」「附見」を原典に基づき展開。"
+                "現役は屬衛15（同城4衛・別見4衛を含む）・屬所3（龍門所・廣昌所・美峪所）。"
+                "興和所は卷18に「今所廢」、舊開平衛・舊大寧衛は「附」のため現役集計から分け、舊・廢衛所として表示。"
+            )
+
+    # ---- 山東・遼東都指揮使司（封域卷30、詳細卷37）----
+    if prov_name == "山東":
+        u = get("遼東都指揮使司")
+        if u:
+            u["garrisons"] = [
+                _mk_garrison("定遼中衛", "附郭。"),
+                _mk_garrison("定遼左衛", "卷30定遼中衛注「定遼左、右、前、後四衛…俱在郭內」。"),
+                _mk_garrison("定遼右衛", "卷30定遼中衛注。"),
+                _mk_garrison("定遼前衛", "卷30定遼中衛注。"),
+                _mk_garrison("定遼後衛", "卷30定遼中衛注。"),
+                _mk_garrison("東寧衛", "卷30定遼中衛注「東寧衛…俱在郭內」。"),
+                _mk_garrison("海州衛"),
+                _mk_garrison("蓋州衛"),
+                _mk_garrison("復州衛"),
+                _mk_garrison("金州衛"),
+                _mk_garrison("廣寧衛"),
+                _mk_garrison("廣寧中衛", "卷30廣寧衛注「中、左、右三衛，俱在郭內」。"),
+                _mk_garrison("廣寧左衛", "卷30廣寧衛注。"),
+                _mk_garrison("廣寧右衛", "卷30廣寧衛注。"),
+                _mk_garrison("義州衛"),
+                _mk_garrison("廣寧後屯衛", "卷30義州衛注「廣寧後屯衛在郭內」。卷37に「今廢」とあるが封域注記の屬衛25に含まれる。"),
+                _mk_garrison("廣寧中屯衛"),
+                _mk_garrison("廣寧左屯衛", "卷30廣寧中屯衛注「廣寧左屯衛亦在郭內」。"),
+                _mk_garrison("廣寧右屯衛"),
+                _mk_garrison("廣寧前屯衛"),
+                _mk_garrison("寧遠衛"),
+                _mk_garrison("瀋陽中衛"),
+                _mk_garrison("鐵嶺衛"),
+                _mk_garrison("三萬衛", "卷30三萬衛注「又遼海衛及安樂州俱在郭內，羈縻屬夷附見」。"),
+                _mk_garrison("遼海衛", "卷30三萬衛注。卷37「在三萬衛治東北。洪武二十一年置」。"),
+            ]
+            u["sub_prefectures"] = [
+                _mk_sub_prefecture("自在州", "卷30定遼中衛注「自在州…俱在郭內」。卷37「附郭。永樂七年置…後徙置於東寧衛西偏」。"),
+                _mk_sub_prefecture("安樂州", "卷30三萬衛注「又遼海衛及安樂州俱在郭內」。卷37の見出しは「安東州」、本文「在三萬衛治西南。永樂七年置」；封域一覧の表記「安樂州」を採用。"),
+            ]
+            u["garrison_source_note"] = (
+                "封域注記（卷30「屬衛二十五，州二」）の「在郭內」を原典に基づき展開。"
+                "定遼中衛の同城4衛・東寧衛、廣寧衛の同城3衛、義州衛の廣寧後屯衛、廣寧中屯衛の廣寧左屯衛、三萬衛の遼海衛を追加して屬衛25。"
+                "自在州・安樂州（卷37では安東州）を屬州2として追加。"
+            )
+
+    # ---- 陝西・陝西行都指揮使司（封域卷52、詳細卷63・64）----
+    if prov_name == "陝西":
+        u = get("陝西行都指揮使司")
+        if u:
+            u["garrisons"] = [
+                _mk_garrison("甘州左衛", "附郭。卷52一覧は「甘州衛」と略記。卷63「洪武二十九年分置甘州五衛，此為左衛」。"),
+                _mk_garrison("甘州右衛", "卷63「附郭。今仍設左右二衛」。"),
+                _mk_garrison("甘州中衛", "卷63「附郭」。"),
+                _mk_garrison("甘州前衛", "卷63「附郭」。"),
+                _mk_garrison("甘州後衛", "卷63「附郭」。"),
+                _mk_garrison("肅州衛"),
+                _mk_garrison("山丹衛"),
+                _mk_garrison("永昌衛"),
+                _mk_garrison("涼州衛"),
+                _mk_garrison("鎮番衛"),
+                _mk_garrison("莊浪衛", "卷52注「三所附見」。"),
+                _mk_garrison("西寧衛", "卷52注「碾伯所附見，羈縻司衛及屬夷附見」。"),
+                _mk_garrison("鎮夷所", "卷52莊浪衛注「三所附見」。卷63「鎮夷守禦千戶所」。"),
+                _mk_garrison("古浪所", "卷52莊浪衛注「三所附見」。卷63「古浪守禦千戶所」。"),
+                _mk_garrison("高臺所", "卷52莊浪衛注「三所附見」。卷63「高臺守禦千戶所」。"),
+                _mk_garrison("碾伯所", "卷52西寧衛注「碾伯所附見」。卷64「碾伯守禦千戶所」。"),
+            ]
+            u["jimi_wei"] = [
+                _mk_jimi("沙州衛", "卷52西寧衛注「羈縻司衛及屬夷附見」。卷64「沙州衛…在肅州衛西八百有六里」。", "羈縻衛"),
+                _mk_jimi("赤斤蒙古衛", "卷64「赤斤蒙古衛…東至肅州界四百三十里」。", "羈縻衛"),
+                _mk_jimi("罕東衛", "卷64「罕東衛…在故沙州東南」。", "羈縻衛"),
+                _mk_jimi("安定衛", "卷64「安定衛…在罕東衛西、沙州衛南」。", "羈縻衛"),
+                _mk_jimi("曲先衛", "卷64「曲先衛…在安定衛西」。", "羈縻衛"),
+            ]
+            u["garrison_source_note"] = (
+                "封域一覧（卷52）の「甘州衛」を卷63本文の甘州五衛（左・右・中・前・後）に分けて12衛とし、"
+                "莊浪衛注「三所附見」の鎮夷・古浪・高臺、西寧衛注「碾伯所附見」の碾伯を加えて屬所4。"
+                "西寧衛注「羈縻司衛及屬夷附見」の沙州衛・赤斤蒙古衛・罕東衛・安定衛・曲先衛は羈縻衛5として別集計。"
+                "封域注記「屬衛七」は同巻一覧8衛・卷63本文12衛と食い違うため、注記の7を保持したまま記載差として表示。"
+            )
+
+    # ---- 四川・四川行都指揮使司（封域卷66、詳細卷74）----
+    if prov_name == "四川":
+        u = get("四川行都指揮使司")
+        if u:
+            u["garrisons"] = [
+                _mk_garrison("建昌衛", "附郭。"),
+                _mk_garrison("建昌前衛", "卷66建昌衛注「又有建昌前衛亦在郭內」。卷74に「萬曆三年并入建昌衛」とあるが、封域注記の屬衛6に列挙。"),
+                _mk_garrison("禮州後所"),
+                _mk_garrison("禮州中所", "卷74の見出しは「守禦禮州中中千戶」、注に「今亦置禮州中所」。"),
+                _mk_garrison("打沖河中前所"),
+                _mk_garrison("德昌所"),
+                _mk_garrison("寧番衛"),
+                _mk_garrison("冕山橋所"),
+                _mk_garrison("越嶲衛"),
+                _mk_garrison("打沖河中左所", "封域原文「打衝河中左所」（「衝」は「沖」の異体・誤記）。卷74「打沖河守禦中左千戶所」。"),
+                _mk_garrison("鎮西所", "封域原文は裸名「鎮西」。卷74「鎮西千戶所」。"),
+                _mk_garrison("鹽井衛"),
+                _mk_garrison("會川衛"),
+                _mk_garrison("迷易所", "封域原文は裸名「迷易」。卷74「守禦迷易千戶所」。"),
+            ]
+            u["jimi_tusi"] = [
+                _mk_jimi("昌州", "封域原文は裸名「昌州」。卷74「昌州長官司」。"),
+                _mk_jimi("威龍", "卷74「威龍長官司」。"),
+                _mk_jimi("普濟", "卷74「普濟長官司」。"),
+                _mk_jimi("邛部", "卷74「邛部長官司」。"),
+                _mk_jimi("馬剌", "卷74「馬剌長官司」。"),
+            ]
+            u["garrison_source_note"] = (
+                "封域注記（卷66「屬衛六，所八，長官司五」）の「在郭內」建昌前衛を追加。"
+                "各衛に続く注記の裸名を卷74の見出し（各長官司・千戶所）に照合し、昌州を長官司、鎮西・迷易を千戶所に整理。"
+                "屬衛6・屬所8・長官司5。"
+            )
+
+    # ---- 貴州の衛に付く「屬所N」の裸名（普安衛・五開衛・安莊衛・畢節衛・赤水衛）----
+    if prov_name == "貴州":
+        guizhou_wei_notes = {
+            "普安衛": "卷120封域注「屬所四」。同卷一覧の裸名（樂民・平夷・安南・安籠）を屬所として抽出。",
+            "五開衛": "卷120封域注「屬所五」。同卷一覧の裸名（黎平・中潮・新化亮寨・隆里・新化屯）を屬所として抽出。",
+            "安莊衛": "卷120封域注「屬所一」。同卷一覧の裸名「關索嶺」を屬所として抽出。",
+            "畢節衛": "卷120封域注「屬所一」。同卷一覧の裸名「七星關」を屬所として抽出。",
+            "赤水衛": "卷120封域注「屬所四」。同卷一覧の裸名（赤水前・摩尼・阿落密・白撒）を屬所として抽出。",
+        }
+        for name, note in guizhou_wei_notes.items():
+            u = get(name)
+            if u:
+                u["garrison_source_note"] = note
+
+    return units
+
+
+def normalize_garrison_kinds(units):
+    """既存の「衛所」という曖昧な kind を、名前の末尾に従って「衛」「千戶所」に統一する。"""
+    for u in units:
+        for g in u.get("garrisons", []):
+            if g.get("kind") not in ("衛", "千戶所"):
+                g["kind"] = "衛" if g["name"].endswith("衛") else "千戶所"
 
 
 # ---------------- Detail Volume: Sizhi & Capital Distance Parser ----------------
@@ -1397,6 +1655,7 @@ def main():
     total_sub_zhou = 0
     total_garrisons = 0
     total_tusi = 0
+    total_jimi_wei = 0
     total_sizhi_verified = 0
     total_sizhi_partial_no_dist = 0
     total_sizhi_partial = 0
@@ -1410,6 +1669,8 @@ def main():
         ov_vol = tp["overview_vol"]
         ov_wt = raw_data["volumes"][str(ov_vol)]["wikitext"]
         ov_units = parse_overview_volume(pname, ov_wt)
+        apply_source_verified_subunit_patches(pname, ov_units)
+        normalize_garrison_kinds(ov_units)
 
         # Build lookup by clean_unit_key
         ov_by_key = {}
@@ -1591,20 +1852,35 @@ def main():
             sub_zhous = ou["sub_prefectures"] if ou else []
             garrisons = ou["garrisons"] if ou else []
             jimi_tusi = ou["jimi_tusi"] if ou else []
+            jimi_wei = ou.get("jimi_wei", []) if ou else []
+            former_garrisons = ou.get("former_garrisons", []) if ou else []
             decl = ou["declared_counts"] if ou else {"raw": None, "zhou": None, "xian": None, "wei": None, "suo": None, "tusi": None}
             unit_type = ou["unit_type"] if ou else infer_unit_type(uname)
+            garrison_source_note = ou.get("garrison_source_note") if ou else None
             if sub_info is not None:
                 unit_type = "屬州"  # 封域巻で親府の屬州として列挙される單位
 
-            # Verify declared vs extracted counts
+            # Verify declared vs extracted counts (州・縣・衛・所・土司)
             dx = decl.get("xian")
             dz = decl.get("zhou")
+            dw = decl.get("wei")
+            ds = decl.get("suo")
+            dt = decl.get("tusi")
             ex = len(counties)
             ez = len(sub_zhous)
-            if dx is None and dz is None:
+            ew = sum(1 for g in garrisons if g.get("kind") == "衛")
+            es = sum(1 for g in garrisons if g.get("kind") == "千戶所")
+            et = len(jimi_tusi)
+            if all(v is None for v in (dx, dz, dw, ds, dt)):
                 cv_status = "未確認"
-                cv_note = "封域注記に州縣数の明記なし" if not decl.get("raw") else None
-            elif (dx is None or dx == ex) and (dz is None or dz == ez):
+                cv_note = "封域注記に州縣・衛所・土司数の明記なし" if not decl.get("raw") else None
+            elif (
+                (dx is None or dx == ex)
+                and (dz is None or dz == ez)
+                and (dw is None or dw == ew)
+                and (ds is None or ds == es)
+                and (dt is None or dt == et)
+            ):
                 cv_status = "matched"
                 cv_note = None
             else:
@@ -1614,11 +1890,24 @@ def main():
                     parts_n.append(f"縣: 原文記載{dx} / 抽出{ex}")
                 if dz is not None and dz != ez:
                     parts_n.append(f"州: 原文記載{dz} / 抽出{ez}")
+                if dw is not None and dw != ew:
+                    parts_n.append(f"衛: 原文記載{dw} / 抽出{ew}")
+                if ds is not None and ds != es:
+                    parts_n.append(f"所: 原文記載{ds} / 抽出{es}")
+                if dt is not None and dt != et:
+                    parts_n.append(f"土司: 原文記載{dt} / 抽出{et}")
                 cv_note = "、".join(parts_n)
+                extra_note = COUNT_MISMATCH_EXPLANATIONS.get((pname, uname))
+                if extra_note:
+                    cv_note = f"{cv_note}（{extra_note}）"
                 if sub_info is None:
                     audit["count_mismatches"].append({
                         "province": pname, "unit": uname, "note": cv_note, "decl_raw": decl.get("raw"),
-                        "extracted_xian": ex, "extracted_zhou": ez,
+                        "declared_xian": dx, "extracted_xian": ex,
+                        "declared_zhou": dz, "extracted_zhou": ez,
+                        "declared_wei": dw, "extracted_wei": ew,
+                        "declared_suo": ds, "extracted_suo": es,
+                        "declared_tusi": dt, "extracted_tusi": et,
                     })
 
             count_verification = {
@@ -1627,6 +1916,12 @@ def main():
                 "extracted_xian": ex,
                 "declared_zhou": dz,
                 "extracted_zhou": ez,
+                "declared_wei": dw,
+                "extracted_wei": ew,
+                "declared_suo": ds,
+                "extracted_suo": es,
+                "declared_tusi": dt,
+                "extracted_tusi": et,
                 "note": cv_note,
             }
 
@@ -1662,6 +1957,8 @@ def main():
                 ja_parts.append(f"衛所{len(garrisons)}（屬縣とは別集計）。")
             if jimi_tusi:
                 ja_parts.append(f"羈縻・土司{len(jimi_tusi)}（屬縣とは別集計）。")
+            if jimi_wei:
+                ja_parts.append(f"羈縻衛{len(jimi_wei)}（屬縣とは別集計）。")
             if sizhi_status == "partial_no_distance":
                 ja_parts.append("四至：至先のみ記載（里数未確認）。")
             elif sizhi_status == "未確認":
@@ -1699,6 +1996,9 @@ def main():
                 "sub_prefectures": sub_zhous,
                 "garrisons": garrisons,
                 "jimi_tusi": jimi_tusi,
+                "jimi_wei": jimi_wei,
+                "former_garrisons": former_garrisons,
+                "garrison_source_note": garrison_source_note,
                 "n": len(counties),
                 "sizhi_raw": sizhi_raw,
                 "sizhi_source_vol": sizhi_vol,
@@ -1722,6 +2022,7 @@ def main():
             total_sub_zhou += len(sub_zhous)
             total_garrisons += len(garrisons)
             total_tusi += len(jimi_tusi)
+            total_jimi_wei += len(jimi_wei)
 
         # 目次獨立項目だが他府の屬州である單位（例：雲州）の詳細を、親の屬州項目へ保持
         for sub_uname, unit_obj in subordinate_unit_objs.items():
@@ -1852,6 +2153,26 @@ def main():
     }
     audit["missing_directions_breakdown"] = missing_directions_breakdown
 
+    # 要考証座標の分類（座標未登録7件と、比定地はあるが要確認の48件）
+    nv_units = [(pn, u) for pn, u in all_audit_units if u.get("coord_meta", {}).get("needs_verification")]
+    nv_unverified = [(pn, u) for pn, u in nv_units if u.get("lng") is None or u.get("lat") is None]
+    nv_by_prov = {}
+    for pn, u in nv_units:
+        nv_by_prov[pn] = nv_by_prov.get(pn, 0) + 1
+    needs_verification_breakdown = {
+        "total": len(nv_units),
+        "unverified_coords_count": len(nv_unverified),
+        "unverified_coords_units": [f"{pn}/{u['name']}" for pn, u in nv_unverified],
+        "coord_review_count": len(nv_units) - len(nv_unverified),
+        "by_province": [{"province": pn, "count": nv_by_prov[pn]} for pn in [p["name"] for p in out_provs] if pn in nv_by_prov],
+        "note": (
+            "要考証は、現代比定地はあるが遷治・水没・同城・現代市中心との乖離・羈縻土府等のため要確認の"
+            f"{len(nv_units) - len(nv_unverified)}件と、座標データ未登録（地図非表示）の{len(nv_unverified)}件の合計。"
+            "個別理由は各ユニットの coord_meta.shift_note に記載。"
+        ),
+    }
+    audit["needs_verification_breakdown"] = needs_verification_breakdown
+
     audit["totals"] = {
         "provinces": len(out_provs),
         "units": total_units,
@@ -1861,6 +2182,7 @@ def main():
         "counties": total_counties,
         "garrisons": total_garrisons,
         "jimi_tusi": total_tusi,
+        "jimi_wei": total_jimi_wei,
         "sizhi_verified": total_sizhi_verified,
         "sizhi_partial_no_distance": total_sizhi_partial_no_dist,
         "sizhi_partial": total_sizhi_partial,
@@ -1881,6 +2203,7 @@ def main():
             "li_to_km_approx": LI_TO_KM,
             "totals": audit["totals"],
             "missing_directions_breakdown": missing_directions_breakdown,
+            "needs_verification_breakdown": needs_verification_breakdown,
             "strict_policy": "推測・穴埋め禁止。Wikisource原文と照合できない項目は null / 未確認 として出力。",
         },
         "provinces": out_provs,

@@ -357,9 +357,11 @@ def build():
 
     # 府州キーの妥当性検証（屬州詳細として保持した單位キーも含む）
     valid_keys = set()
+    top_level_keys = set()
     for pv in ds["provinces"]:
         for st in pv["states"]:
             valid_keys.add(pv["name"] + "|" + st["name"])
+            top_level_keys.add(pv["name"] + "|" + st["name"])
             for z in (st.get("sub_prefectures") or []):
                 if z.get("detail"):
                     valid_keys.add(pv["name"] + "|" + z["name"])
@@ -551,6 +553,8 @@ def build():
             "title": "讀史方輿紀要 形勢・戦史レイヤー",
             "generated_by": "scripts/build_strategy_data.py",
             "xingshi_extracted": len(xingshi),
+            "xingshi_top_level_count": sum(1 for k in xingshi if k in top_level_keys),
+            "xingshi_subordinate_count": sum(1 for k in xingshi if k not in top_level_keys),
             "xingshi_with_gist": sum(1 for v in xingshi.values() if v.get("gist")),
             "xingshi_with_yaku": sum(1 for v in xingshi.values() if v.get("yaku")),
             "sites_count": len(SITES),

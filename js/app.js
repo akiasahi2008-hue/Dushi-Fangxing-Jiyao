@@ -999,21 +999,28 @@
 
     const zCount = (fu.sub_prefectures || []).length;
     const cCount = (fu.counties || []).length;
-    const wCount = (fu.garrisons || []).length;
+    const gs = fu.garrisons || [];
+    const wWei = gs.filter((g) => g.kind === '衛').length;
+    const wSuo = gs.filter((g) => g.kind === '千戶所').length;
+    const wOther = gs.length - wWei - wSuo;
+    const jwCount = (fu.jimi_wei || []).length;
     const tCount = (fu.jimi_tusi || []).length;
 
     const countParts = [];
     if (zCount) countParts.push(`${zCount}州`);
     if (cCount) countParts.push(`${cCount}縣`);
-    if (wCount) countParts.push(`${wCount}衛`);
+    if (wWei) countParts.push(`${wWei}衛`);
+    if (wSuo) countParts.push(`${wSuo}所`);
+    if (wOther) countParts.push(`${wOther}衛所`);
+    if (jwCount) countParts.push(`${jwCount}羈縻衛`);
     if (tCount) countParts.push(`${tCount}土司`);
     let countText = '';
     let countTitle = '';
     if (countParts.length) {
       countText = countParts.join('・');
-    } else if (fu.count_verification && fu.count_verification.note === '封域注記に州縣数の明記なし') {
+    } else if (fu.count_verification && ['封域注記に州縣数の明記なし', '封域注記に州縣・衛所・土司数の明記なし'].includes(fu.count_verification.note)) {
       countText = '（封域注記なし）';
-      countTitle = '封域巻の注記に州縣数等の記載がありません（缺落・省略の可能性あり）';
+      countTitle = '封域巻の注記に州縣・衛所・土司数等の記載がありません（缺落・省略の可能性あり）';
     } else if (['衛', '鎮', '宣撫司', '安撫司', '招討司', '長官司', '都指揮使司', '行都指揮使司'].includes(fu.unit_type || '')) {
       countText = '（屬下なし）';
     } else {
@@ -1075,7 +1082,7 @@
     const hCount = entries.filter(({ prov, fu }) => sgHistoryStateKeys.has(`${prov.name}|${fu.name}`)).length;
     const defs = [
       { id: '', label: 'すべて', count: total, cls: 'is-all', title: 'すべての府州を表示' },
-      { id: 'xingshi', label: '形勢論あり', count: xCount, cls: '', title: '顧祖禹の形勢論（原文抜粋＋参考要約）がある府州に絞り込み' },
+      { id: 'xingshi', label: '形勢論あり', count: xCount, cls: '', title: '顧祖禹の形勢論（原文抜粋＋参考要約）があるトップレベル府州に絞り込み（全国203件。ほかに順寧府の屬州・雲州に1件、合計204件）' },
       { id: 'history', label: '⚔ 戦史あり', count: hCount, cls: 'is-history', title: '古戦場・戦役ルートが紐づく府州に絞り込み' },
     ];
     box.innerHTML = `<span class="side-quick-label">読み物から探す</span>` + defs.map((d) => {
@@ -1110,7 +1117,8 @@
       $('dynasty-span').textContent = '卷10–123';
       $('dynasty-seat').textContent =
         `${t.provinces || RG.provinces.length}部・${t.units || 0}ユニット・${t.sub_prefectures || 0}屬州・${(t.counties || 0).toLocaleString()}屬縣` +
-        (t.garrisons ? `・${t.garrisons}衛所` : '');
+        (t.garrisons ? `・${t.garrisons}衛所` : '') +
+        (t.jimi_wei ? `・${t.jimi_wei}羈縻衛` : '');
       $('dynasty-summary').textContent =
         '明代十五部（北直〜貴州）の全ユニットを表示しています。下部の各部ボタン、一覧の見出し、または検索から個別の部・府州へ絞り込めます。';
 
@@ -1152,10 +1160,11 @@
     const nZ = p.states.reduce((a, s) => a + (s.sub_prefectures ? s.sub_prefectures.length : 0), 0);
     const nC = p.states.reduce((a, s) => a + (s.counties ? s.counties.length : 0), 0);
     const nW = p.states.reduce((a, s) => a + (s.garrisons ? s.garrisons.length : 0), 0);
+    const nJW = p.states.reduce((a, s) => a + (s.jimi_wei ? s.jimi_wei.length : 0), 0);
 
     $('dynasty-title').textContent = p.name + '方輿紀要';
     $('dynasty-span').textContent = `封域卷${p.overview_vol || '—'}`;
-    $('dynasty-seat').textContent = `${nU}ユニット・${nZ}屬州・${nC}屬縣` + (nW ? `・${nW}衛所` : '');
+    $('dynasty-seat').textContent = `${nU}ユニット・${nZ}屬州・${nC}屬縣` + (nW ? `・${nW}衛所` : '') + (nJW ? `・${nJW}羈縻衛` : '');
 
     $('dynasty-summary').textContent =
       `${p.ja || ''} 網目ポリゴン種別：${(p.boundary_meta && p.boundary_meta.label) || '仮領域（治所凸包）'}。`;
@@ -1311,7 +1320,7 @@
     // 3a) 所屬縣
     const cv = fu.count_verification || {};
     const cvBadge =
-      cv.status === 'matched' ? '<span class="badge-ok">原文記載数一致</span>' :
+      cv.status === 'matched' ? '<span class="badge-ok">封域注記と一致</span>' :
       cv.status === 'mismatch' ? `<span class="badge-warn" title="${esc(cv.note || '')}">記載差あり</span>` :
       '<span class="badge-unverif">記載数未確認</span>';
 
@@ -1346,8 +1355,8 @@
       m.className = 'muted-note';
       const cv = fu.count_verification || {};
       const declRaw = fu.declared_counts && fu.declared_counts.raw;
-      if (cv.note === '封域注記に州縣数の明記なし') {
-        m.textContent = '（屬縣なし／封域注記に州縣數の明記なし。缺落・省略の可能性あり）';
+      if (cv.note === '封域注記に州縣数の明記なし' || cv.note === '封域注記に州縣・衛所・土司数の明記なし') {
+        m.textContent = '（屬縣なし／封域注記に州縣・衛所・土司數の明記なし。缺落・省略の可能性あり）';
       } else if (declRaw) {
         m.textContent = `（屬縣なし／封域注記「${declRaw}」）`;
       } else {
@@ -1409,9 +1418,52 @@
         wrap.appendChild(tag);
       });
       frag.appendChild(wrap);
+      if (fu.garrison_source_note) {
+        const sn = document.createElement('p');
+        sn.className = 'muted-note';
+        sn.textContent = `（${fu.garrison_source_note}）`;
+        frag.appendChild(sn);
+      }
     }
 
-    // 3d) 羈縻・土司
+    // 3c-2) 舊衛・廢所（現役集計外）
+    if (fu.former_garrisons && fu.former_garrisons.length) {
+      const fTitle = document.createElement('div');
+      fTitle.className = 'fu-sec-title';
+      fTitle.innerHTML = `<span>舊・廢衛所（${fu.former_garrisons.length}）※現役集計外</span>`;
+      frag.appendChild(fTitle);
+      const fWrap = document.createElement('div');
+      fWrap.className = 'fu-tag-list';
+      fu.former_garrisons.forEach((w) => {
+        const tag = document.createElement('span');
+        tag.className = 'tag-wei';
+        tag.style.opacity = '0.68';
+        tag.textContent = w.name;
+        if (w.note) tag.title = w.note;
+        fWrap.appendChild(tag);
+      });
+      frag.appendChild(fWrap);
+    }
+
+    // 3d) 羈縻衛（行都司の羈縻衛。土司とは別集計）
+    if (fu.jimi_wei && fu.jimi_wei.length) {
+      const jwTitle = document.createElement('div');
+      jwTitle.className = 'fu-sec-title';
+      jwTitle.innerHTML = `<span>羈縻衛（${fu.jimi_wei.length}）※屬縣・土司とは別集計</span>`;
+      frag.appendChild(jwTitle);
+      const jwWrap = document.createElement('div');
+      jwWrap.className = 'fu-tag-list';
+      fu.jimi_wei.forEach((w) => {
+        const tag = document.createElement('span');
+        tag.className = 'tag-tusi';
+        tag.textContent = w.name;
+        if (w.note) tag.title = w.note;
+        jwWrap.appendChild(tag);
+      });
+      frag.appendChild(jwWrap);
+    }
+
+    // 3e) 羈縻・土司
     if (fu.jimi_tusi && fu.jimi_tusi.length) {
       const tTitle = document.createElement('div');
       tTitle.className = 'fu-sec-title';
@@ -3050,9 +3102,11 @@
     if ($('lsrc-strategy')) {
       const localCount = SG.sites.filter((s) => s.local).length;
       const subCount = SG.eras.reduce((n, e) => n + (e.subEras || []).length, 0);
+      const xsAll = meta.xingshi_extracted || Object.keys(SG.xingshi || {}).length;
+      const xsSub = typeof meta.xingshi_subordinate_count === 'number' ? meta.xingshi_subordinate_count : 0;
       $('lsrc-strategy').textContent =
         `史跡 ${SG.sites.length}件（うち局地戦・史跡 ${localCount}件）／戦役 ${SG.campaigns.length}件・時代${SG.eras.length}区分・子区分${subCount}／` +
-        `形勢論 ${meta.xingshi_extracted || Object.keys(SG.xingshi || {}).length}府州（原文抽出＋参考要約）`;
+        `形勢論 ${xsAll}件（トップレベル府州${xsAll - xsSub}${xsSub ? `＋順寧府屬州・雲州${xsSub}` : ''}。原文抽出＋参考要約）`;
     }
 
     // 時代チップ
@@ -3226,7 +3280,13 @@
           idx.push({ name: c.name, type: '屬縣', pi, fi, parent: s.name });
         });
         (s.garrisons || []).forEach((w) => {
-          idx.push({ name: w.name, type: '衛所', pi, fi, parent: s.name });
+          idx.push({ name: w.name, type: w.kind === '衛' ? '衛' : '衛所', pi, fi, parent: s.name });
+        });
+        (s.former_garrisons || []).forEach((w) => {
+          idx.push({ name: w.name, type: '舊・廢衛所', pi, fi, parent: s.name });
+        });
+        (s.jimi_wei || []).forEach((w) => {
+          idx.push({ name: w.name, type: '羈縻衛', pi, fi, parent: s.name });
         });
         (s.jimi_tusi || []).forEach((t) => {
           idx.push({ name: t.name, type: '羈縻', pi, fi, parent: s.name });
@@ -3605,13 +3665,44 @@
     }));
     const typeSummary = Object.entries(typeCounts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}${v}`).join('・');
 
+    // 要考証55件の分類（座標未登録7＋現代比定地の要確認48）
+    const nvb = (RG.meta && RG.meta.needs_verification_breakdown) || null;
+    let needsVerifNote = '';
+    if (nvb) {
+      const unvNames = (nvb.unverified_coords_units || []).map((x) => x.split('/').pop()).join('・');
+      const provCounts = (nvb.by_province || []).map((x) => `${x.province}${x.count}`).join('・');
+      needsVerifNote =
+        `要考証<strong>${nvb.total || 0}件</strong>は、座標未登録（地図非表示）<strong>${nvb.unverified_coords_count || 0}件</strong>` +
+        `（${esc(unvNames)}）と、現代比定地はあるが遷治・水没・同城・現代市中心との乖離・羈縻土府等のため要確認の` +
+        `<strong>${nvb.coord_review_count || 0}件</strong>（部別：${esc(provCounts)}）の合計です。個別理由は各府州カードの座標・境界欄に表示しています。`;
+    } else {
+      needsVerifNote =
+        `要考証<strong>${t.needs_verification_coords || 0}件</strong>は、座標未確定の<strong>${t.unverified_coords || 0}件</strong>を含みます。`;
+    }
+
+    // 形勢論204件（トップレベル府州203＋順寧府の屬州・雲州1）
+    const xsObj = (SG && SG.xingshi) || {};
+    const xsTotal = (SG && SG.meta && SG.meta.xingshi_extracted) || Object.keys(xsObj).length;
+    const xsSubCount = (SG && SG.meta && typeof SG.meta.xingshi_subordinate_count === 'number')
+      ? SG.meta.xingshi_subordinate_count
+      : (Object.keys(xsObj).includes('雲南|雲州') ? 1 : 0);
+    const xsTopCount = Math.max(0, xsTotal - xsSubCount);
+    const campaignList = (SG && Array.isArray(SG.campaigns))
+      ? SG.campaigns.map((c) => `${c.name}（${c.years || '年未詳'}）`).join('、')
+      : '';
+    const mismatchNames = [];
+    (RG.provinces || []).forEach((p) => (p.states || []).forEach((s) => {
+      if (s.count_verification && s.count_verification.status === 'mismatch') mismatchNames.push(`${p.name}／${s.name}`);
+    }));
+
     body.innerHTML =
       `<h3 style="color:var(--vermilion);font-size:13px;margin:0 0 6px;">出典・データ処理に関する注記</h3>` +
       `<ul style="margin:0 0 10px;padding-left:18px;">` +
-        `<li><strong>底本・対象範囲：</strong>顧祖禹『讀史方輿紀要』に基づく明代天下輿図（<a href="${esc((RG.meta && RG.meta.source_url) || 'https://zh.wikisource.org/wiki/讀史方輿紀要')}" target="_blank" rel="noopener noreferrer">Wikisource</a> 目次 revid: <code>${esc(RG.meta && RG.meta.source_toc_revid)}</code>）。旧171府州に直隸州・太平府・鎮衛等41ユニットを加えた全<strong>${t.units || 0}ユニット</strong>（本巻${t.core_vol_units || 0}・附巻${t.appendix_vol_units || 0}、屬州${t.sub_prefectures || 0}・屬縣${(t.counties || 0).toLocaleString()}・衛所${t.garrisons || 0}・羈縻土司${t.jimi_tusi || 0}）。</li>` +
+        `<li><strong>底本・対象範囲：</strong>顧祖禹『讀史方輿紀要』に基づく明代天下輿図（<a href="${esc((RG.meta && RG.meta.source_url) || 'https://zh.wikisource.org/wiki/讀史方輿紀要')}" target="_blank" rel="noopener noreferrer">Wikisource</a> 目次 revid: <code>${esc(RG.meta && RG.meta.source_toc_revid)}</code>）。旧171府州に直隸州・太平府・鎮衛等41ユニットを加えた全<strong>${t.units || 0}ユニット</strong>（本巻${t.core_vol_units || 0}・附巻${t.appendix_vol_units || 0}、屬州${t.sub_prefectures || 0}・屬縣${(t.counties || 0).toLocaleString()}・衛所${t.garrisons || 0}・羈縻衛${t.jimi_wei || 0}・羈縻土司${t.jimi_tusi || 0}）。</li>` +
         `<li><strong>集計基準：</strong>府州・鎮衛の内訳は${esc(typeSummary || '—')}。各件数は封域巻（巻10〜123）の記載に基づく抽出集計で、『明史』地理志の府159・州240・縣1,144（一説に1,214）とは底本・年代・集計単位が異なるため一致しません。屬州${t.sub_prefectures || 0}には、卷113封域で順寧府の屬州（順寧府「屬州一」）として列挙され卷118本文に「屬順寧府」と明記される雲州を含みます（トップレベル府州からは除外し、四至等の詳細を順寧府の屬州項目へ保持）。雲南附巻（卷119）の7件は附巻ユニット、卷112（安南等の外國附考）は両京十三省の外側にあたるため集計対象外です。地図の基準年は1600年（明・萬曆28年）で、府州名は明代の改置（尋甸府＝成化十二年改置、遵義府・平越軍民府＝播州の役後）を反映しています。</li>` +
-        `<li><strong>解析・監査方針：</strong>巻番号のズレ修正、屬州・屬縣・衛所の分離、四至と里程の抽出を行ったうえで、原文にない数値の推測補完は行っていません。底本側の缺字・誤記疑い（京師・南京里程フラグ<strong>${t.capital_flags || 0}件</strong>、封域記載差<strong>${t.count_mismatches || 0}件</strong>）、および独立した四至里数記述のない項目（全${t.units || 0}中<strong>${t.sizhi_missing || 0}件</strong>）は未確認・要照合フラグとして保持しています。</li>` +
-        `<li><strong>位置・境界の信頼度：</strong>座標は現代地名等へ投影した概略値を含むため、遷治・ダム水没・羈縻土司等に該当する<strong>${t.needs_verification_coords || 0}件</strong>は要考証（◈）とし、座標未確定の<strong>${t.unverified_coords || 0}件</strong>は地図上へ非表示としています。境界線（部の凸包・四至里程ポリゴン）は可視化用の参考表示（自動生成仮ポリゴン・非外部史料）であり、厳密な史料境界を確定するものではありません。</li>` +
+        `<li><strong>衛所・土司の数え方：</strong>封域注記の「在郭內」「別見」「附見」に記された衛所も、原典の該当注記・詳細巻の見出しに基づいて抽出しています。遼東都司＝屬衛25（定遼五衛・東寧衛・廣寧三衛・廣寧後屯衛・廣寧左屯衛・遼海衛等の同城衛を含む）・屬州2（自在州・安樂州。卷37の見出しは「安東州」）、萬全都司＝現役屬衛15・屬所3（同城4衛・別見4衛・龍門所・廣昌所・美峪所）で、興和所（卷18「今所廢」）・舊開平衛・舊大寧衛は現役集計外の舊・廢衛所として別記、陝西行都司＝甘州五衛に分けた12衛（封域注記は「屬衛七」だが同巻一覧8衛・卷63本文12衛）・屬所4・羈縻衛5、四川行都司＝屬衛6・屬所8・長官司5としています。貴州の普安衛・五開衛・安莊衛・畢節衛・赤水衛の「屬所」15（樂民・平夷等）は羈縻土司ではなく千戶所として収録。封域一覧で「左能寨落恐甸」と連結された臨安府の土司は、卷115の見出し（左能寨長官司・落恐甸長官司）に従い2件に分割しています。屬州${t.sub_prefectures || 0}は遼東都司の2州を含みます。</li>` +
+        `<li><strong>解析・監査方針：</strong>巻番号のズレ修正、屬州・屬縣・衛所の分離、四至と里程の抽出を行ったうえで、原文にない数値の推測補完は行っていません。各ユニットの<code>count_verification</code>は封域注記の宣言数（州・縣・衛・所・土司）と抽出リスト（屬州・屬縣・現役衛所・羈縻土司）を照合したものです。底本側の缺字・誤記疑い（京師・南京里程フラグ<strong>${t.capital_flags || 0}件</strong>、封域記載差<strong>${t.count_mismatches || 0}件</strong>${mismatchNames.length ? `：${esc(mismatchNames.join('、'))}` : ''}）、および独立した四至里数記述のない項目（全${t.units || 0}中<strong>${t.sizhi_missing || 0}件</strong>）は未確認・要照合フラグとして保持しています。記載差のあるものは注記と同巻一覧の食い違い、または注記と詳細巻の記載差で、抽出漏れではありません。</li>` +
+        `<li><strong>位置・境界の信頼度：</strong>${needsVerifNote}境界線（部の凸包・四至里程ポリゴン）は可視化用の参考表示（自動生成仮ポリゴン・非外部史料）であり、厳密な史料境界を確定するものではありません。</li>` +
         `<li><strong>免責事項：</strong>本ページの解析結果・集計値・地図描画の正確性や完全性は保証しません。研究・刊行等に利用される場合は、必ず各巻の原文および校勘記と突き合わせてください。</li>` +
       `</ul>` +
       `<div class="stat-grid">` +
@@ -3620,6 +3711,7 @@
         `<div class="stat-cell"><div class="stat-num">${t.sub_prefectures || 0}</div><div class="stat-lbl">屬州（分離）</div></div>` +
         `<div class="stat-cell"><div class="stat-num">${(t.counties || 0).toLocaleString()}</div><div class="stat-lbl">屬縣（分離）</div></div>` +
         `<div class="stat-cell"><div class="stat-num">${t.garrisons || 0}</div><div class="stat-lbl">衛所（分離）</div></div>` +
+        `<div class="stat-cell"><div class="stat-num">${t.jimi_wei || 0}</div><div class="stat-lbl">羈縻衛</div></div>` +
         `<div class="stat-cell"><div class="stat-num">${t.jimi_tusi || 0}</div><div class="stat-lbl">羈縻・土司</div></div>` +
         `<div class="stat-cell"><div class="stat-num">${t.sizhi_verified || 0}</div><div class="stat-lbl">四至照合済</div></div>` +
         `<div class="stat-cell"><div class="stat-num">${t.sizhi_missing || 0}</div><div class="stat-lbl">四至欠損</div></div>` +
@@ -3634,7 +3726,7 @@
         `<li><strong>原文四至ベクトル（デフォルトON）</strong>：『讀史方輿紀要』の点・方位・里数を忠実に描画（実線＝収録治所へ連結、破線＝方位角投影）。</li>` +
         `<li>${chgisNoteHtml}</li>` +
         (CP && CP.meta ? `<li><strong>属県ポイントレイヤー（デフォルトOFF・拡大${COUNTY_MIN_ZOOM}×以上で表示）</strong>：全<strong>${CP.meta.total.toLocaleString()}</strong>属県（府直轄${CP.meta.direct_fu_count}・州配下${CP.meta.under_zhou_count}）／配置済<strong>${CP.meta.placed_count.toLocaleString()}</strong>・<code>coords_verified</code> <strong>${CP.meta.coords_verified}</strong>・<code>needs_verification</code> <strong>${CP.meta.needs_verification}</strong>（うち未確認非表示 <strong>${CP.meta.unverified_null}</strong>）。出典：${esc(CP.meta.source)}</li>` : '') +
-        (SG ? `<li><strong>形勢・戦史レイヤー（初期表示OFF・左上「⚔ 戦役 ${SG.campaigns.length}件」からもON可）</strong>：形勢論 <strong>${(SG.meta && SG.meta.xingshi_extracted) || Object.keys(SG.xingshi || {}).length}</strong>府州（Wikisource原文から自動抽出・OpenCC s2t 正規化、日本語要約 gist は全抽出府州に人手付与）／史跡 <strong>${SG.sites.length}</strong>件（古戦場・関隘・城塞・渡河点。うち局地戦・史跡 <strong>${SG.sites.filter((s) => s.local).length}</strong>件）／戦役 <strong>${SG.campaigns.length}</strong>件（時代<strong>${SG.eras.length}</strong>区分・子区分<strong>${SG.eras.reduce((n, e) => n + (e.subEras || []).length, 0)}</strong>）。「すべて」は全史跡を薄く表示（ルートなし。低倍率では主要のみ、拡大${SG_SITE_ALL_ZOOM}×以上で全件）、時代選択では該当史跡とその時代の戦役ルートを細い破線で背景表示、戦役選択では選択戦役のルートのみ太い実線＋矢印＋番号＋アニメーションで表示し同時代の他戦役を薄い背景にします（他時代は生成しません）。史跡・戦役には年・対戦勢力・結果・出典巻・府州キー・原典抜粋・位置確度・ルート根拠（原文記述／地形推定）を付与し、原典抜粋はビルド時に原文と部分一致を検証しています。背景地図・座標は明代基準の比定であり、時代別レイヤーは戦史・要衝の抽出表示で当時の国境線・勢力範囲ではありません。${esc((SG.meta && SG.meta.note) || '')}</li>` : '') +
+        (SG ? `<li><strong>形勢・戦史レイヤー（初期表示OFF・左上「⚔ 戦役 ${SG.campaigns.length}件」からもON可）</strong>：形勢論 <strong>${xsTotal}</strong>件（トップレベル府州<strong>${xsTopCount}</strong>＋順寧府の屬州・雲州<strong>${xsSubCount}</strong>。Wikisource原文から自動抽出・OpenCC s2t 正規化、日本語要約 gist は全抽出項目に人手付与）／史跡 <strong>${SG.sites.length}</strong>件（古戦場・関隘・城塞・渡河点。うち局地戦・史跡 <strong>${SG.sites.filter((s) => s.local).length}</strong>件）／戦役 <strong>${SG.campaigns.length}</strong>件（時代<strong>${SG.eras.length}</strong>区分・子区分<strong>${SG.eras.reduce((n, e) => n + (e.subEras || []).length, 0)}</strong>${campaignList ? `：${esc(campaignList)}` : ''}）。「すべて」は全史跡を薄く表示（ルートなし。低倍率では主要のみ、拡大${SG_SITE_ALL_ZOOM}×以上で全件）、時代選択では該当史跡とその時代の戦役ルートを細い破線で背景表示、戦役選択では選択戦役のルートのみ太い実線＋矢印＋番号＋アニメーションで表示し同時代の他戦役を薄い背景にします（他時代は生成しません）。史跡・戦役には年・対戦勢力・結果・出典巻・府州キー・原典抜粋・位置確度・ルート根拠（原文記述／地形推定）を付与し、原典抜粋はビルド時に原文と部分一致を検証しています。背景地図・座標は明代基準の比定であり、時代別レイヤーは戦史・要衝の抽出表示で当時の国境線・勢力範囲ではありません。${esc((SG.meta && SG.meta.note) || '')}</li>` : '') +
       `</ul>`;
   }
 

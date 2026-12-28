@@ -4,24 +4,25 @@
     "source_url": "https://zh.wikisource.org/wiki/讀史方輿紀要",
     "source_toc_revid": 8730435,
     "fetched_at": "2026-12-25T02:01:09.244281+00:00",
-    "built_at": "2026-12-28T02:24:27.141880+00:00",
+    "built_at": "2026-12-28T03:51:32.648498+00:00",
     "li_to_km_approx": 0.576,
     "totals": {
       "provinces": 15,
       "units": 212,
       "core_vol_units": 205,
       "appendix_vol_units": 7,
-      "sub_prefectures": 216,
+      "sub_prefectures": 218,
       "counties": 1171,
-      "garrisons": 56,
-      "jimi_tusi": 127,
+      "garrisons": 101,
+      "jimi_tusi": 120,
+      "jimi_wei": 5,
       "sizhi_verified": 200,
       "sizhi_partial_no_distance": 6,
       "sizhi_partial": 0,
       "sizhi_missing": 12,
       "needs_verification_coords": 55,
       "unverified_coords": 7,
-      "count_mismatches": 4,
+      "count_mismatches": 5,
       "capital_flags": 15
     },
     "missing_directions_breakdown": {
@@ -231,6 +232,71 @@
         "unverified_coords_only_units": []
       }
     },
+    "needs_verification_breakdown": {
+      "total": 55,
+      "unverified_coords_count": 7,
+      "unverified_coords_units": [
+        "雲南/南甸宣撫司",
+        "雲南/干崖宣撫司",
+        "雲南/隴川宣撫司",
+        "雲南/孟定府",
+        "雲南/耿馬安撫司",
+        "雲南/孟艮府",
+        "雲南/孟密宣撫司"
+      ],
+      "coord_review_count": 48,
+      "by_province": [
+        {
+          "province": "北直",
+          "count": 4
+        },
+        {
+          "province": "南直",
+          "count": 3
+        },
+        {
+          "province": "山東",
+          "count": 1
+        },
+        {
+          "province": "河南",
+          "count": 2
+        },
+        {
+          "province": "陝西",
+          "count": 3
+        },
+        {
+          "province": "四川",
+          "count": 8
+        },
+        {
+          "province": "湖廣",
+          "count": 4
+        },
+        {
+          "province": "江西",
+          "count": 4
+        },
+        {
+          "province": "浙江",
+          "count": 2
+        },
+        {
+          "province": "廣西",
+          "count": 5
+        },
+        {
+          "province": "雲南",
+          "count": 14
+        },
+        {
+          "province": "貴州",
+          "count": 5
+        }
+      ],
+      "note": "要考証は、現代比定地はあるが遷治・水没・同城・現代市中心との乖離・羈縻土府等のため要確認の48件と、座標データ未登録（地図非表示）の7件の合計。個別理由は各ユニットの coord_meta.shift_note に記載。"
+    },
     "strict_policy": "推測・穴埋め禁止。Wikisource原文と照合できない項目は null / 未確認 として出力。"
   },
   "provinces": [
@@ -421,6 +487,12 @@
             "extracted_xian": 22,
             "declared_zhou": 5,
             "extracted_zhou": 5,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -621,6 +693,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 22,
           "sizhi_raw": "順天府，東至永平府五百五十里，南至河間府四百十里，西至保定府易州二百十四里，北至延慶州百八十里，東南至天津衛三百三十里，西南至保定府三百三十里，西北至萬全都指揮使司三百五十里，東北至古北口二百四十里。自府治至南京二千五百五十里。",
           "sizhi_source_vol": 11,
@@ -853,6 +928,12 @@
             "extracted_xian": 17,
             "declared_zhou": 3,
             "extracted_zhou": 3,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -995,6 +1076,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 17,
           "sizhi_raw": "保定府，東至河間府靜海縣三百五十里，東南至河間府二百十里，西南至真定府定州百五十里，西北至山西蔚州二百八十里，北至保安州二百六十里。自府治至京師三百三十里，至南京二千四百五十里。",
           "sizhi_source_vol": 12,
@@ -1178,6 +1262,12 @@
             "extracted_xian": 16,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -1306,6 +1396,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 16,
           "sizhi_raw": "河間府，東至海豐縣三百里，南至山東德州二百五十里，西南至真定府冀州二百三十里，西至真定府定州二百有八里，西北至保定府安州百二十里。自府治至京師四百十里，至南京二千一百四十里。",
           "sizhi_source_vol": 13,
@@ -1489,6 +1582,12 @@
             "extracted_xian": 27,
             "declared_zhou": 5,
             "extracted_zhou": 5,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -1721,6 +1820,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 27,
           "sizhi_raw": "真定府，東至河間府三百五十里，南至順德府二百八十里，西至山西太原府五百十里，西北至山西蔚州四百二十里，東北至保定府三百里。自府治至京師六百三十里，至南京二千二百里。",
           "sizhi_source_vol": 14,
@@ -1904,6 +2006,12 @@
             "extracted_xian": 9,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -1965,6 +2073,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 9,
           "sizhi_raw": "順德府，東至廣平府清河縣二百四十里，南至廣平府百二十里，西南至廣平府邯鄲縣百二十里，西至山西遼州二百四十里，西北至真定府井陘縣二百里，北至真定府趙州百五十里。自府治至京師一千里，至南京一千七百二十里。",
           "sizhi_source_vol": 15,
@@ -2165,6 +2276,12 @@
             "extracted_xian": 9,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -2226,6 +2343,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 9,
           "sizhi_raw": "廣平府，東至山東臨清州百五十里，東南至大名府百二十里，西南至河南彰德府百八十里，西至河南磁州百二十里，西北至順德府亦百二十里。自府治至京師一千里，至南京一千六百七十五里。",
           "sizhi_source_vol": 15,
@@ -2409,6 +2529,12 @@
             "extracted_xian": 10,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -2488,6 +2614,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 10,
           "sizhi_raw": "大名府，東至山東東昌府一百八十里，南至河南開封府三百二十里，西南至河南衛輝府二百八十里，西至河南彰德府二百二十里，西北至廣平府一百二十里，東北至廣平府清河縣二百十里。自府治至京師一千一百六十里，至南京一千六百五十里。",
           "sizhi_source_vol": 16,
@@ -2688,6 +2817,12 @@
             "extracted_xian": 5,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -2736,6 +2871,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "永平府，東至山海關一百八十里，南至海岸百六十里，西至順天府薊州三百里，北至桃林口六十里，東北至廢營州六百九十里。自府治至京師五百五十里，至南京三千一百五十里。",
           "sizhi_source_vol": 17,
@@ -2919,12 +3057,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "保安州，東至延慶州坌道口百二十里，西南至山西蔚州二百里，西至蔚州界深井堡百四十里，北至宣府界泥河七十里。自州治至京師三百里，至南京二千七百七十里。",
           "sizhi_source_vol": 17,
@@ -3091,6 +3238,12 @@
             "extracted_xian": 1,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -3104,6 +3257,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 1,
           "sizhi_raw": "延慶州，東至四海治一百二十里，南至居庸關五十里，西至保安州沙城界百里，北至雲州上谷百三十里。自州治至京師一百八十里，至南京二千九百三十里。",
           "sizhi_source_vol": 17,
@@ -3265,11 +3421,17 @@
             "tusi": null
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": 15,
+            "extracted_wei": 15,
+            "declared_suo": 3,
+            "extracted_suo": 3,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
@@ -3278,7 +3440,17 @@
             {
               "name": "宣府左衛",
               "kind": "衛",
-              "note": "附郭。又有宣府右衛、前衛及興和所，俱在郭內。"
+              "note": "卷10宣府左衛注「又有宣府右衛、前衛及興和所，俱在郭內」。"
+            },
+            {
+              "name": "宣府右衛",
+              "kind": "衛",
+              "note": "卷10宣府左衛注。卷18「附郭。今左、右二衛省」。"
+            },
+            {
+              "name": "宣府前衛",
+              "kind": "衛",
+              "note": "卷10宣府左衛注。卷18「附郭。今仍設前衛」。"
             },
             {
               "name": "萬全左衛",
@@ -3293,12 +3465,22 @@
             {
               "name": "懷安衛",
               "kind": "衛",
-              "note": "又保安右衛在郭內。"
+              "note": null
+            },
+            {
+              "name": "保安右衛",
+              "kind": "衛",
+              "note": "卷10懷安衛注「保安右衛在郭內」。卷18「在懷安城內」。"
             },
             {
               "name": "懷來衛",
               "kind": "衛",
-              "note": "又延慶右衛在郭內。"
+              "note": null
+            },
+            {
+              "name": "延慶右衛",
+              "kind": "衛",
+              "note": "卷10懷來衛注「延慶右衛在郭內」。卷18「在懷來城內」。"
             },
             {
               "name": "開平衛",
@@ -3308,25 +3490,64 @@
             {
               "name": "龍門衛",
               "kind": "衛",
-              "note": "蔚州、延慶左、永寧、保安四衛別見。"
+              "note": "卷10注「蔚州、延慶左、永寧、保安四衛別見」。"
+            },
+            {
+              "name": "蔚州衛",
+              "kind": "衛",
+              "note": "卷10龍門衛注「別見」。卷44「宣德五年改隸萬全都司」。"
+            },
+            {
+              "name": "延慶左衛",
+              "kind": "衛",
+              "note": "卷10龍門衛注「延慶左…別見」。卷17延慶衛条注「又有延慶左衛…宣德五年移入永寧縣」。"
+            },
+            {
+              "name": "永寧衛",
+              "kind": "衛",
+              "note": "卷10龍門衛注「別見」。卷17「在永寧縣治西」。"
+            },
+            {
+              "name": "保安衛",
+              "kind": "衛",
+              "note": "卷10龍門衛注「別見」。卷17「在州治西北」。"
             },
             {
               "name": "龍門所",
-              "kind": "衛所",
-              "note": "廣昌、美峪二所別見。長安嶺、雕鶚、赤城、雲州、馬營五堡附見。"
+              "kind": "千戶所",
+              "note": "卷10「龍門所」。卷18「龍門守禦千戶所」。"
             },
             {
-              "name": "舊開平衛",
-              "kind": "衛",
-              "note": "附。"
+              "name": "廣昌所",
+              "kind": "千戶所",
+              "note": "卷10龍門所注「廣昌、美峪二所別見」。卷44廣昌守禦千戶所。"
             },
             {
-              "name": "舊大寧衛",
-              "kind": "衛",
-              "note": "附。"
+              "name": "美峪所",
+              "kind": "千戶所",
+              "note": "卷10龍門所注「美峪…別見」。卷17「美峪守禦千戶所」。"
             }
           ],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [
+            {
+              "name": "興和所",
+              "kind": "廢所",
+              "note": "卷10宣府左衛注「興和所俱在郭內」。卷18「今所廢」のため現役屬所3に含めない。"
+            },
+            {
+              "name": "舊開平衛",
+              "kind": "舊衛",
+              "note": "卷10「舊開平衛，附」。卷18「廢開平衛」。"
+            },
+            {
+              "name": "舊大寧衛",
+              "kind": "舊衛",
+              "note": "卷10「舊大寧衛，附」。卷18「廢大寧衛」。"
+            }
+          ],
+          "garrison_source_note": "封域注記（卷10「屬衛十五，所三」）の「在郭內」「別見」「附見」を原典に基づき展開。現役は屬衛15（同城4衛・別見4衛を含む）・屬所3（龍門所・廣昌所・美峪所）。興和所は卷18に「今所廢」、舊開平衛・舊大寧衛は「附」のため現役集計から分け、舊・廢衛所として表示。",
           "n": 0,
           "sizhi_raw": "萬全都指揮使司，東至延慶州四海治三百三十里，南至山西廣昌千户所四百五十里，西南至山西大同府四百三十里，北至長峪口四十里。自司治至京師三百五十里，至南京二千九百里。",
           "sizhi_source_vol": 18,
@@ -3449,7 +3670,7 @@
             ],
             "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
           },
-          "ja_summary": "北直方輿紀要に属する都指揮使司。底本：卷十八。衛所10（屬縣とは別集計）。"
+          "ja_summary": "北直方輿紀要に属する都指揮使司。底本：卷十八。衛所18（屬縣とは別集計）。"
         }
       ]
     },
@@ -3673,6 +3894,12 @@
             "extracted_xian": 8,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -3728,6 +3955,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 8,
           "sizhi_raw": "應天府，東北至鎮江府二百里，西南至太平府一百三十五里，西至和州一百三十里，西北至滁州一百四十五里，東北至揚州府二百二十里，至京師二千五百五十里。",
           "sizhi_source_vol": 20,
@@ -3904,6 +4134,12 @@
             "extracted_xian": 13,
             "declared_zhou": 5,
             "extracted_zhou": 5,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -4041,6 +4277,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 13,
           "sizhi_raw": "鳳陽府東至淮安府四百里，東南至滁州二百二十里，西南至廬州府二百七十里，西至河南陳州七百二十里，北至徐州四百十八裡，西北至河南歸德府五百二十里。自府治至京師二千里，至江寧府三百三十里。",
           "sizhi_source_vol": 21,
@@ -4241,6 +4480,12 @@
             "extracted_xian": 9,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -4324,6 +4569,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 9,
           "sizhi_raw": "淮安府東至海岸二百三十里，南至揚州府三百二十里，西至鳳陽府泗州百九十里，北至山東莒州五百九十里，西北至山東沂州五百四十里。自府治至京師二千五十里，至南京五百里。",
           "sizhi_source_vol": 22,
@@ -4507,6 +4755,12 @@
             "extracted_xian": 7,
             "declared_zhou": 3,
             "extracted_zhou": 3,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -4588,6 +4842,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "揚州府，東至海三百六十里，南渡江至鎮江府五十里，西至滁州二百六十里，西北至鳳陽府泗州二百十里，北至淮安府三百二十里。自府治至應天府二百二十里，至京師二千三百二十里。",
           "sizhi_source_vol": 23,
@@ -4771,6 +5028,12 @@
             "extracted_xian": 7,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -4831,6 +5094,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "蘇州府，東至海岸百五十里，東南至松江府百八十里，南至浙江嘉興府百三十里，西南至浙江湖州府二百十里，西北至常州府百九十里，北過江至揚州府通州二百七十里。自府治至江寧府五百六十里，至京師二千九百五十里。",
           "sizhi_source_vol": 24,
@@ -5031,6 +5297,12 @@
             "extracted_xian": 3,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -5056,6 +5328,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "松江府，東至海岸百里，西南至浙江嘉興府百二十里，西北至蘇州府百八十里，北至蘇州府太倉州百三十五里。自府治至應天府七百七十里，至京師三千四百里。",
           "sizhi_source_vol": 24,
@@ -5222,6 +5497,12 @@
             "extracted_xian": 5,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -5259,6 +5540,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "常州府，東南至蘇州府百九十里，西南至廣德州二百八十里，西北至鎭江府百八十里，西北渡江至揚州府二百三十七里，東北至揚州府通州三百九十里，自府治至應天府三百六十里，至京師二千七百二十里。",
           "sizhi_source_vol": 25,
@@ -5437,6 +5721,12 @@
             "extracted_xian": 3,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -5462,6 +5752,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "鎭江府，東南至常州府百八十里，西南至寧國府四百五十里，西至江寧府二百里，北渡江至揚州府五十里。自府治至應天府見上，至京師二千三百里。",
           "sizhi_source_vol": 25,
@@ -5609,6 +5902,12 @@
             "extracted_xian": 6,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -5674,6 +5973,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "東至滁州二百六十里，東南至和州二百八十里，南至安慶府三百六十里，西南至湖廣黄州府八百十里，西至河南光州六百里，西北至鳳陽府壽州百七十里，東北至鳳陽府二百七十里。自府治至江寧府五百十里，至京師二千六百里 。",
           "sizhi_source_vol": 26,
@@ -5891,6 +6193,12 @@
             "extracted_xian": 6,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -5934,6 +6242,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "安慶府 東北至廬州府無為州三百二十里，西南至江西九江府四百十里，西至湖廣蕲州三百里，北至廬州府三百六十里，東南至池州府百二十里。自府治至江寧府六百五十里，至京師三千一百八十五里 。",
           "sizhi_source_vol": 26,
@@ -6117,6 +6428,12 @@
             "extracted_xian": 3,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -6142,6 +6459,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "太平府 东至江宁府溧水县百六十里，南至宁国府百七十五里，西南至池州府四百五十里，西北至和州九十里。自府治至京师二千五百九十里，至南京百三十五里 。",
           "sizhi_source_vol": 27,
@@ -6291,6 +6611,12 @@
             "extracted_xian": 6,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -6334,6 +6660,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "池州府 东至宁国府三百二十里，南至江西饶州府浮梁县三百八十里，西南至江西九江府五百五十里，西至安庆府百二十里，东北至太平府四百五十里。自府治至江宁府五百五十里，至京师三千一百五十里 。",
           "sizhi_source_vol": 27,
@@ -6517,6 +6846,12 @@
             "extracted_xian": 6,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -6560,6 +6895,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "寧國府東至浙江湖州府三百五十七里，南至徽州府三百三十里，西至池州府三百二十里，北至太平府百七十五里，東北至廣德州二百二十里。自府治至江寧府三百十里，至京師二千七百五十里。",
           "sizhi_source_vol": 28,
@@ -6743,6 +7081,12 @@
             "extracted_xian": 6,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -6786,6 +7130,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "徽州府東至浙江杭州府四百七十五里，南至浙江嚴州府淳安縣百八十里，西南至江西饒州府六百里，西北至池州府三百九十里，北至寧國府三百三十里。自府治至江寧府七百里，至京師三千一百里。",
           "sizhi_source_vol": 28,
@@ -6969,6 +7316,12 @@
             "extracted_xian": 4,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -7000,6 +7353,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "徐州，東至淮安府邳州百八十里，西南至鳳陽府壽州四百八十里，西至河南歸德府五百十里，北至山東兗州府三百六十里。自州治至江寧府一千里，至京師二千里。",
           "sizhi_source_vol": 29,
@@ -7166,6 +7522,12 @@
             "extracted_xian": 2,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -7185,6 +7547,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "滁州，東至揚州府二百六十里，南至和州一百五十里，西至廬州府二百六十里，西北至鳳陽府二百二十里，北至鳳陽府泗州二百十四里。自州治至江寧府一百四十五里，至京師二千二百里。",
           "sizhi_source_vol": 29,
@@ -7368,6 +7733,12 @@
             "extracted_xian": 1,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -7381,6 +7752,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 1,
           "sizhi_raw": "和州，東北至揚州府三百二十里，東南渡江至太平府六十里，西南至廬州府無爲州百五十里，西北至廬州府二百八十里，北至滁州百五十里。自州治至江寧府百三十里，至京師二千三百五十里。",
           "sizhi_source_vol": 29,
@@ -7564,6 +7938,12 @@
             "extracted_xian": 1,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -7577,6 +7957,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 1,
           "sizhi_raw": "廣德州，東至浙江湖州府一百六十里，南至湖州府安吉州百二十里，西至寧國府二百二十里，北至江寧府溧陽縣百五十里。自州治至江寧府五百里，至京師三千里。",
           "sizhi_source_vol": 29,
@@ -7872,6 +8255,12 @@
             "extracted_xian": 26,
             "declared_zhou": 4,
             "extracted_zhou": 4,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -8083,6 +8472,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 26,
           "sizhi_raw": "濟南府，東至青州府三百二十里，南至兖州府三百三十四里，西南至兖州府濟寧州三百六十六里，西至東昌府三百里，北至北直景州四百五十里，自府治至京師八百里。",
           "sizhi_source_vol": 31,
@@ -8265,6 +8657,12 @@
             "extracted_xian": 23,
             "declared_zhou": 4,
             "extracted_zhou": 4,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -8459,6 +8857,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 23,
           "sizhi_raw": "兖州府，東至南直海州五百六十里，南至南直徐州三百六十里，西南至河南歸德府四百十七里，西北至東昌府三百八十里，東北至濟南府三百三十四里，自府治至京師千二百三十五里，至布政司見上。",
           "sizhi_source_vol": 32,
@@ -8640,7 +9041,13 @@
             "extracted_xian": 15,
             "declared_zhou": 2,
             "extracted_zhou": 3,
-            "note": "縣: 原文記載16 / 抽出15、州: 原文記載2 / 抽出3"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "縣: 原文記載16 / 抽出15、州: 原文記載2 / 抽出3（封域注記「屬州二，縣十六」に対し、同巻一覧は州3・縣15。注記と一覧の差）"
           },
           "counties": [
             {
@@ -8773,6 +9180,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 15,
           "sizhi_raw": "東昌府，東至濟南府三百里，東南至兖州府三百八十里，西南至兖州府曹州四百三十里，西至北直大名府一百八十里，北至北直清河縣一百三十里，自府治至京師九百四十里，至布政司見上。",
           "sizhi_source_vol": 34,
@@ -8954,6 +9364,12 @@
             "extracted_xian": 13,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -9051,6 +9467,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 13,
           "sizhi_raw": "青州府，東至萊州府三百十六里，東南至海五百里，南至兖州府沂州四百四十六里，西南至兖州府四百二十里，西至濟南府三百二十里，東北至海百八十里，自府治至京師千里，至布政司見上。",
           "sizhi_source_vol": 35,
@@ -9249,6 +9668,12 @@
             "extracted_xian": 5,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -9309,6 +9734,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "萊州府，東北至登州府二百四十里，東南至海二百五十里，西南至青州府莒州四百五十里，西至青州府三百十六里，北至海九十里，自府治至布政司六百四十里，至京師千四百里。",
           "sizhi_source_vol": 36,
@@ -9490,6 +9918,12 @@
             "extracted_xian": 7,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -9550,6 +9984,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "登州府，東至海七十里，西南至萊州府二百四十里，北至海三里，由海道東北至遼東旅順口五百里，自府治至布政司九百里，至京師千七百里。",
           "sizhi_source_vol": 36,
@@ -9709,20 +10146,68 @@
             "tusi": null
           },
           "count_verification": {
-            "status": "mismatch",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": 2,
-            "extracted_zhou": 0,
-            "note": "州: 原文記載2 / 抽出0"
+            "extracted_zhou": 2,
+            "declared_wei": 25,
+            "extracted_wei": 25,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": null
           },
           "counties": [],
-          "sub_prefectures": [],
+          "sub_prefectures": [
+            {
+              "name": "自在州",
+              "declared_xian_count": null,
+              "declared_tusi_count": null,
+              "counties": [],
+              "jimi_tusi": [],
+              "note": "卷30定遼中衛注「自在州…俱在郭內」。卷37「附郭。永樂七年置…後徙置於東寧衛西偏」。"
+            },
+            {
+              "name": "安樂州",
+              "declared_xian_count": null,
+              "declared_tusi_count": null,
+              "counties": [],
+              "jimi_tusi": [],
+              "note": "卷30三萬衛注「又遼海衛及安樂州俱在郭內」。卷37の見出しは「安東州」、本文「在三萬衛治西南。永樂七年置」；封域一覧の表記「安樂州」を採用。"
+            }
+          ],
           "garrisons": [
             {
               "name": "定遼中衛",
               "kind": "衛",
-              "note": "附郭。又有定遼左、右、前、後四衛，及東寧衛、自在州，俱在郭內。"
+              "note": "附郭。"
+            },
+            {
+              "name": "定遼左衛",
+              "kind": "衛",
+              "note": "卷30定遼中衛注「定遼左、右、前、後四衛…俱在郭內」。"
+            },
+            {
+              "name": "定遼右衛",
+              "kind": "衛",
+              "note": "卷30定遼中衛注。"
+            },
+            {
+              "name": "定遼前衛",
+              "kind": "衛",
+              "note": "卷30定遼中衛注。"
+            },
+            {
+              "name": "定遼後衛",
+              "kind": "衛",
+              "note": "卷30定遼中衛注。"
+            },
+            {
+              "name": "東寧衛",
+              "kind": "衛",
+              "note": "卷30定遼中衛注「東寧衛…俱在郭內」。"
             },
             {
               "name": "海州衛",
@@ -9747,17 +10232,42 @@
             {
               "name": "廣寧衛",
               "kind": "衛",
-              "note": "又有中、左、右三衛，俱在郭內。"
+              "note": null
+            },
+            {
+              "name": "廣寧中衛",
+              "kind": "衛",
+              "note": "卷30廣寧衛注「中、左、右三衛，俱在郭內」。"
+            },
+            {
+              "name": "廣寧左衛",
+              "kind": "衛",
+              "note": "卷30廣寧衛注。"
+            },
+            {
+              "name": "廣寧右衛",
+              "kind": "衛",
+              "note": "卷30廣寧衛注。"
             },
             {
               "name": "義州衛",
               "kind": "衛",
-              "note": "又廣寧後屯衛，在郭內。"
+              "note": null
+            },
+            {
+              "name": "廣寧後屯衛",
+              "kind": "衛",
+              "note": "卷30義州衛注「廣寧後屯衛在郭內」。卷37に「今廢」とあるが封域注記の屬衛25に含まれる。"
             },
             {
               "name": "廣寧中屯衛",
               "kind": "衛",
-              "note": "又廣寧左屯衛亦在郭內。"
+              "note": null
+            },
+            {
+              "name": "廣寧左屯衛",
+              "kind": "衛",
+              "note": "卷30廣寧中屯衛注「廣寧左屯衛亦在郭內」。"
             },
             {
               "name": "廣寧右屯衛",
@@ -9787,10 +10297,18 @@
             {
               "name": "三萬衛",
               "kind": "衛",
-              "note": "又遼海衛及安樂州俱在郭內，羈縻屬夷附見。"
+              "note": "卷30三萬衛注「又遼海衛及安樂州俱在郭內，羈縻屬夷附見」。"
+            },
+            {
+              "name": "遼海衛",
+              "kind": "衛",
+              "note": "卷30三萬衛注。卷37「在三萬衛治東北。洪武二十一年置」。"
             }
           ],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": "封域注記（卷30「屬衛二十五，州二」）の「在郭內」を原典に基づき展開。定遼中衛の同城4衛・東寧衛、廣寧衛の同城3衛、義州衛の廣寧後屯衛、廣寧中屯衛の廣寧左屯衛、三萬衛の遼海衛を追加して屬衛25。自在州・安樂州（卷37では安東州）を屬州2として追加。",
           "n": 0,
           "sizhi_raw": "遼東都指揮使司，東至鴨緑江五百六十里，南至旅順海口七百三十里，西至山海關一千一十五里，西北至大寧廢衛八百六十里，東北至建州衛七百九十里，自都司至山東布政司二千三百三十里，京師一千七百里。",
           "sizhi_source_vol": 37,
@@ -9928,7 +10446,7 @@
             ],
             "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
           },
-          "ja_summary": "山東方輿紀要に属する都指揮使司。底本：卷三十七。衛所14（屬縣とは別集計）。"
+          "ja_summary": "山東方輿紀要に属する都指揮使司。底本：卷三十七。管轄：屬州2。衛所25（屬縣とは別集計）。"
         }
       ]
     },
@@ -10092,6 +10610,12 @@
             "extracted_xian": 20,
             "declared_zhou": 5,
             "extracted_zhou": 5,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -10271,6 +10795,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 20,
           "sizhi_raw": "太原府，東至北直趙州五百五十里，東南至遼州三百四十里，南至沁州三百十里，又西南至汾州府二百里，西至陝西吳堡縣界五百五十里，北至大同府朔州四百里，自府治至至京師一千二百里。",
           "sizhi_source_vol": 40,
@@ -10467,6 +10994,12 @@
             "extracted_xian": 28,
             "declared_zhou": 6,
             "extracted_zhou": 6,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -10714,6 +11247,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 28,
           "sizhi_raw": "平阳府 东至潞安府三百九十里，东南至泽州四百十里，南至黄河二百六十五里，又渡河至河南之陕州一百二十里，西至黄河三百十里，又渡河西北至陕西延安府二百七十里，北至汾州府三百九十里，东北至沁州三百四十里。自府治至布政司五百九十里，至江南江宁府二千四百里，至京师一千八百里 。",
           "sizhi_source_vol": 41,
@@ -10897,6 +11433,12 @@
             "extracted_xian": 7,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -10957,6 +11499,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "汾州府 东至潞安府四百四十里，东南至沁州四百八十里，南至平阳府三百九十里，西南至平阳府隰州二百七十里，东北至太原府二百里。自府治至布政司见上，至南京二千四百三十里，至京师一千三百八十里 。",
           "sizhi_source_vol": 42,
@@ -11140,6 +11685,12 @@
             "extracted_xian": 8,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -11195,6 +11746,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 8,
           "sizhi_raw": "潞安府 东至河南彰德府三百里，南至泽州一百九十里，西至平阳府三百九十里，西北至太原府四百五十里，北至辽州二百四十三里。自府治至布政司见上，至南京二千二百六十里，至京师一千三百里 。",
           "sizhi_source_vol": 42,
@@ -11378,6 +11932,12 @@
             "extracted_xian": 4,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -11409,6 +11969,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "泽州 东至河南卫辉府四百十里，南至河南怀庆府一百二十里，西南至河南河南府二百八十里，西至平阳府绛州四百五十里，西北至平阳府四百十里，北至潞安府一百九十里，东北至河南彰德府三百二十里。自州治至布政司六百二十里，至江南江宁府一千八百里，至京师亦一千八百里 。",
           "sizhi_source_vol": 43,
@@ -11609,6 +12172,12 @@
             "extracted_xian": 2,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -11628,6 +12197,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "沁州 东南至潞安府二百二十里，西南至平阳府三百四十里，西北至汾州府四百八十里，北至太原府三百十里，东北至辽州一百七十里。自州治至布政司见上，至江南江宁府二千四百里，至京师一千七百里 。",
           "sizhi_source_vol": 43,
@@ -11811,6 +12383,12 @@
             "extracted_xian": 2,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -11830,6 +12408,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "辽州 东至直隶广平府三百六十里，东南至河南磁州三百里，南至潞安府二百四十三里，西北至太原府三百四十里，北至太原府平定州二百二十里，东北至直隶顺德府二百四十里。自州治至布政司见上，至江南江宁府二千四百二十里，至京师一千二百里 。",
           "sizhi_source_vol": 43,
@@ -12013,6 +12594,12 @@
             "extracted_xian": 7,
             "declared_zhou": 4,
             "extracted_zhou": 4,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -12103,6 +12690,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "大同府，東至保安州五百里，南至太原府代州鴈門關二百九十里，西至大同右衛黃土山墩二百三十里，北至廢宣寧縣貓兒莊一百二十里。自府治至布政司六百七十里，至江南江寧府三千五百里，至京師九百里。",
           "sizhi_source_vol": 44,
@@ -12375,6 +12965,12 @@
             "extracted_xian": 30,
             "declared_zhou": 4,
             "extracted_zhou": 4,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -12612,6 +13208,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 30,
           "sizhi_raw": "開封府，東至歸德府三百十五里，東北至山東曹州一百里，東南至南直潁州五百四十里，南至汝寧府四百六十里，西至河南府四百二十里，西南至南陽府裕州五百五十里，西北至懷慶府三百七十里，北至北直開州百五十里，自府治至京師一千五百八十里。",
           "sizhi_source_vol": 47,
@@ -12844,6 +13443,12 @@
             "extracted_xian": 13,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -12941,6 +13546,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 13,
           "sizhi_raw": "河南府 東至開封府四百二十里，東南至許州三百三十里，南至南陽府五百五十里，西南至陝西商州八百八十六里，西至陝西華州五百七十里，西北至山西絳州五百里，北至山西澤州二百八十里，東北至懷慶府一百四十里。自府治至布政司見上，至京師一千八百里，至南京一千八百里 。",
           "sizhi_source_vol": 48,
@@ -13175,6 +13783,12 @@
             "extracted_xian": 6,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -13218,6 +13832,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "懷慶府，東至衛輝府二百七十里，東南至開封府鄭州一百五十里，西南至河南府百四十里，西至山西絳州五百二十里，西北至山西平陽府六百五十里，北至山西澤州一百二十里。自府治至京師亦一千八百里，至南京一千八百里，至布政司三百里。",
           "sizhi_source_vol": 49,
@@ -13418,6 +14035,12 @@
             "extracted_xian": 6,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -13461,6 +14084,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "衛輝府，東至直隸開州二百三十里，南至開封府百七十里，西南至河南府二百六十里，西至懷慶府二百七十里，西北至山西澤州四百十里，北至彰德府一百九十里，東北至直隸大名府二百八十里。自府治至京師一千四百里，至南京一千五百里，至布政司見上。",
           "sizhi_source_vol": 49,
@@ -13678,6 +14304,12 @@
             "extracted_xian": 6,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -13733,6 +14365,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "彰德府，東至直隸大名府二百二十里，南至衛輝府一百九十里，西南至山西澤州三百二十里，西至山西潞安府三百里，北至直隸廣平府一百八十里。自府治至京師一千二百里，至南京一千七百里，至布政司三百六十里。",
           "sizhi_source_vol": 49,
@@ -13916,6 +14551,12 @@
             "extracted_xian": 8,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -13983,6 +14624,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 8,
           "sizhi_raw": "歸德府，東至江南徐州五百十里，南至江南亳州一百三十里，西至開封府三百五十里，西南至開封府陳州二百八十里，北至山東曹縣一百四十里，東北至山東兖州府四百十七里。自府治至京師一千二百三十里，至南京八百五十里，至布政司見上。",
           "sizhi_source_vol": 50,
@@ -14183,6 +14827,12 @@
             "extracted_xian": 12,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -14286,6 +14936,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 12,
           "sizhi_raw": "汝寧府，東至江南潁州三百里，南至湖廣黃州府五百里，西至南陽府二百九十里，北至開封府許州二百六十里，東北至開封府陳州二百里。自府治至布政司四百六十里，至江南江寧府一千二百五十里，至京師二千三百里。",
           "sizhi_source_vol": 50,
@@ -14469,6 +15122,12 @@
             "extracted_xian": 11,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -14566,6 +15225,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 11,
           "sizhi_raw": "南陽府，東至汝寧府二百九十里，南至湖廣襄陽府二百五十里，西南至湖廣鄖陽府五百四十里，西至陝西商州七百四十里，西北至河南府陝州七百三十里，北至汝州三百七十里。自府治至京師二千一百四十五里，至南京一千七百里，至布政司六百八十里。",
           "sizhi_source_vol": 51,
@@ -14766,6 +15428,12 @@
             "extracted_xian": 4,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -14797,6 +15465,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "汝州，東至開封府許州二百八十里，南至南陽府三百七十里，西至河南府盧氏縣三百里，北至登封縣九十里，西北至河南府一百八十里，東北至開封府禹州一百七十里。自州治至京師一千九百八十里，至南京一千四百八十里，至布政司四百九十里。",
           "sizhi_source_vol": 51,
@@ -15215,6 +15886,12 @@
             "extracted_xian": 31,
             "declared_zhou": 6,
             "extracted_zhou": 6,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -15480,6 +16157,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 31,
           "sizhi_raw": "西安府，東至河南陝州四百五十里，東南至河南南陽府九百九十里，南至漢中府興安州六百八十里，西至鳳翔府三百四十里，西北至平涼府六百五十里，北至延安府七百四十里，東北至山西蒲州黃河界三百五十里。自府治至京師二千六百五十里，至南京□□□□□□里。",
           "sizhi_source_vol": 53,
@@ -15695,6 +16375,12 @@
             "extracted_xian": 7,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -15753,6 +16439,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "鳳翔府，東至西安府乾州二百里，南至漢中府六百三十里，西至鞏昌府秦州五百里，西北至平涼府二百六十里，東北至慶陽府三百五十里。自府治至京師三千二百里，至南京四千八百里，至布政司三百四十里。",
           "sizhi_source_vol": 55,
@@ -15936,6 +16625,12 @@
             "extracted_xian": 14,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -16054,6 +16749,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 14,
           "sizhi_raw": "漢中府，東至湖廣鄖陽府一千一百六十里，南至四川巴州四百六十里，西南至四川廣元縣朝天嶺四百九十五里，北至鳳翔府六百三十里。自府治至京師三千五百三十里，至南京三千五百四十里，至布政司九百六十里。",
           "sizhi_source_vol": 56,
@@ -16220,6 +16918,12 @@
             "extracted_xian": 16,
             "declared_zhou": 3,
             "extracted_zhou": 3,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -16358,6 +17062,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 16,
           "sizhi_raw": "延安府，東至山西黃河界二百五十里，東南至山西吉州二百九十里，南至西安府耀州六百六十里，西至慶陽府四百五十里，北至榆林衛六百三十里。自府治至京師二千二百里，至南京四千八百四十里，至布政司七百四十里。",
           "sizhi_source_vol": 57,
@@ -16541,6 +17248,12 @@
             "extracted_xian": 4,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -16583,6 +17296,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "慶陽府，東至延安府鄜州三百三十里，南至西安府邠州二百七十里，西南至鳳翔府三百五十里，西至平京府三百里，西北至寧夏衛七百七十里。自府治至布政司五百七十里，至江南江寧府三千六百里，至京師三千七百里。",
           "sizhi_source_vol": 57,
@@ -16766,6 +17482,12 @@
             "extracted_xian": 7,
             "declared_zhou": 3,
             "extracted_zhou": 3,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -16845,6 +17567,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "平涼府，東至西安府□州三百里，南至鳳翔府隴州二百八十里，西南至鞏昌府秦州三百四十五里，西北至寧夏中衛四百六十里，東北至慶陽府三百里。自府治至布政司六百五十里，至江南江寧府三千二百八十里，至京師三千四百里。",
           "sizhi_source_vol": 58,
@@ -17028,6 +17753,12 @@
             "extracted_xian": 14,
             "declared_zhou": 3,
             "extracted_zhou": 3,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -17152,6 +17883,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 14,
           "sizhi_raw": "鞏昌府，東至鳳翔府隴州六百六十里，南至漢中府寧羌州一千一百六十里，西南至岷州衛二百四十里，西至臨洮府二百里，西北至臨洮府蘭州四百二十里，東北至平涼府固原州六百里。自府治至京師三千六百二十里，至南京二千六百三十里，至布政司一千六十里。",
           "sizhi_source_vol": 59,
@@ -17352,6 +18086,12 @@
             "extracted_xian": 3,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 6,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -17397,36 +18137,39 @@
           "garrisons": [
             {
               "name": "洮州衛",
-              "kind": "衛所",
+              "kind": "衛",
               "note": null
             },
             {
               "name": "岷州衛",
-              "kind": "衛所",
+              "kind": "衛",
               "note": "西固城所附見。"
             },
             {
               "name": "寧夏衛",
-              "kind": "衛所",
+              "kind": "衛",
               "note": "靈州、興武、韋州所附見。"
             },
             {
               "name": "寧夏後衛",
-              "kind": "衛所",
+              "kind": "衛",
               "note": null
             },
             {
               "name": "寧夏中衛",
-              "kind": "衛所",
+              "kind": "衛",
               "note": null
             },
             {
               "name": "靖虜衛",
-              "kind": "衛所",
+              "kind": "衛",
               "note": null
             }
           ],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "臨洮府，東至鞏昌府二百里，南至洮州衛三百十里，西至河州衛百八十里，北至莊浪衛四百五十里。自府治至京師四千六十里，至南京三千八百四十里，至布政司一千二百六十里。",
           "sizhi_source_vol": 60,
@@ -17593,12 +18336,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "河州，府西南百八十里。南至洮州衛三百十里，西至生番界七十里，西北至西寧衛二百五十里，東北至蘭州三百二十里。",
           "sizhi_source_vol": 60,
@@ -17761,12 +18513,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "洮州衛軍民指揮使司，東至岷州衛一百五十里，南至廢疊州生番界一百二十里，西至生番界九十里，北至河州三百十里。自衛治至京師四千二百二十里，至南京四千里，至布政司一千六百七十里。",
           "sizhi_source_vol": 60,
@@ -17933,12 +18694,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "岷州衛軍民指揮使司，東北至鞏昌府二百四十里，南至階州六百三十里，西至洮州衛百五十里，北至臨洮府百五十里。自衛治至布政司一千五百五十里，至江南江寧府四十里，至京師四千一百里。",
           "sizhi_source_vol": 60,
@@ -18105,12 +18875,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "榆林鎮，東至山西偏頭關百六十里，西至寧夏后衛七百二十里，南至延安府綏德州三百里，北至黃河千餘里。自鎮治至京師二千五百里，至南京三千一百里，至布政司一千一百二十里。",
           "sizhi_source_vol": 61,
@@ -18277,12 +19056,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "寧夏衛，東南至後衛三百六十里，南至慶陽府環縣五百七十里，西南至中衛三百六十五里，西至賀蘭山邊界百里，北至西瓜山邊界二百九十里。自鎮治至布政司一千四百里，至江南江寧府三千八百四十里，至京師三千六百四十里。",
           "sizhi_source_vol": 62,
@@ -18462,58 +19250,133 @@
             "tusi": null
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "mismatch",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": null
+            "declared_wei": 7,
+            "extracted_wei": 12,
+            "declared_suo": 4,
+            "extracted_suo": 4,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "衛: 原文記載7 / 抽出12（封域注記「屬衛七」に対し、同巻一覧は8衛、卷63本文は甘州五衛を分記して12衛、明史地理志も12衛。原文内の記載差として保持）"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [
             {
-              "name": "甘州衛",
-              "kind": "衛所",
-              "note": "附郭。"
+              "name": "甘州左衛",
+              "kind": "衛",
+              "note": "附郭。卷52一覧は「甘州衛」と略記。卷63「洪武二十九年分置甘州五衛，此為左衛」。"
+            },
+            {
+              "name": "甘州右衛",
+              "kind": "衛",
+              "note": "卷63「附郭。今仍設左右二衛」。"
+            },
+            {
+              "name": "甘州中衛",
+              "kind": "衛",
+              "note": "卷63「附郭」。"
+            },
+            {
+              "name": "甘州前衛",
+              "kind": "衛",
+              "note": "卷63「附郭」。"
+            },
+            {
+              "name": "甘州後衛",
+              "kind": "衛",
+              "note": "卷63「附郭」。"
             },
             {
               "name": "肅州衛",
-              "kind": "衛所",
+              "kind": "衛",
               "note": null
             },
             {
               "name": "山丹衛",
-              "kind": "衛所",
+              "kind": "衛",
               "note": null
             },
             {
               "name": "永昌衛",
-              "kind": "衛所",
+              "kind": "衛",
               "note": null
             },
             {
               "name": "涼州衛",
-              "kind": "衛所",
+              "kind": "衛",
               "note": null
             },
             {
               "name": "鎮番衛",
-              "kind": "衛所",
+              "kind": "衛",
               "note": null
             },
             {
               "name": "莊浪衛",
-              "kind": "衛所",
-              "note": "三所附見。"
+              "kind": "衛",
+              "note": "卷52注「三所附見」。"
             },
             {
               "name": "西寧衛",
-              "kind": "衛所",
-              "note": "碾伯所附見，羈縻司衛及屬夷附見。"
+              "kind": "衛",
+              "note": "卷52注「碾伯所附見，羈縻司衛及屬夷附見」。"
+            },
+            {
+              "name": "鎮夷所",
+              "kind": "千戶所",
+              "note": "卷52莊浪衛注「三所附見」。卷63「鎮夷守禦千戶所」。"
+            },
+            {
+              "name": "古浪所",
+              "kind": "千戶所",
+              "note": "卷52莊浪衛注「三所附見」。卷63「古浪守禦千戶所」。"
+            },
+            {
+              "name": "高臺所",
+              "kind": "千戶所",
+              "note": "卷52莊浪衛注「三所附見」。卷63「高臺守禦千戶所」。"
+            },
+            {
+              "name": "碾伯所",
+              "kind": "千戶所",
+              "note": "卷52西寧衛注「碾伯所附見」。卷64「碾伯守禦千戶所」。"
             }
           ],
           "jimi_tusi": [],
+          "jimi_wei": [
+            {
+              "name": "沙州衛",
+              "kind": "羈縻衛",
+              "note": "卷52西寧衛注「羈縻司衛及屬夷附見」。卷64「沙州衛…在肅州衛西八百有六里」。"
+            },
+            {
+              "name": "赤斤蒙古衛",
+              "kind": "羈縻衛",
+              "note": "卷64「赤斤蒙古衛…東至肅州界四百三十里」。"
+            },
+            {
+              "name": "罕東衛",
+              "kind": "羈縻衛",
+              "note": "卷64「罕東衛…在故沙州東南」。"
+            },
+            {
+              "name": "安定衛",
+              "kind": "羈縻衛",
+              "note": "卷64「安定衛…在罕東衛西、沙州衛南」。"
+            },
+            {
+              "name": "曲先衛",
+              "kind": "羈縻衛",
+              "note": "卷64「曲先衛…在安定衛西」。"
+            }
+          ],
+          "former_garrisons": [],
+          "garrison_source_note": "封域一覧（卷52）の「甘州衛」を卷63本文の甘州五衛（左・右・中・前・後）に分けて12衛とし、莊浪衛注「三所附見」の鎮夷・古浪・高臺、西寧衛注「碾伯所附見」の碾伯を加えて屬所4。西寧衛注「羈縻司衛及屬夷附見」の沙州衛・赤斤蒙古衛・罕東衛・安定衛・曲先衛は羈縻衛5として別集計。封域注記「屬衛七」は同巻一覧8衛・卷63本文12衛と食い違うため、注記の7を保持したまま記載差として表示。",
           "n": 0,
           "sizhi_raw": "陝西行都指揮使司，東至臨洮府蘭州黃河一千一百七十五里，南至西寧鎮黃河一千五百七十五里，西至肅州衛嘉峪關五百七十里，北至亦集乃地一千五百里。自鎮治至京師五千四百里，至南京五千三百一十里，至布政司二千六百四十五里。",
           "sizhi_source_vol": 63,
@@ -18636,7 +19499,7 @@
             ],
             "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
           },
-          "ja_summary": "陝西方輿紀要に属する行都指揮使司。底本：卷六十三・六十四。衛所8（屬縣とは別集計）。"
+          "ja_summary": "陝西方輿紀要に属する行都指揮使司。底本：卷六十三・六十四。衛所16（屬縣とは別集計）。羈縻衛5（屬縣とは別集計）。"
         }
       ]
     },
@@ -18832,6 +19695,12 @@
             "extracted_xian": 25,
             "declared_zhou": 6,
             "extracted_zhou": 6,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -19053,6 +19922,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 25,
           "sizhi_raw": "成都府，東至潼川州三百六十五里，東南至重慶府九百五十里，南至眉州百八十里，西南至邛州三百十里，西至雜谷安撫司七百里，北至龍安府四百八十里，自府治至京師一萬四百五十里。",
           "sizhi_source_vol": 67,
@@ -19251,6 +20123,12 @@
             "extracted_xian": 8,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -19328,6 +20206,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 8,
           "sizhi_raw": "保寧府，東至夔州府達州五百六十里，南至順慶府三百里，西北至龍安府五百十里，西南至潼川州三百十五里，北至陝西沔縣六百三十里，東北至漢中府千里，自府治至布政司七百里，至京師一萬三百里。",
           "sizhi_source_vol": 68,
@@ -19526,6 +20407,12 @@
             "extracted_xian": 8,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -19606,6 +20493,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 8,
           "sizhi_raw": "順慶府，東至重慶府忠州五百六十里，南至重慶府合州三百二十里，西至潼川州三百五十里，北至保寧府三百里。自府治至布政司六百里，至京師八千八百二十五里。",
           "sizhi_source_vol": 68,
@@ -19770,6 +20660,12 @@
             "extracted_xian": 12,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -19861,6 +20757,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 12,
           "sizhi_raw": "夔州府，東至湖廣歸州三百三十里，南至湖廣施州衛五百里，西至重慶府忠州七百里，北至陝西平利縣八百四十里，自府治至布政司一千九百里，至京師六千九百八十里。",
           "sizhi_source_vol": 69,
@@ -20025,6 +20924,12 @@
             "extracted_xian": 17,
             "declared_zhou": 3,
             "extracted_zhou": 3,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -20168,6 +21073,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 17,
           "sizhi_raw": "重慶府，東至夔州府一千一百里，南至遵義府六百九十里，西南至瀘州五百七十里，北至順慶府四百八十里，自府治至布政司九百五十里，至京師八千七百里。",
           "sizhi_source_vol": 69,
@@ -20332,6 +21240,12 @@
             "extracted_xian": 4,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -20375,6 +21289,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "遵義府，東至貴州偏橋衛界四百八十里，南至貴州養龍坑長官司界九十里，西至瀘州合江縣界九百里，北至重慶府六百九十里，自府治至布政司千七百里，至江南江寧府六千六百五十里，至京師九千七百里。",
           "sizhi_source_vol": 70,
@@ -20541,6 +21458,12 @@
             "extracted_xian": 10,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -20608,6 +21531,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 10,
           "sizhi_raw": "敘州府，東至瀘州三百五十里，南至故鎮雄軍民府五百五十里，西至馬湖府四百十五里，西北至嘉定州四百五十里，東北至重慶府千一百里，自府治至布政司一千二百里，至京師九千二百五十里。",
           "sizhi_source_vol": 70,
@@ -20789,6 +21715,12 @@
             "extracted_xian": 7,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -20838,6 +21770,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "潼川州，東至順慶府三百五十里，東南至重慶府九百里，西至成都府漢州二百二十里，西南至成都府簡州百八十里，西北至成都府綿州百三十里，北至保寧府劍州三百六十里，東北至保寧府三百十五里，自州治至布政司三百六十五里，至京師一萬二百六十五里。",
           "sizhi_source_vol": 71,
@@ -21053,6 +21988,12 @@
             "extracted_xian": 3,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -21078,6 +22019,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "眉州，東至成都府仁壽縣八十里，南至嘉定州百七十里，西至邛州百六十里，北至成都府崇慶州二百里，自州治至布政司百八十里，至京師一萬四百一十里。",
           "sizhi_source_vol": 71,
@@ -21242,6 +22186,12 @@
             "extracted_xian": 2,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -21261,6 +22211,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "邛州，東至眉州百六十里，東南至嘉定州四百二十里，西南至雅州二百里，北至成都府崇慶州百十里，自州治至布政司三百十里，至京師一萬五百七十里。",
           "sizhi_source_vol": 71,
@@ -21425,6 +22378,12 @@
             "extracted_xian": 6,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -21468,6 +22427,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "嘉定州，東至成都府內江縣三百六十里，東南至敘州府四百五十里，西至雅州二百三十里，北至眉州百七十里，自州治至布政司三百六十里，至京師九千八百四十五里。",
           "sizhi_source_vol": 72,
@@ -21632,6 +22594,12 @@
             "extracted_xian": 3,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -21657,6 +22625,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "瀘州，東北至重慶府五百七十里，南至永寧宣撫司三百四十里，西至敘州府三百五十里，北至重慶府合州五百五十里，西北至嘉定州六百五十里。自州治至布政司一千五百五十里，至京師九千二百里。",
           "sizhi_source_vol": 72,
@@ -21838,6 +22809,12 @@
             "extracted_xian": 3,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -21863,6 +22840,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "雅州，東至嘉定州二百三十里，西南至黎州所二百四十里，西至天全六番招討司百里，北至邛州二百里，東北至眉州二百四十里，自州治至布政司四百五十里，至京師一萬一千二百里。",
           "sizhi_source_vol": 72,
@@ -22044,6 +23024,12 @@
             "extracted_xian": 3,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -22069,6 +23055,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "龍安府，東北至陝西沔縣五百里，南至成都府綿州三百五十里，西北至松潘衛三百三十里，北至陝西文縣三百三十里，東至保寧府劍州二百九十里，西南至成都府茂州三百二十里，自府治至布政司四百八十里，至京師一萬二千二百四十里。",
           "sizhi_source_vol": 73,
@@ -22267,6 +23256,12 @@
             "extracted_xian": 1,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 3,
+            "extracted_tusi": 3,
             "note": null
           },
           "counties": [
@@ -22296,6 +23291,9 @@
               "note": "凡不稱縣者即長官司，下倣此。"
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 1,
           "sizhi_raw": "馬湖府，東至敘州府四百十五里，西至建昌行都司越嶲衛六百十里，南至烏蒙府界百四十里，北至嘉定州犍爲縣界二百里，自府治至布政司千一百里，至京師九千三百三十里。",
           "sizhi_source_vol": 73,
@@ -22455,11 +23453,17 @@
             "tusi": 4
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 4,
+            "extracted_tusi": 4,
             "note": null
           },
           "counties": [],
@@ -22487,6 +23491,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "鎮雄軍民府，南至烏撒軍民府二百一十里，西南至烏蒙軍民府二百四十里，北至敘州府珙縣界二百二十里，自府治至布政司一千五百八十里，至京師九千二百三十里。",
           "sizhi_source_vol": 73,
@@ -22634,12 +23641,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "烏蒙軍民府，東至烏撒軍民府界二十五里，西至建昌衛界四百九十里，南至東川軍民府界百五十里，東北至敘州府界六百三十里，自府治至布政司千三百里，至京師九千八百二里。",
           "sizhi_source_vol": 73,
@@ -22804,12 +23820,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "烏撒軍民府，東至貴州畢節衛界二百五十里，西至烏蒙軍民府百九十里，南至雲南霑益州界九十五里，北至鎮雄軍民府二百十里，自府治至布政司千八百五十里，至京師九千四百八十里。",
           "sizhi_source_vol": 73,
@@ -22974,14 +23999,20 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 1,
+            "declared_suo": null,
+            "extracted_suo": 2,
+            "declared_tusi": null,
+            "extracted_tusi": 9,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [
             {
               "name": "黎州千户所",
-              "kind": "衛所",
+              "kind": "千戶所",
               "note": null
             },
             {
@@ -22991,7 +24022,7 @@
             },
             {
               "name": "疊溪所",
-              "kind": "衛所",
+              "kind": "千戶所",
               "note": "所屬長官司附見。"
             }
           ],
@@ -23042,6 +24073,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "東川軍民府，東至烏撒軍民府界百二十里，西至建昌行都司會川衛界二百五十里，南至雲南尋甸軍民府界百十里，北至烏蒙軍民府界百五十里，自府治至布政司千四百里，至京師九千七百九十里。",
           "sizhi_source_vol": 73,
@@ -23201,11 +24235,17 @@
             "tusi": 5
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": 6,
+            "extracted_wei": 6,
+            "declared_suo": 8,
+            "extracted_suo": 8,
+            "declared_tusi": 5,
+            "extracted_tusi": 5,
             "note": null
           },
           "counties": [],
@@ -23214,26 +24254,31 @@
             {
               "name": "建昌衛",
               "kind": "衛",
-              "note": "附郭。又有建昌前衛亦在郭內。"
+              "note": "附郭。"
+            },
+            {
+              "name": "建昌前衛",
+              "kind": "衛",
+              "note": "卷66建昌衛注「又有建昌前衛亦在郭內」。卷74に「萬曆三年并入建昌衛」とあるが、封域注記の屬衛6に列挙。"
             },
             {
               "name": "禮州後所",
-              "kind": "衛所",
+              "kind": "千戶所",
               "note": null
             },
             {
               "name": "禮州中所",
-              "kind": "衛所",
-              "note": null
+              "kind": "千戶所",
+              "note": "卷74の見出しは「守禦禮州中中千戶」、注に「今亦置禮州中所」。"
             },
             {
               "name": "打沖河中前所",
-              "kind": "衛所",
+              "kind": "千戶所",
               "note": null
             },
             {
               "name": "德昌所",
-              "kind": "衛所",
+              "kind": "千戶所",
               "note": null
             },
             {
@@ -23243,7 +24288,7 @@
             },
             {
               "name": "冕山橋所",
-              "kind": "衛所",
+              "kind": "千戶所",
               "note": null
             },
             {
@@ -23252,53 +24297,61 @@
               "note": null
             },
             {
-              "name": "鹽井衛",
-              "kind": "衛",
-              "note": null
+              "name": "打沖河中左所",
+              "kind": "千戶所",
+              "note": "封域原文「打衝河中左所」（「衝」は「沖」の異体・誤記）。卷74「打沖河守禦中左千戶所」。"
             },
             {
-              "name": "打衝河中左所",
-              "kind": "衛所",
+              "name": "鎮西所",
+              "kind": "千戶所",
+              "note": "封域原文は裸名「鎮西」。卷74「鎮西千戶所」。"
+            },
+            {
+              "name": "鹽井衛",
+              "kind": "衛",
               "note": null
             },
             {
               "name": "會川衛",
               "kind": "衛",
               "note": null
+            },
+            {
+              "name": "迷易所",
+              "kind": "千戶所",
+              "note": "封域原文は裸名「迷易」。卷74「守禦迷易千戶所」。"
             }
           ],
           "jimi_tusi": [
             {
+              "name": "昌州",
+              "kind": "羈縻",
+              "note": "封域原文は裸名「昌州」。卷74「昌州長官司」。"
+            },
+            {
               "name": "威龍",
               "kind": "羈縻",
-              "note": null
+              "note": "卷74「威龍長官司」。"
             },
             {
               "name": "普濟",
               "kind": "羈縻",
-              "note": null
+              "note": "卷74「普濟長官司」。"
             },
             {
               "name": "邛部",
               "kind": "羈縻",
-              "note": null
-            },
-            {
-              "name": "鎮西",
-              "kind": "羈縻",
-              "note": null
+              "note": "卷74「邛部長官司」。"
             },
             {
               "name": "馬剌",
               "kind": "羈縻",
-              "note": null
-            },
-            {
-              "name": "迷易",
-              "kind": "羈縻",
-              "note": null
+              "note": "卷74「馬剌長官司」。"
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": "封域注記（卷66「屬衛六，所八，長官司五」）の「在郭內」建昌前衛を追加。各衛に続く注記の裸名を卷74の見出し（各長官司・千戶所）に照合し、昌州を長官司、鎮西・迷易を千戶所に整理。屬衛6・屬所8・長官司5。",
           "n": 0,
           "sizhi_raw": "四川行都指揮使司，東至烏蒙府四百九十里，西至常郎堡生吐蕃界五十里，南至雲南武定府七百八十里，北至黎州所界五百里，自司治至布政司一千四百八十里，至京師一萬一千五百里。",
           "sizhi_source_vol": 74,
@@ -23419,7 +24472,7 @@
             ],
             "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
           },
-          "ja_summary": "四川方輿紀要に属する行都指揮使司。底本：卷七十四。衛所11（屬縣とは別集計）。羈縻・土司6（屬縣とは別集計）。"
+          "ja_summary": "四川方輿紀要に属する行都指揮使司。底本：卷七十四。衛所14（屬縣とは別集計）。羈縻・土司5（屬縣とは別集計）。"
         }
       ]
     },
@@ -23603,6 +24656,12 @@
             "extracted_xian": 9,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -23676,6 +24735,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 9,
           "sizhi_raw": "武昌府，東至江西九江府五百四十里，東南至江西南昌府一千里，西南至岳州府五百六十里，西至漢陽府隔江七里，東北至黃州府一百八十里，東北至黃州府蘄州四百九十里。自府治至江南江寧府一千七百十五里，至京師五千一百七十里。",
           "sizhi_source_vol": 76,
@@ -23871,6 +24933,12 @@
             "extracted_xian": 2,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -23890,6 +24958,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "漢陽府，東至武昌府隔江七里，西北至安陸府五百六十里，西南至安陸府沔陽州四百里，東北至黃州府一百八十三里，西北至德安府三百二十里。自府治至布政司見上，至南京一千七百二十里，至京師五千一百七十三里。",
           "sizhi_source_vol": 76,
@@ -24068,6 +25139,12 @@
             "extracted_xian": 8,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -24135,6 +25212,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 8,
           "sizhi_raw": "黃州府，東至江南安慶府八百三十里，東北至江南壽州五百八十四里，東南至江西九江府四百二十里，西南至武昌府一百八十里，西至德安府三百里，西北至河南信陽州五百六十里，北至汝寧府光州三百五十里。自府治至布政司見上，至江南江寧府一千五百五十里，至京師四千九百九十里。",
           "sizhi_source_vol": 76,
@@ -24352,6 +25432,12 @@
             "extracted_xian": 5,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -24410,6 +25496,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "承天府，東至德安府三百二十九里，東南至漢陽府五百六十里，南至岳州府六百七十里，西南至荊州府三百二十里，北至襄陽府三百十里。自府治至布政司五百七十里，至南京二千六百八十里，至京師六千一百七十五里。",
           "sizhi_source_vol": 77,
@@ -24593,6 +25682,12 @@
             "extracted_xian": 5,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -24641,6 +25736,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "德安府，東至黃州府三百里，南至漢陽府三百二十里，西至安陸府三百二十九里，西南至安陸府沔陽州三百四十里，西北至襄陽府四百九十里，北至河南信陽州二百五十一里，東北至河南光州四百三十里。自府治至布政司三百二十里，至江南江寧府二千二百里，至京師五千六百十里。",
           "sizhi_source_vol": 77,
@@ -24858,6 +25956,12 @@
             "extracted_xian": 7,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -24920,6 +26024,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "岳州府，東北至武昌府五百六十里，東南至江西袁州府六百五十里，南至長沙府三百八十五里，西南至常德府四百五十里，西至辰州府八百七十里，西北至荊州府四百七十里，北至安陸府沔陽州三百五十里。自府治至布政司見上，至江南江寧府二千二百二十五里，至京師五千六百七十里。",
           "sizhi_source_vol": 77,
@@ -25137,6 +26244,12 @@
             "extracted_xian": 11,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -25234,6 +26347,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 11,
           "sizhi_raw": "荊州府，東北至安陸府三百二十里，東至安陸府沔陽州四百四十里，東南至岳州府四百七十里，南至岳州府澧州三百里，西至四川夔州府八百里，西北至鄖陽府七百六十里，北至襄陽府四百七十里。自府治至布政司千二百一十里，至江南江寧府二千七百十五里，至京師六千一百三十里。",
           "sizhi_source_vol": 78,
@@ -25451,6 +26567,12 @@
             "extracted_xian": 6,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -25503,6 +26625,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "襄陽府，東至德安府隨州三百五十里，東南至安陸府三百十里，南至荊州府四百七十里，西南至荊州府夷陵州五百七十里，西至鄖陽府四百十里，北至河南鄧州一百八十里，東北至河南南陽府二百五十里。自府治至布政司六百八十里，至南京三千七百里，至京師六千七百六十里。",
           "sizhi_source_vol": 79,
@@ -25720,6 +26845,12 @@
             "extracted_xian": 7,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -25769,6 +26900,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "鄖陽府，東至襄陽府四百十里，南至荊州府歸州五百里，西南至四川夔州府六百里，西至陝西興安州五百二十里，東北至河南鄧州三百里。自府治至市政司一千二百里，至江南江寧府四千一百九十里，至京師七千二百五十里。",
           "sizhi_source_vol": 79,
@@ -25952,6 +27086,12 @@
             "extracted_xian": 11,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -26034,6 +27174,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 11,
           "sizhi_raw": "長沙府，東至江西袁州府四百三里，南至衡州府四百五十里，西南至寶慶府四百五十里，西至辰州府七百里，西北至常德府四百里，北至岳州府三百八十五里，東北至江西南昌府一千一百里。自府治至布政司八百八十里，至江南江寧府二千四百二十五里，至京師五千八百七十里。",
           "sizhi_source_vol": 80,
@@ -26251,6 +27394,12 @@
             "extracted_xian": 4,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -26282,6 +27431,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "常德府，東至岳州府四百五十里，東南至長沙府四百里，西至辰州府四百六十里，北至岳州府澧州一百八十里。自府治至布政司一千五十里，至江南江寧府二千七百六十五里，至京師六千二百一十里。",
           "sizhi_source_vol": 80,
@@ -26448,7 +27600,13 @@
             "extracted_xian": 9,
             "declared_zhou": 1,
             "extracted_zhou": 1,
-            "note": "縣: 原文記載8 / 抽出9"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "縣: 原文記載8 / 抽出9（封域注記の縣八に対し、同巻一覧は縣九。注記と一覧の差）"
           },
           "counties": [
             {
@@ -26522,6 +27680,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 9,
           "sizhi_raw": "衡州府，東至江西吉安府八百七十里，東北至江西袁州府七百五十里，南至廣東連州六百五十里，西南至永州府三百五十里，西至寶慶府二百五十里，北至長沙府四百五十里。自府治至布政司千三百里，至江南江寧府三千二百十五里，至京師六千六百六十里。",
           "sizhi_source_vol": 80,
@@ -26722,6 +27883,12 @@
             "extracted_xian": 6,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -26778,6 +27945,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "永州府，東至衡州府桂陽州四百里，南至廣西平樂府六百三十里，西南至廣西全州二百五十里，西北至寶慶府三百里，東北至衡州府三百五十里。自府治至布政司一千八百二十里，至江南江寧府三千四百三十五里，至京師六千八百八十里。",
           "sizhi_source_vol": 81,
@@ -26961,6 +28131,12 @@
             "extracted_xian": 4,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -27003,6 +28179,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "寶慶府，東至衡州府二百五十里，南至永州府三百里，西至靖州五百三十里，西北至辰州府六百里，東北至長沙府四百五十里。自府治至布政司一千五百五十里，至江南江寧府三千七十五里，至京師五千三百九十五里。",
           "sizhi_source_vol": 81,
@@ -27186,6 +28365,12 @@
             "extracted_xian": 6,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -27241,6 +28426,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "辰州府，東至常德府四百六十里，東南至寶慶府六百里，西至貴州鎮遠府六百六十里，北至永順宣慰司三百十里。自府治至布政司一千七百里，至江南江寧府三千五百里，至京師七千一十里。",
           "sizhi_source_vol": 81,
@@ -27407,6 +28595,12 @@
             "extracted_xian": 5,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -27444,6 +28638,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "郴州，東北至江西吉安府七百五十里，東南至江西南安府三百里，南至廣東韶州府四百里，西南至廣東連州三百五十里，北至衡州府三百里，自府治至布政司一千八百八十里，至京師七千三百里。",
           "sizhi_source_vol": 82,
@@ -27625,6 +28822,12 @@
             "extracted_xian": 4,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 1,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 2,
             "note": null
           },
           "counties": [
@@ -27673,6 +28876,9 @@
               "note": "五寨等長官司附見。"
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "靖州，東至寶慶府武岡州三百十里，西南至貴州黎平府二百三十里，南至廣西融縣二百八十里，西北至辰州府沅州三百里。自州治至布政司一千八百五十里，至京師六千一十里。",
           "sizhi_source_vol": 82,
@@ -27947,6 +29153,12 @@
             "extracted_xian": 7,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -28005,6 +29217,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "南昌府，東北至饒州府二百四十里，東南至撫州府二百四十里，南至臨江府二百七十里，西南至瑞州府二百里，西至湖廣平江縣五百五十里，西北至湖廣武昌府一千里，北至南康府二百六十里，至京師四千一百七十五里。",
           "sizhi_source_vol": 84,
@@ -28220,6 +29435,12 @@
             "extracted_xian": 3,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -28245,6 +29466,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "瑞州府，東北至南昌府二百里，南至臨江府百十里，西南至袁州府萬載縣三百里，北至南昌府奉新縣九十里，自府治至布政司見上，至京師四千九百六十五里。",
           "sizhi_source_vol": 84,
@@ -28409,6 +29633,12 @@
             "extracted_xian": 4,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -28440,6 +29670,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "南康府，東至饒州府三百里，南至南昌府二百六十里，西至九江府德安縣百三十里，北至九江府百八十里，自府治至布政司見上，至京師四千六百七十五里。",
           "sizhi_source_vol": 84,
@@ -28604,6 +29837,12 @@
             "extracted_xian": 5,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -28641,6 +29880,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "九江府，東至南直池州府五百五十里，東北至南直安慶府四百十里，東南至饒州府四百三十里，南至南康府百八十里，西至湖廣興國州二百里，至武昌府五百四十里，西北至湖廣蘄州二百四十里，自府治至布政司三百里，至京師四千六百里。",
           "sizhi_source_vol": 85,
@@ -28839,6 +30081,12 @@
             "extracted_xian": 7,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -28888,6 +30136,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "饒州府，東至浙江開化縣界三百七十里，南至撫州府四百二十里，西至南康府三百里，西北至九江府四百三十里，北至南直建德縣百七十里，東北至南直徽州府六百里，自府治至布政司二百四十里，至京師五千二十五里。",
           "sizhi_source_vol": 85,
@@ -29086,6 +30337,12 @@
             "extracted_xian": 7,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -29135,6 +30392,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "廣信府，東至浙江衢州府二百四十里，南至福建崇安縣二百四十里，東南至建寧府五百五十里，西南至建昌府五百十里，西北至饒州府五百三十里，北至南直婺源縣三百里，自府治至布政司六百三十里，至京師五千里。",
           "sizhi_source_vol": 85,
@@ -29333,6 +30593,12 @@
             "extracted_xian": 5,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -29370,6 +30636,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "建昌府，東至福建邵武府三百六十里，西南至贛州府七百五十里，西北至撫州府百四十里，東北至廣信府五百十里，自府治至布政司四百里，至京師五千四百八十五里。",
           "sizhi_source_vol": 86,
@@ -29534,6 +30803,12 @@
             "extracted_xian": 6,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -29577,6 +30852,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "撫州府，東北至饒州府四百二十里，東南至建昌府一百四十里，西南至吉安府五百二十里，西至臨江府三百里，西北至南昌府二百四十里，自府治至布政司見上，至京師五千四百八十五里。",
           "sizhi_source_vol": 86,
@@ -29758,6 +31036,12 @@
             "extracted_xian": 9,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -29819,6 +31103,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 9,
           "sizhi_raw": "吉安府，東北至撫州府五百二十里，南至贛州府陸路四百二十里，水路曲折七百里，西至湖廣衡州府八百七十里，西南至湖廣郴州七百五十里，西北至袁州府二百四十里，北至臨江府二百八十里，自府治至布政司五百九十里，至京師五千五百五十七里。",
           "sizhi_source_vol": 87,
@@ -30017,6 +31304,12 @@
             "extracted_xian": 4,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -30048,6 +31341,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "臨江府，東至撫州府三百里，南至吉安府二百八十里，西至袁州府二百五十里，北至瑞州府百里，東北至南昌府二百七十里，自府治至布政司見上，至京師五千二百三十五里。",
           "sizhi_source_vol": 87,
@@ -30229,6 +31525,12 @@
             "extracted_xian": 4,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -30260,6 +31562,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "袁州府，府東至臨江府二百五十里，東南至吉安府二百四十里，西至湖廣長沙府四百三十里，西南至湖廣衡州府七百五十里，東北至瑞州府三百里，自府治至布政司三百九十里，至京師六千七十五里。",
           "sizhi_source_vol": 87,
@@ -30424,6 +31729,12 @@
             "extracted_xian": 12,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -30503,6 +31814,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 12,
           "sizhi_raw": "贛州府，東至福建汀州府五百里，南至廣東翁源縣界五百二十五里，西至南安府二百五十里，北至吉安府陸路一百二十里，水路曲折七百里，東北至建昌府七百五十里，自府治至布政司千一百八十里，至京師五千六百七十里。",
           "sizhi_source_vol": 88,
@@ -30684,6 +31998,12 @@
             "extracted_xian": 4,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -30715,6 +32035,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "南安府，東至贛州府二百五十里，南至廣東南雄府百二十里，西至廣東韶州府三百八十里，西北至湖廣郴州三百里，東北至吉安府六百六十里，自府治至布政司千五百二十里，至京師六千六百七十五里。",
           "sizhi_source_vol": 88,
@@ -31004,6 +32327,12 @@
             "extracted_xian": 9,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -31065,6 +32394,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 9,
           "sizhi_raw": "杭州府，東南至紹興府一百三十八里，西南至嚴州府二百七十里，北至湖州府一百八十里，東北至嘉興府一百九十五里，自府治至至京師三千二百里。",
           "sizhi_source_vol": 90,
@@ -31227,6 +32559,12 @@
             "extracted_xian": 6,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -31270,6 +32608,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "嚴州府，東北至杭州府二百七十里，南至金華府一百五十里，西至南直徽州府三百七十三里，西南至衢州府二百六十里，自府治至布政司見上，至京師三千五百八十里。",
           "sizhi_source_vol": 90,
@@ -31434,6 +32775,12 @@
             "extracted_xian": 7,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -31483,6 +32830,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "嘉興府，東至南直松江府百一十里，南至海八十三里，西至湖州府百八十里，北至南直蘇州府百三十里，自府治至布政司百九十五里，至京師三千一百里。",
           "sizhi_source_vol": 91,
@@ -31647,6 +32997,12 @@
             "extracted_xian": 6,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -31701,6 +33057,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "湖州府，東至南直蘇州府二百十里，東南至嘉興府百八十里，南至杭州府亦百八十里，西南至南直寧國府三百五十七里，西至南直廣德州一百六十里，西北至南直宜興縣一百四十四里，自府治至布政司見上，至京師三千二百里。",
           "sizhi_source_vol": 91,
@@ -31899,6 +33258,12 @@
             "extracted_xian": 8,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -31954,6 +33319,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 8,
           "sizhi_raw": "紹興府，東至寧波府二百二十里，東南至台州府三百里，西南至金華府四百五十里，西北至杭州府一百三十八里，北至海口三十里，自府治至布政司見上，至京師三千四百五十里。",
           "sizhi_source_vol": 92,
@@ -32135,6 +33503,12 @@
             "extracted_xian": 5,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -32172,6 +33546,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "寧波府，東至海岸百有四里，南至台州府四百二十里，西至紹興府二百二十里，北至海岸六十二里，自府治至布政司三百六十里，至京師三千七百里。",
           "sizhi_source_vol": 92,
@@ -32336,6 +33713,12 @@
             "extracted_xian": 6,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -32379,6 +33762,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "台州府，東至海岸百八十里，南至溫州府三百五十里，西南至處州府三百六十里，西北至金華府五百七十二里，北至紹興府三百十里，自府治至布政司四百四十里，至京師三千七百七十八里。",
           "sizhi_source_vol": 92,
@@ -32560,6 +33946,12 @@
             "extracted_xian": 8,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -32615,6 +34007,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 8,
           "sizhi_raw": "金華府，東北至紹興府四百五十里，東南至臺州府五百七十二里，南至處州府二百六十里，西至衢州府一百九十三里，北至嚴州府一百五十里，自府治至布政司四百五十里，至京師三千七百四十八里。",
           "sizhi_source_vol": 93,
@@ -32796,6 +34191,12 @@
             "extracted_xian": 5,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -32833,6 +34234,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "衢州府，東至金華府一百九十三里，東南至處州府三百六十里，南至福建建寧府五百里，西至江西廣信府二百四十里，北至嚴州府三百六十里，自府治至布政司五百六十里，至京師二千八百四十里。",
           "sizhi_source_vol": 93,
@@ -33014,6 +34418,12 @@
             "extracted_xian": 10,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -33081,6 +34491,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 10,
           "sizhi_raw": "處州府，東北至台州府三百六十里，東南至溫州府三百六十里，南至福建建寧府五百二十六里，西北至衢州府三百六十里，北至金華府二百八十里，自府治至布政司七百三十里，至京師四千三十里。",
           "sizhi_source_vol": 94,
@@ -33262,6 +34675,12 @@
             "extracted_xian": 5,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -33299,6 +34718,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "溫州府，東至海岸九十里，南至福建福寧州五百九十里，西北至處州府三百六十里，北至台州府三百五十里，自府治至布政司八百九十里，至京師四千三百十里。",
           "sizhi_source_vol": 94,
@@ -33556,6 +34978,12 @@
             "extracted_xian": 9,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -33617,6 +35045,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 9,
           "sizhi_raw": "福州府，東至海岸百九十里，南至興化府二百八十里，西南至泉州府五百里，西至延平府四百有五里，北至福寧州五百四十五里，自府治至京師六千一百三十三里。",
           "sizhi_source_vol": 96,
@@ -33798,6 +35229,12 @@
             "extracted_xian": 2,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -33817,6 +35254,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "興化府，東至海九十里，南至海三十里，西南至泉州府百六十里，北至福州府二百八十里，自府治至布政司見上，至京師六千四百里。",
           "sizhi_source_vol": 96,
@@ -33981,6 +35421,12 @@
             "extracted_xian": 2,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -34000,6 +35446,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "福寧州，東至海六十里，南至福州府五百四十五里，西至建寧府八百五十六里，北至浙江溫州府五百九十里。自州治至布政司見上，至京師六千六百七十七里。",
           "sizhi_source_vol": 96,
@@ -34164,6 +35613,12 @@
             "extracted_xian": 8,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -34219,6 +35674,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 8,
           "sizhi_raw": "建寧府，東至福寧州八百五十六里，南至延平府百二十里，西南至汀州府七百三十里，西北至江西廣信府五百五十五里，北至浙江衢州府五百里，東北至浙江處州府四百七十六里，自府治至布政司五百二十五里，至京師五千七百五十七里。",
           "sizhi_source_vol": 97,
@@ -34417,6 +35875,12 @@
             "extracted_xian": 7,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -34466,6 +35930,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "延平府，東至福州府四百五里，東南至泉州府五百五十里，西南至漳州府五百十里，西至汀州府五百二十里，西北至邵武府二百五十里，北至建寧府百二十里。自府治至布政司見上，至南京二千四百七十里，至京師五千二百九十三里。",
           "sizhi_source_vol": 97,
@@ -34666,6 +36133,12 @@
             "extracted_xian": 8,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -34721,6 +36194,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 8,
           "sizhi_raw": "汀州府，東至延平府五百二十里，東北至建寧府七百三十里，東南至漳州府六百三十里，南至廣東潮州府六百六十里，西至江西贛州府五百里，西北至江西石城縣百九十里，北至邵武府五百五十里，自府治至布政司九百七十五里，至京師五千二百二十六里。",
           "sizhi_source_vol": 98,
@@ -34936,6 +36412,12 @@
             "extracted_xian": 4,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -34967,6 +36449,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 4,
           "sizhi_raw": "邵武府，東南至延平府二百五十里，南至汀州府五百五十里，西至江西建昌府三百六十里，北至江西廣信府四百十里，東北至建寧府二百八十里，自府治至布政司六百七十里，至京師四千八百三十里。",
           "sizhi_source_vol": 98,
@@ -35148,6 +36633,12 @@
             "extracted_xian": 7,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -35197,6 +36688,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "泉州府，東至海百二十里，南至海百有三里，西南至漳州府二百七十里，西至汀州府五百五十里，西北至延平府五百五十里，東北至興化府百六十里，自府治至布政司四百五十里，至京師七千五百五十五里。",
           "sizhi_source_vol": 99,
@@ -35395,6 +36889,12 @@
             "extracted_xian": 10,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -35462,6 +36962,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 10,
           "sizhi_raw": "漳州府，東北至泉州府二百七十里，東南至海二百里，西南至廣東潮州府五百有五里，西北至汀州府六百三十里，北至延平府五百五十里，自府治至布政司七百里，至京師七千五百二十五里。",
           "sizhi_source_vol": 99,
@@ -35751,6 +37254,12 @@
             "extracted_xian": 15,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -35860,6 +37369,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 15,
           "sizhi_raw": "廣州府，東至惠州府三百六十里，南至海百里，西至肇慶府二百三十里，北至韶州府七百二十里。自府治至江南江寧府四千三百九十里，至京師七千八百三十五里。",
           "sizhi_source_vol": 101,
@@ -36026,6 +37538,12 @@
             "extracted_xian": 10,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -36105,6 +37623,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 10,
           "sizhi_raw": "肇慶府，東至廣州府二百三十里，西南至高州府七百七十里，西至廣西梧州府四百里，北至廣州府連州五百二十里。自府治至布政司見上，至江南江寧府四千二百六十里，至京師七千四百二里。",
           "sizhi_source_vol": 101,
@@ -36271,6 +37792,12 @@
             "extracted_xian": 2,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -36290,6 +37817,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "羅定州，東至肇慶府三百里，西南至高州府二百里，北至肇慶府德慶州百五十里，西至廣西岑溪縣百九十里，自州治至布政司五百三十里，至江南江寧府四千五百六十里，至京師七千七百里。",
           "sizhi_source_vol": 101,
@@ -36456,6 +37986,12 @@
             "extracted_xian": 6,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -36499,6 +38035,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 6,
           "sizhi_raw": "韶州府，東北至南雄府二百九十里，東至江西龍南縣界三百七十里，南至廣州府七百二十里，西至廣州府連州四百里，北至湖廣郴州四百里，自府治至布政司見上，至京師七千三十五里。",
           "sizhi_source_vol": 102,
@@ -36680,6 +38219,12 @@
             "extracted_xian": 2,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -36699,6 +38244,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "南雄府，東至江西信豐縣界二百四十里，東南至江西龍南縣界三百里，西南至韶州府二百九十里，西北至湖廣郴州三百五十里，北至江西南安府百二十里。自府治至布政司一千九十里，至江南江寧府三千三百里，至京師六千七百四十五里。",
           "sizhi_source_vol": 102,
@@ -36882,6 +38430,12 @@
             "extracted_xian": 10,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -36949,6 +38503,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 10,
           "sizhi_raw": "惠州府，東至潮州府七百九十五里，南至海岸百十里，西南至海岸二百五十里，西至廣州府三百六十里，北至江西龍南縣界六百三十里，自府治至布政司見上，至京師八千三百四十五里。",
           "sizhi_source_vol": 103,
@@ -37130,6 +38687,12 @@
             "extracted_xian": 11,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -37203,6 +38766,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 11,
           "sizhi_raw": "潮州府，東南至海岸俱百五十里，西南至惠州府七百九十五里，西北至江西贛州府千一百六十七里，北至福建汀州府六百六十里，東北至福建漳州府五百五里，自府治至布政司千一百九十里，至京師九千七百四十七里。",
           "sizhi_source_vol": 103,
@@ -37384,6 +38950,12 @@
             "extracted_xian": 5,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -37433,6 +39005,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "高州府，東北至肇慶府七百七十里，南至海岸百五十里，西至廉州府二百六十里，北至廣西梧州府五百二十里，自府治至布政司一千里，至江南江寧府五千四百八十里，至京師八千六百四十七里。",
           "sizhi_source_vol": 104,
@@ -37599,6 +39174,12 @@
             "extracted_xian": 3,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -37624,6 +39205,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "雷州府，東至海岸十里，南至海岸二百二十里，又南渡海至瓊州府七十里，西至海岸二百里，北至化州石城縣二百五十里，又北至廣西鬱林州亦二百五十里。自府治至布政司一千四百五十里，至江南江寧府五千五百九十五里，至京師九千四十里。",
           "sizhi_source_vol": 104,
@@ -37802,6 +39386,12 @@
             "extracted_xian": 2,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -37832,6 +39422,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "廉州府，東至高州府二百六十里，南至海岸八十里，西至廣西上思州界五百三十里，北至廣西橫州三百里，西北至廣西南寧府三百五十里，東北至廣西博白縣二百里。自府治至布政司一千二百六十里，至江南江寧府五千六百二十里，至京師九千六十五里。",
           "sizhi_source_vol": 104,
@@ -38032,6 +39625,12 @@
             "extracted_xian": 10,
             "declared_zhou": 3,
             "extracted_zhou": 3,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -38130,6 +39729,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 10,
           "sizhi_raw": "瓊州府，東至海岸四百九十里，南至海岸千一百三十里，西至海岸四百十里，北至海岸十里，又北渡海至雷州府二百九十里，自府治至布政司一千七百五十里，至京師九千四百九十里。",
           "sizhi_source_vol": 105,
@@ -38418,6 +40020,12 @@
             "extracted_xian": 7,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -38489,6 +40097,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "桂林府，東北至湖廣永州府六百六十五里，東至湖廣道州五百五十里，東南至平樂府百九十里，西南至柳州府四百里，北至湖廣武岡州四百里，自府治至京師七千四百六十二里。",
           "sizhi_source_vol": 107,
@@ -38670,6 +40281,12 @@
             "extracted_xian": 7,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -38728,6 +40345,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 7,
           "sizhi_raw": "平樂府，東至廣東連州六百二十里，東南至梧州府三百九十里，西北至桂林府百九十里，北至湖廣永州府六百三十九里，東北至湖廣道州三百五十里，自府治至布政司見上，至京師七千六百四十二里。",
           "sizhi_source_vol": 107,
@@ -38909,6 +40529,12 @@
             "extracted_xian": 9,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -38984,6 +40610,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 9,
           "sizhi_raw": "梧州府，東至廣東德慶州百九十里，南至廣東高州府五百二十里，西至潯州府三百八十里，北至平樂府三百九十里，自府治至布政司五百八十里，至京師八千二百六十二里。",
           "sizhi_source_vol": 108,
@@ -39148,6 +40777,12 @@
             "extracted_xian": 3,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -39173,6 +40808,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "潯州府，東至梧州府四百里，南至梧州府鬱林州二百二十里，西至南寧府橫州四百三十里，北至柳州府象州三百六十里，自府治至布政司九百八十里，至京師八千五百四十里。",
           "sizhi_source_vol": 108,
@@ -39337,7 +40975,13 @@
             "extracted_xian": 10,
             "declared_zhou": 2,
             "extracted_zhou": 2,
-            "note": "縣: 原文記載7 / 抽出10"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "縣: 原文記載7 / 抽出10（封域注記の縣七に対し、同巻一覧は縣十。注記と一覧の差）"
           },
           "counties": [
             {
@@ -39426,6 +41070,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 10,
           "sizhi_raw": "柳州府，東至平樂府四百五十里，西南至南寧府五百七十里，西至慶遠府二百三十里，北至貴州黎平府六百里，自府治至布政司四百里，至京師七千七百三十二里。",
           "sizhi_source_vol": 109,
@@ -39590,6 +41237,12 @@
             "extracted_xian": 5,
             "declared_zhou": 4,
             "extracted_zhou": 4,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 2,
             "note": null
           },
           "counties": [
@@ -39679,6 +41332,9 @@
               "note": "河池守禦千户所附見。"
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "慶遠府，東至柳州府二百三十里，東南至柳州府賓州二百二十里，西南至利州界七百里，西北至貴州獨山州界二百七十里，自府治至布政司五百七十里，至京師七千九百里。",
           "sizhi_source_vol": 109,
@@ -39843,6 +41499,12 @@
             "extracted_xian": 3,
             "declared_zhou": 7,
             "extracted_zhou": 7,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -39927,6 +41589,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "南寧府，東至潯州府貴縣五百里，東南至廣東欽州三百五十里，西至太平府羅陽縣界三百十里，西北至思恩府二百三十里，東北至柳州府賓州二百五十七里，自府治至布政司二千二百里，至京師九千二百七十里。",
           "sizhi_source_vol": 110,
@@ -40108,6 +41773,12 @@
             "extracted_xian": 3,
             "declared_zhou": 18,
             "extracted_zhou": 18,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -40281,6 +41952,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "太平府，西南至，，，交趾界二百四十五里，南至江州界六十五里，西至龍州百八十里，北至向武州界三百里，自府治至布政司二千五十里，至京師一萬四百二十五里。",
           "sizhi_source_vol": 110,
@@ -40428,6 +42102,12 @@
             "extracted_xian": 1,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -40441,6 +42121,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 1,
           "sizhi_raw": "思恩軍民府，東至柳州府賓州上林縣二百五十里，東南至南寧府二百三十里，西南至南寧府歸德州二百五十里，北至慶遠府那地州百七十里，自府治至布政司千二百里，至京師一萬一千三百里。",
           "sizhi_source_vol": 111,
@@ -40605,12 +42288,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "鎮安府，東至向武州界八十里，西至交趾廣源州界三百五十里，南至都康州界六十里，北至奉議州界四十里，自府治至布政司二千二百里，至京師一萬一千四百九十四里。",
           "sizhi_source_vol": 111,
@@ -40775,6 +42467,12 @@
             "extracted_xian": 0,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
@@ -40790,6 +42488,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "思明府，東至廣東欽州界三百里，南至思陵州界八十里，西至交趾界一百三十里，北至江州界四十里，自府治至布政司二千二百里，至京師九千五百二十七里。",
           "sizhi_source_vol": 111,
@@ -40954,6 +42655,12 @@
             "extracted_xian": 1,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -40967,6 +42674,9 @@
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 1,
           "sizhi_raw": "田州，東南至南寧府歸德州三百里，南至奉議州界一百里，西至泗城州界百十里，北至慶遠府東蘭州界二百五十里，自州治至布政司一千三百里，至京師一萬一千三百三十里。",
           "sizhi_source_vol": 111,
@@ -41265,6 +42975,12 @@
             "extracted_xian": 9,
             "declared_zhou": 4,
             "extracted_zhou": 4,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -41367,6 +43083,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 9,
           "sizhi_raw": "雲南府，東至曲靖府二百九十里，東南至澂江府百八十里，南至臨安府四百二十里，西南至楚雄府四百二十里，西北至武定府二百里，東北至尋甸州二百六十里，至京師一萬六百四十五里。",
           "sizhi_source_vol": 114,
@@ -41565,6 +43284,12 @@
             "extracted_xian": 2,
             "declared_zhou": 4,
             "extracted_zhou": 4,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -41617,6 +43342,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "曲靖軍民府，東至貴州普安州三百四十里，南至廣西府二百七十里，西北至尋甸州二百四十里，北至四川故烏撒軍民府三百十里，自府治至京師一萬三百五里，至布政司二百九十里。",
           "sizhi_source_vol": 114,
@@ -41781,12 +43509,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "尋甸州，東至霑益州界九十二里，南至曲靖軍民府馬龍州六十里，西至武定府界一百五十里，北至四川故東川軍民府界一百十里，自府治至京師一萬五百二十里，至布政司二百六十里。",
           "sizhi_source_vol": 114,
@@ -41951,6 +43688,12 @@
             "extracted_xian": 5,
             "declared_zhou": 5,
             "extracted_zhou": 5,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 9,
+            "extracted_tusi": 9,
             "note": null
           },
           "counties": [
@@ -42030,7 +43773,15 @@
               "declared_tusi_count": null,
               "counties": [],
               "jimi_tusi": [
-                "納樓茶甸"
+                "納樓茶甸",
+                "教化三部",
+                "王弄山",
+                "虧容甸",
+                "溪處甸",
+                "思陀甸",
+                "左能寨",
+                "落恐甸",
+                "安南"
               ],
               "note": null
             }
@@ -42041,8 +43792,51 @@
               "name": "納樓茶甸",
               "kind": "羈縻",
               "note": "已下皆長官司。"
+            },
+            {
+              "name": "教化三部",
+              "kind": "羈縻",
+              "note": null
+            },
+            {
+              "name": "王弄山",
+              "kind": "羈縻",
+              "note": null
+            },
+            {
+              "name": "虧容甸",
+              "kind": "羈縻",
+              "note": null
+            },
+            {
+              "name": "溪處甸",
+              "kind": "羈縻",
+              "note": null
+            },
+            {
+              "name": "思陀甸",
+              "kind": "羈縻",
+              "note": null
+            },
+            {
+              "name": "左能寨",
+              "kind": "羈縻",
+              "note": "封域原文「左能寨落恐甸」を卷115の見出し（左能寨長官司・落恐甸長官司）に従い2件に分割"
+            },
+            {
+              "name": "落恐甸",
+              "kind": "羈縻",
+              "note": "封域原文「左能寨落恐甸」を卷115の見出し（左能寨長官司・落恐甸長官司）に従い2件に分割"
+            },
+            {
+              "name": "安南",
+              "kind": "羈縻",
+              "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "臨安府，東至廣西府維摩州界二百五十里，南至安南國界三百三十里，西至元江府二百八十里，北至澂江府二百里，自府治至京師一萬九百九十里。至布政司四百二十里。",
           "sizhi_source_vol": 115,
@@ -42163,7 +43957,7 @@
             ],
             "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
           },
-          "ja_summary": "雲南方輿紀要に属する府。底本：卷一百十五。管轄：屬州5・屬縣5。羈縻・土司1（屬縣とは別集計）。"
+          "ja_summary": "雲南方輿紀要に属する府。底本：卷一百十五。管轄：屬州5・屬縣5。羈縻・土司9（屬縣とは別集計）。"
         },
         {
           "name": "澂江府",
@@ -42207,6 +44001,12 @@
             "extracted_xian": 3,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -42249,6 +44049,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "澂江府，東南至廣西府彌勒州二百五十里，南至臨安府寧州一百五十里，西北至雲南府晉寧州百里，北至雲南府宜良縣百十五里，自府治至至京師一萬七百四十五里，至布政司百八十里。",
           "sizhi_source_vol": 115,
@@ -42411,6 +44214,12 @@
             "extracted_xian": 0,
             "declared_zhou": 3,
             "extracted_zhou": 3,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
@@ -42442,6 +44251,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "廣西府，東至廣南府四百八十里，南至臨安府阿迷州二百二十里，西至臨安府寧州二百四十里，東北至曲靖府羅平州二百十里，西北至澂江府路南州二百五十里，自府治至至京師一萬九百六十五里，至省城三百十里。",
           "sizhi_source_vol": 115,
@@ -42621,6 +44433,12 @@
             "extracted_xian": 0,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
@@ -42636,6 +44454,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "廣南府，東至廣西泗城州三百二十里，西南至廣西府維摩州百七十里，南至古器野界六十里，北至曲靖府羅平州界四百里，自府治至京師一萬一千四百三十里，至布政司七百九十里。",
           "sizhi_source_vol": 115,
@@ -42795,11 +44616,17 @@
             "tusi": 1
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 1,
+            "extracted_tusi": 1,
             "note": null
           },
           "counties": [],
@@ -42812,6 +44639,9 @@
               "note": "附郭。"
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "元江軍民府，東至臨安府石屏州界一百十里，南至臨安府思陀甸長官司界二百十里，西至思論設者癸寨界三百里，北至新化州界二百里，自府治至至京師一萬一千二百八十五里，至布政司七百九十里。",
           "sizhi_source_vol": 115,
@@ -42974,6 +44804,12 @@
             "extracted_xian": 5,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -43028,6 +44864,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 5,
           "sizhi_raw": "楚雄府，東至雲南府渌豐縣一百八十里，南至元江軍民府三百里，西至景東府四百里，西北至大理府四百二十里，北至姚安府百九十里，自府治至京師一萬一千五十里，至布政司六百里。",
           "sizhi_source_vol": 116,
@@ -43209,6 +45048,12 @@
             "extracted_xian": 1,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -43233,6 +45078,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 1,
           "sizhi_raw": "姚安軍民府，東至武定軍民府元謀縣三百七十里，南至楚雄府百九十里，西至大理府三百七十里，北至北勝州五百二十里，東北至四川威龍長官司四百八十里，自府治至京師一萬一千二百十里，至布政司七百里。",
           "sizhi_source_vol": 116,
@@ -43414,6 +45262,12 @@
             "extracted_xian": 1,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [
@@ -43446,6 +45300,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 1,
           "sizhi_raw": "武定軍民府，東至雲南府富民縣百里，東南至雲南府百五十里，西南至楚雄府四百三十里，西北至姚安軍民府五百四十里，東北至四川建昌行都司會川衛五百五十里，自府治至京師一萬八百三十里，至布政司見上。",
           "sizhi_source_vol": 116,
@@ -43627,12 +45484,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "景東府，東至楚雄府四百里。南至威遠州界四百里，西至雲州界三百六十里，東北至楚雄府定邊縣百八十里，自府治至京師一萬一千六百里，至布政司一千一百八十里。",
           "sizhi_source_vol": 116,
@@ -43792,11 +45658,17 @@
             "tusi": 1
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 1,
+            "extracted_tusi": 1,
             "note": null
           },
           "counties": [],
@@ -43809,6 +45681,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "鎮沅府，東至者樂甸長官司界二百里，南至威遠州界三十里。西至景東府界三十里，東北至楚雄府南安州界三百里，自府治至京師一萬二千四百五十里，至布政司一千二百里。",
           "sizhi_source_vol": 116,
@@ -43973,6 +45848,12 @@
             "extracted_xian": 3,
             "declared_zhou": 4,
             "extracted_zhou": 4,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 1,
+            "extracted_tusi": 1,
             "note": null
           },
           "counties": [
@@ -44029,12 +45910,23 @@
               "declared_xian_count": null,
               "declared_tusi_count": null,
               "counties": [],
-              "jimi_tusi": [],
+              "jimi_tusi": [
+                "十二關"
+              ],
               "note": null
             }
           ],
           "garrisons": [],
-          "jimi_tusi": [],
+          "jimi_tusi": [
+            {
+              "name": "十二關",
+              "kind": "羈縻",
+              "note": null
+            }
+          ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "大理府，東至姚安軍民府三百七十里，東南至楚雄府四百二十里，南至蒙化府一百七十里，西南至永昌軍民府騰越州六百三十里，北至鶴慶軍民府二百五十里，自府治至京師一萬一千四百五十里，至布政司八百九十里。",
           "sizhi_source_vol": 117,
@@ -44172,7 +46064,7 @@
             ],
             "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
           },
-          "ja_summary": "雲南方輿紀要に属する府。底本：卷一百十七。管轄：屬州4・屬縣3。"
+          "ja_summary": "雲南方輿紀要に属する府。底本：卷一百十七。管轄：屬州4・屬縣3。羈縻・土司1（屬縣とは別集計）。"
         },
         {
           "name": "鶴慶軍民府",
@@ -44216,6 +46108,12 @@
             "extracted_xian": 0,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
@@ -44239,6 +46137,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "鶴慶軍民府，東至北勝州二百十里，南至大理府二百五十里，西北至麗江軍民府百七十里，北至麗江軍民府寶山州二百里，自府治至京師一萬一千六百九十里，至布政司一千一百六十里。",
           "sizhi_source_vol": 117,
@@ -44403,6 +46304,12 @@
             "extracted_xian": 0,
             "declared_zhou": 4,
             "extracted_zhou": 4,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
@@ -44442,6 +46349,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "麗江軍民府，東至瀾滄衛蒗渠州界一百八十里，西至西番浪滄江二百里，南至鶴慶軍民府界七十里，北至永寧府革甸長官司界三百二十里，自府治至京師一萬一千七百六十里，至布政司一千二百四十里。",
           "sizhi_source_vol": 117,
@@ -44601,11 +46511,17 @@
             "tusi": 4
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 4,
+            "extracted_tusi": 4,
             "note": null
           },
           "counties": [],
@@ -44633,6 +46549,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "永寧府，東至四川鹽井衛二百里，西至麗江軍民府寶山州界一百三十里，南至瀾滄衛蒗蕖州二百十里，北至西番界三百三十里，自府治至京師一萬二千一百里，至布政司一千四百五十里。",
           "sizhi_source_vol": 117,
@@ -44797,12 +46716,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "北勝州，東至四川鹽井衛馬剌長官司界二百五十里，東南至武定府元謀縣百里，西至鶴慶軍民府順州界五十里，南至大理府賓川州界一百里，北至永寧府三百五十里，自州治至京師一萬一千七百五十里，至布政司千二十五里。",
           "sizhi_source_vol": 117,
@@ -44986,6 +46914,12 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
@@ -45001,6 +46935,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": null,
           "sizhi_source_vol": null,
@@ -45084,6 +47021,12 @@
             "extracted_xian": 2,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 3,
+            "extracted_tusi": 3,
             "note": null
           },
           "counties": [
@@ -45128,6 +47071,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "永昌軍民府，東至蒙化府三百九十里，南至灣甸州三百里，西至麻里長官司七百二十里，北至大理府雲龍州二十里。自府治至京師一萬一千八百十里，至布政司一千二百里。",
           "sizhi_source_vol": 118,
@@ -45292,12 +47238,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "蒙化府，東北至大理府趙州界六十里，東南至楚雄府定邊縣界六十里，南至景東府二百五十里，西至順寧府界一百五十里，北至大理府太和縣界九十里，自府治至京師一萬一千四百一十里，至布政司八百六十里。",
           "sizhi_source_vol": 118,
@@ -45479,6 +47434,12 @@
             "extracted_xian": 0,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
@@ -45521,7 +47482,13 @@
                   "extracted_xian": 0,
                   "declared_zhou": null,
                   "extracted_zhou": 0,
-                  "note": "封域注記に州縣数の明記なし"
+                  "declared_wei": null,
+                  "extracted_wei": 0,
+                  "declared_suo": null,
+                  "extracted_suo": 0,
+                  "declared_tusi": null,
+                  "extracted_tusi": 0,
+                  "note": "封域注記に州縣・衛所・土司数の明記なし"
                 },
                 "source_status": "verified",
                 "is_legacy_171": false,
@@ -45631,6 +47598,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "順寧府，東至蒙化府界一百八十里，西至灣甸州界二百八十里，南至孟定府界四百七十里，北至永昌府永平縣界四百二十里，自府治至京師一萬一千六百二十里，至省城一千五百五十里。",
           "sizhi_source_vol": 118,
@@ -45797,12 +47767,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "南甸宣撫司，東至永昌府潞江安撫司界，南至隴川宣撫司界，西至干崖宣撫司界，北至永昌府騰越州界，自司治東北至布政司二十二程，轉達於京師。",
           "sizhi_source_vol": 119,
@@ -45937,12 +47916,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "干崖宣撫司，東至南甸宣撫司界，南至隴川宣撫司界，西北俱至南甸界，自司治東北至布政司二十三程，轉達於京師。",
           "sizhi_source_vol": 119,
@@ -46065,12 +48053,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "隴川宣撫司，東至芒市長官司界，南至木邦宣慰司界，西至干崖宣撫司界，北至南甸宣撫司界，自司治東北至布政司六十六程，轉達於京師。",
           "sizhi_source_vol": 119,
@@ -46205,12 +48202,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "孟定禦夷府，東至威遠州界，南至孟璉長官司界，西至隴川宣撫司界，北至鎮康州界，自府治東北至布政司一十八程，轉達於京師。",
           "sizhi_source_vol": 119,
@@ -46345,12 +48351,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": null,
           "sizhi_source_vol": null,
@@ -46436,7 +48451,13 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 3,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [
@@ -46467,6 +48488,9 @@
           ],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "孟艮禦夷府，東至車里宣慰司界，南至八百大甸界，西至木邦界，北至孟璉長官司界，自府治北至布政司三十八程，轉達於京師。",
           "sizhi_source_vol": 119,
@@ -46601,7 +48625,13 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 6,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
@@ -46638,6 +48668,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "孟密宣撫司，東至木邦宣慰使司界，西至緬甸宣慰司界，北至蠻莫安撫司界，自司治東北至布政司三十三程，轉達於京師。",
           "sizhi_source_vol": 119,
@@ -46835,12 +48868,18 @@
             "tusi": 18
           },
           "count_verification": {
-            "status": "matched",
+            "status": "mismatch",
             "declared_xian": 2,
             "extracted_xian": 2,
             "declared_zhou": 3,
             "extracted_zhou": 3,
-            "note": null
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 18,
+            "extracted_tusi": 17,
+            "note": "土司: 原文記載18 / 抽出17（封域注記は安撫司1・長官司17（計18）とするが、同巻一覧は定番州13・金築安撫司1・木瓜等3の計17。原文内の記載差として保持）"
           },
           "counties": [
             {
@@ -46984,6 +49023,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "貴陽軍民府，東至龍里衛六十里，西至威清衛六十里，南至廣西泗城州界三百五十里，北至四川遵義府界三百五十里，西北至畢節衛四百五十里，自府治至京師七千六百七十里。",
           "sizhi_source_vol": 121,
@@ -47165,6 +49207,12 @@
             "extracted_xian": 0,
             "declared_zhou": 3,
             "extracted_zhou": 3,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 6,
+            "extracted_tusi": 6,
             "note": null
           },
           "counties": [],
@@ -47233,6 +49281,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "安順軍民府，東至貴陽府金築安撫司百三十里，南至廣西泗城州界二百四十里，西至雲南平夷衛界三百二十里，北至安莊衛九十里，自府治至布政司百五十里，至京師八千二百九十里。",
           "sizhi_source_vol": 121,
@@ -47397,6 +49448,12 @@
             "extracted_xian": 1,
             "declared_zhou": 2,
             "extracted_zhou": 2,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 8,
+            "extracted_tusi": 8,
             "note": null
           },
           "counties": [
@@ -47474,6 +49531,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 1,
           "sizhi_raw": "都勻府，東至平越府黃平州界二百二十里，西至龍里衛界百二十里，南至廣西南丹州界三百十里，北至平越府界百里，自府治至布政司二百六十里，至京師八千二百四十五里。",
           "sizhi_source_vol": 121,
@@ -47638,6 +49698,12 @@
             "extracted_xian": 3,
             "declared_zhou": 1,
             "extracted_zhou": 1,
+            "declared_wei": 2,
+            "extracted_wei": 2,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 2,
+            "extracted_tusi": 2,
             "note": null
           },
           "counties": [
@@ -47698,6 +49764,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "平越軍民府，東北至偏橋衛百八十里，東南至都勻府百三十五里，南至新添衛七十里，西北至四川遵義府三百五十里，自府治至布政司百八十里，至京師八千二百里。",
           "sizhi_source_vol": 121,
@@ -47862,6 +49931,12 @@
             "extracted_xian": 1,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 13,
+            "extracted_tusi": 13,
             "note": null
           },
           "counties": [
@@ -47941,6 +50016,9 @@
               "note": "潭溪以下俱蠻夷長官司。"
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 1,
           "sizhi_raw": "黎平府，東至湖廣靖州二百三十里，西至都勻府界三百六十里，南至廣西柳州府六百里，北至鎮遠府二百六十里，東北至湖廣沅州三百里，自府治至布政司六百三十里，至京師六千二百里。",
           "sizhi_source_vol": 121,
@@ -48122,6 +50200,12 @@
             "extracted_xian": 3,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 4,
+            "extracted_tusi": 4,
             "note": null
           },
           "counties": [
@@ -48168,6 +50252,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 3,
           "sizhi_raw": "思南府，東至銅仁府界二百九十里，西至四川遵義府界四百里，南至石阡府界百四十里，北至四川彭水縣界六百五十里，東北至四川酉陽宣撫司界二百里，自府治至布政司八百六十里，至京師七千三百九十五里。",
           "sizhi_source_vol": 122,
@@ -48344,11 +50431,17 @@
             "tusi": 4
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 4,
+            "extracted_tusi": 4,
             "note": null
           },
           "counties": [],
@@ -48376,6 +50469,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "思州府，東至湖廣沅州界九十里，東南至湖廣天柱縣界二百五十里，南至黎平府界三百里，西至鎮遠府界百里，北至銅仁府界百二十里，東北至湖廣麻陽縣界二百八十里，自府治至布政司七百五十里，至京師七千七百二十里。",
           "sizhi_source_vol": 122,
@@ -48574,6 +50670,12 @@
             "extracted_xian": 2,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 2,
+            "extracted_tusi": 2,
             "note": null
           },
           "counties": [
@@ -48604,6 +50706,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 2,
           "sizhi_raw": "鎮遠府，東至思州府界二百二十里，東南至湖廣靖州界四百二十里，南至黃平州湄潭縣界六十里，西至平越府興龍衛界二百二十里，西北至遵義府界百四十里，北至石阡府界百八十里，自府治至布政司四百三十里，至京師七千四百三十里。",
           "sizhi_source_vol": 122,
@@ -48802,6 +50907,12 @@
             "extracted_xian": 1,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 5,
+            "extracted_tusi": 5,
             "note": null
           },
           "counties": [
@@ -48841,6 +50952,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 1,
           "sizhi_raw": "銅仁府，東至湖廣麻陽縣界百二十里，東南至湖廣沅州界八十里，南至思州府黃道溪長官司界七十里，西南至思州府都素長官司界二百里，西至思南府印江縣界二百里，北至四川邑梅長官司界二百二十里，東北至湖廣五砦長官司界六十里，自府治至布政司九百里，至京師七千八百里。",
           "sizhi_source_vol": 122,
@@ -49056,6 +51170,12 @@
             "extracted_xian": 1,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 3,
+            "extracted_tusi": 3,
             "note": null
           },
           "counties": [
@@ -49085,6 +51205,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 1,
           "sizhi_raw": "石阡府，東至銅仁府界八十里，東南至思州府界三十里，南至鎮遠府界百七十里，西至平越府餘慶縣界百六十里，北至思南府界百二十里，自府治至布政司六百二十里，至京師七千七百六十里。",
           "sizhi_source_vol": 122,
@@ -49263,38 +51386,47 @@
             "tusi": null
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": 4,
+            "extracted_suo": 4,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
           "sub_prefectures": [],
-          "garrisons": [],
-          "jimi_tusi": [
+          "garrisons": [
             {
-              "name": "樂民",
-              "kind": "羈縻",
-              "note": null
+              "name": "樂民所",
+              "kind": "千戶所",
+              "note": "原文「樂民」（封域注記「屬所4」の一）"
             },
             {
-              "name": "平夷",
-              "kind": "羈縻",
-              "note": null
+              "name": "平夷所",
+              "kind": "千戶所",
+              "note": "原文「平夷」（封域注記「屬所4」の一）"
             },
             {
-              "name": "安南",
-              "kind": "羈縻",
-              "note": null
+              "name": "安南所",
+              "kind": "千戶所",
+              "note": "原文「安南」（封域注記「屬所4」の一）"
             },
             {
-              "name": "安籠",
-              "kind": "羈縻",
-              "note": null
+              "name": "安籠所",
+              "kind": "千戶所",
+              "note": "原文「安籠」（封域注記「屬所4」の一）"
             }
           ],
+          "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": "卷120封域注「屬所四」。同卷一覧の裸名（樂民・平夷・安南・安籠）を屬所として抽出。",
           "n": 0,
           "sizhi_raw": null,
           "sizhi_source_vol": null,
@@ -49334,7 +51466,7 @@
           },
           "sizhi_polygon": null,
           "sizhi_polygon_meta": null,
-          "ja_summary": "貴州方輿紀要に属する衛。底本：卷一百二十一。羈縻・土司4（屬縣とは別集計）。四至八到：未確認。"
+          "ja_summary": "貴州方輿紀要に属する衛。底本：卷一百二十一。衛所4（屬縣とは別集計）。四至八到：未確認。"
         },
         {
           "name": "五開衛",
@@ -49375,43 +51507,52 @@
             "tusi": null
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": 5,
+            "extracted_suo": 5,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
           "sub_prefectures": [],
-          "garrisons": [],
-          "jimi_tusi": [
+          "garrisons": [
             {
-              "name": "黎平",
-              "kind": "羈縻",
-              "note": null
+              "name": "黎平所",
+              "kind": "千戶所",
+              "note": "原文「黎平」（封域注記「屬所5」の一）"
             },
             {
-              "name": "中潮",
-              "kind": "羈縻",
-              "note": null
+              "name": "中潮所",
+              "kind": "千戶所",
+              "note": "原文「中潮」（封域注記「屬所5」の一）"
             },
             {
-              "name": "新化亮寨",
-              "kind": "羈縻",
-              "note": null
+              "name": "新化亮寨所",
+              "kind": "千戶所",
+              "note": "原文「新化亮寨」（封域注記「屬所5」の一）"
             },
             {
-              "name": "隆里",
-              "kind": "羈縻",
-              "note": null
+              "name": "隆里所",
+              "kind": "千戶所",
+              "note": "原文「隆里」（封域注記「屬所5」の一）"
             },
             {
-              "name": "新化屯",
-              "kind": "羈縻",
-              "note": null
+              "name": "新化屯所",
+              "kind": "千戶所",
+              "note": "原文「新化屯」（封域注記「屬所5」の一）"
             }
           ],
+          "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": "卷120封域注「屬所五」。同卷一覧の裸名（黎平・中潮・新化亮寨・隆里・新化屯）を屬所として抽出。",
           "n": 0,
           "sizhi_raw": null,
           "sizhi_source_vol": null,
@@ -49451,7 +51592,7 @@
           },
           "sizhi_polygon": null,
           "sizhi_polygon_meta": null,
-          "ja_summary": "貴州方輿紀要に属する衛。底本：卷一百二十一。羈縻・土司5（屬縣とは別集計）。四至八到：未確認。"
+          "ja_summary": "貴州方輿紀要に属する衛。底本：卷一百二十一。衛所5（屬縣とは別集計）。四至八到：未確認。"
         },
         {
           "name": "龍里軍民衛",
@@ -49490,11 +51631,17 @@
             "tusi": 1
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 1,
+            "extracted_tusi": 1,
             "note": null
           },
           "counties": [],
@@ -49507,6 +51654,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "龍里衛軍民指揮使司，東至新添衛六十里，東南至都勻府二百里，西南至定番州百里，西至貴陽府六十里，西北至底砦長官司百里，自衛治至布政司見上，至京師八千二百八十五里。",
           "sizhi_source_vol": 123,
@@ -49683,11 +51833,17 @@
             "tusi": 5
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": 5,
+            "extracted_tusi": 5,
             "note": null
           },
           "counties": [],
@@ -49720,6 +51876,9 @@
               "note": null
             }
           ],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "新添衛軍民指揮使司。東南至都勻府一百五十里，東北至平越府七十里，西南至龍里衛六十里，北至乖西長官司五十里，自衛治至布政司一百二十里，至京師八千二百六十里。",
           "sizhi_source_vol": 123,
@@ -49884,12 +52043,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "威清衛指揮使，司東至貴陽府六十里，東南至定番州百三十里，南至金築安撫司八十里，西至平壩衛六十里，北至水西鴨池河百里，自衛治至布政司見上，至京師八千三百六十里。",
           "sizhi_source_vol": 123,
@@ -50054,12 +52222,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "平壩衛指揮使司，東至威清衛六十里，南至金築安撫司九十里，西至普定衛六十里，北至水西界百里，自衛治至布政司百二十里，至京師八千五十里。",
           "sizhi_source_vol": 123,
@@ -50224,12 +52401,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "普定衛軍民指揮使司，東至平壩衛六十里，東南至金築安撫司界百里，西至安莊衛六十里，東北至水西界百里，自衛治至布政司一百八十里，至京師八千二百里。",
           "sizhi_source_vol": 123,
@@ -50389,23 +52575,32 @@
             "tusi": null
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": 1,
+            "extracted_suo": 1,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
           "sub_prefectures": [],
-          "garrisons": [],
-          "jimi_tusi": [
+          "garrisons": [
             {
-              "name": "關索嶺",
-              "kind": "羈縻",
-              "note": null
+              "name": "關索嶺所",
+              "kind": "千戶所",
+              "note": "原文「關索嶺」（封域注記「屬所1」の一）"
             }
           ],
+          "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": "卷120封域注「屬所一」。同卷一覧の裸名「關索嶺」を屬所として抽出。",
           "n": 0,
           "sizhi_raw": "安莊衛指揮使司，東至普定衛六十里，東南至安順府百里，西至安南衛百十里，北至水西界百二十里，自衛治至布政司二百四十里，至京師八千三百里。",
           "sizhi_source_vol": 123,
@@ -50526,7 +52721,7 @@
             ],
             "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
           },
-          "ja_summary": "貴州方輿紀要に属する衛。底本：卷一百二十三。羈縻・土司1（屬縣とは別集計）。"
+          "ja_summary": "貴州方輿紀要に属する衛。底本：卷一百二十三。衛所1（屬縣とは別集計）。"
         },
         {
           "name": "安南衛",
@@ -50570,12 +52765,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": "安南衛指揮使司，東北至安莊衛百十里，南至普安衛安籠所二百二十里，西南至普安州安南所百五十里，西至普安州百六十里，北至普安州界二百五十里，自衛治至布政司三百四十里，至京師七千一十四里。",
           "sizhi_source_vol": 123,
@@ -50752,23 +52956,32 @@
             "tusi": null
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": 1,
+            "extracted_suo": 1,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
           "sub_prefectures": [],
-          "garrisons": [],
-          "jimi_tusi": [
+          "garrisons": [
             {
-              "name": "七星關",
-              "kind": "羈縻",
-              "note": null
+              "name": "七星關所",
+              "kind": "千戶所",
+              "note": "原文「七星關」（封域注記「屬所1」の一）"
             }
           ],
+          "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": "卷120封域注「屬所一」。同卷一覧の裸名「七星關」を屬所として抽出。",
           "n": 0,
           "sizhi_raw": "畢節衛指揮使司，東北至赤水衛百八十里，南至水西奢香驛百六十里，西至四川烏撒府二百六十里，北至四川鎮雄府二百四十里，自衛治至布政司四百二十里，至京師九千五百六十里。",
           "sizhi_source_vol": 123,
@@ -50889,7 +53102,7 @@
             ],
             "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
           },
-          "ja_summary": "貴州方輿紀要に属する衛。底本：卷一百二十三。羈縻・土司1（屬縣とは別集計）。"
+          "ja_summary": "貴州方輿紀要に属する衛。底本：卷一百二十三。衛所1（屬縣とは別集計）。"
         },
         {
           "name": "赤水衛",
@@ -50928,38 +53141,47 @@
             "tusi": null
           },
           "count_verification": {
-            "status": "未確認",
+            "status": "matched",
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": 4,
+            "extracted_suo": 4,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
             "note": null
           },
           "counties": [],
           "sub_prefectures": [],
-          "garrisons": [],
-          "jimi_tusi": [
+          "garrisons": [
             {
-              "name": "赤水前",
-              "kind": "羈縻",
-              "note": null
+              "name": "赤水前所",
+              "kind": "千戶所",
+              "note": "原文「赤水前」（封域注記「屬所4」の一）"
             },
             {
-              "name": "摩尼",
-              "kind": "羈縻",
-              "note": null
+              "name": "摩尼所",
+              "kind": "千戶所",
+              "note": "原文「摩尼」（封域注記「屬所4」の一）"
             },
             {
-              "name": "阿落密",
-              "kind": "羈縻",
-              "note": null
+              "name": "阿落密所",
+              "kind": "千戶所",
+              "note": "原文「阿落密」（封域注記「屬所4」の一）"
             },
             {
-              "name": "白撒",
-              "kind": "羈縻",
-              "note": null
+              "name": "白撒所",
+              "kind": "千戶所",
+              "note": "原文「白撒」（封域注記「屬所4」の一）"
             }
           ],
+          "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": "卷120封域注「屬所四」。同卷一覧の裸名（赤水前・摩尼・阿落密・白撒）を屬所として抽出。",
           "n": 0,
           "sizhi_raw": "赤水衛指揮使司，東至遵義府三百里，南至畢節衛百七十里，西至鎮雄府三百里，西北至永寧衛百四十里，北至普市所九十五里，自衛治至布政司五百九十里，至京師九千二百八十里。",
           "sizhi_source_vol": 123,
@@ -51097,7 +53319,7 @@
             ],
             "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
           },
-          "ja_summary": "貴州方輿紀要に属する衛。底本：卷一百二十三。羈縻・土司4（屬縣とは別集計）。"
+          "ja_summary": "貴州方輿紀要に属する衛。底本：卷一百二十三。衛所4（屬縣とは別集計）。"
         },
         {
           "name": "烏撒衛",
@@ -51143,12 +53365,21 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 0,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": null,
           "sizhi_source_vol": null,
@@ -51234,7 +53465,13 @@
             "extracted_xian": 0,
             "declared_zhou": null,
             "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "declared_wei": null,
+            "extracted_wei": 0,
+            "declared_suo": null,
+            "extracted_suo": 1,
+            "declared_tusi": null,
+            "extracted_tusi": 0,
+            "note": "封域注記に州縣・衛所・土司数の明記なし"
           },
           "counties": [],
           "sub_prefectures": [],
@@ -51246,6 +53483,9 @@
             }
           ],
           "jimi_tusi": [],
+          "jimi_wei": [],
+          "former_garrisons": [],
+          "garrison_source_note": null,
           "n": 0,
           "sizhi_raw": null,
           "sizhi_source_vol": null,

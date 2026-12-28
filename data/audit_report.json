@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T02:24:27.141880+00:00",
+  "generated_at": "2026-12-28T03:51:32.648498+00:00",
   "source_url": "https://zh.wikisource.org/wiki/讀史方輿紀要",
   "toc_revid": 8730435,
   "totals": {
@@ -7,17 +7,18 @@
     "units": 212,
     "core_vol_units": 205,
     "appendix_vol_units": 7,
-    "sub_prefectures": 216,
+    "sub_prefectures": 218,
     "counties": 1171,
-    "garrisons": 56,
-    "jimi_tusi": 127,
+    "garrisons": 101,
+    "jimi_tusi": 120,
+    "jimi_wei": 5,
     "sizhi_verified": 200,
     "sizhi_partial_no_distance": 6,
     "sizhi_partial": 0,
     "sizhi_missing": 12,
     "needs_verification_coords": 55,
     "unverified_coords": 7,
-    "count_mismatches": 4,
+    "count_mismatches": 5,
     "capital_flags": 15
   },
   "missing_coords": [
@@ -165,34 +166,82 @@
     {
       "province": "山東",
       "unit": "東昌府",
-      "note": "縣: 原文記載16 / 抽出15、州: 原文記載2 / 抽出3",
+      "note": "縣: 原文記載16 / 抽出15、州: 原文記載2 / 抽出3（封域注記「屬州二，縣十六」に対し、同巻一覧は州3・縣15。注記と一覧の差）",
       "decl_raw": "屬州二，縣十六。",
+      "declared_xian": 16,
       "extracted_xian": 15,
-      "extracted_zhou": 3
+      "declared_zhou": 2,
+      "extracted_zhou": 3,
+      "declared_wei": null,
+      "extracted_wei": 0,
+      "declared_suo": null,
+      "extracted_suo": 0,
+      "declared_tusi": null,
+      "extracted_tusi": 0
     },
     {
-      "province": "山東",
-      "unit": "遼東都指揮使司",
-      "note": "州: 原文記載2 / 抽出0",
-      "decl_raw": "屬衛二十五，州二。",
+      "province": "陝西",
+      "unit": "陝西行都指揮使司",
+      "note": "衛: 原文記載7 / 抽出12（封域注記「屬衛七」に対し、同巻一覧は8衛、卷63本文は甘州五衛を分記して12衛、明史地理志も12衛。原文内の記載差として保持）",
+      "decl_raw": "屬衛七，屬所四。",
+      "declared_xian": null,
       "extracted_xian": 0,
-      "extracted_zhou": 0
+      "declared_zhou": null,
+      "extracted_zhou": 0,
+      "declared_wei": 7,
+      "extracted_wei": 12,
+      "declared_suo": 4,
+      "extracted_suo": 4,
+      "declared_tusi": null,
+      "extracted_tusi": 0
     },
     {
       "province": "湖廣",
       "unit": "衡州府",
-      "note": "縣: 原文記載8 / 抽出9",
+      "note": "縣: 原文記載8 / 抽出9（封域注記の縣八に対し、同巻一覧は縣九。注記と一覧の差）",
       "decl_raw": "屬州一，縣八。",
+      "declared_xian": 8,
       "extracted_xian": 9,
-      "extracted_zhou": 1
+      "declared_zhou": 1,
+      "extracted_zhou": 1,
+      "declared_wei": null,
+      "extracted_wei": 0,
+      "declared_suo": null,
+      "extracted_suo": 0,
+      "declared_tusi": null,
+      "extracted_tusi": 0
     },
     {
       "province": "廣西",
       "unit": "柳州府",
-      "note": "縣: 原文記載7 / 抽出10",
+      "note": "縣: 原文記載7 / 抽出10（封域注記の縣七に対し、同巻一覧は縣十。注記と一覧の差）",
       "decl_raw": "屬州二，縣七。",
+      "declared_xian": 7,
       "extracted_xian": 10,
-      "extracted_zhou": 2
+      "declared_zhou": 2,
+      "extracted_zhou": 2,
+      "declared_wei": null,
+      "extracted_wei": 0,
+      "declared_suo": null,
+      "extracted_suo": 0,
+      "declared_tusi": null,
+      "extracted_tusi": 0
+    },
+    {
+      "province": "貴州",
+      "unit": "貴陽軍民府",
+      "note": "土司: 原文記載18 / 抽出17（封域注記は安撫司1・長官司17（計18）とするが、同巻一覧は定番州13・金築安撫司1・木瓜等3の計17。原文内の記載差として保持）",
+      "decl_raw": "屬州三，安撫司一，縣二，長官司十七。",
+      "declared_xian": 2,
+      "extracted_xian": 2,
+      "declared_zhou": 3,
+      "extracted_zhou": 3,
+      "declared_wei": null,
+      "extracted_wei": 0,
+      "declared_suo": null,
+      "extracted_suo": 0,
+      "declared_tusi": 18,
+      "extracted_tusi": 17
     }
   ],
   "capital_flags": [
@@ -865,5 +914,70 @@
       "unverified_coords_only_count": 0,
       "unverified_coords_only_units": []
     }
+  },
+  "needs_verification_breakdown": {
+    "total": 55,
+    "unverified_coords_count": 7,
+    "unverified_coords_units": [
+      "雲南/南甸宣撫司",
+      "雲南/干崖宣撫司",
+      "雲南/隴川宣撫司",
+      "雲南/孟定府",
+      "雲南/耿馬安撫司",
+      "雲南/孟艮府",
+      "雲南/孟密宣撫司"
+    ],
+    "coord_review_count": 48,
+    "by_province": [
+      {
+        "province": "北直",
+        "count": 4
+      },
+      {
+        "province": "南直",
+        "count": 3
+      },
+      {
+        "province": "山東",
+        "count": 1
+      },
+      {
+        "province": "河南",
+        "count": 2
+      },
+      {
+        "province": "陝西",
+        "count": 3
+      },
+      {
+        "province": "四川",
+        "count": 8
+      },
+      {
+        "province": "湖廣",
+        "count": 4
+      },
+      {
+        "province": "江西",
+        "count": 4
+      },
+      {
+        "province": "浙江",
+        "count": 2
+      },
+      {
+        "province": "廣西",
+        "count": 5
+      },
+      {
+        "province": "雲南",
+        "count": 14
+      },
+      {
+        "province": "貴州",
+        "count": 5
+      }
+    ],
+    "note": "要考証は、現代比定地はあるが遷治・水没・同城・現代市中心との乖離・羈縻土府等のため要確認の48件と、座標データ未登録（地図非表示）の7件の合計。個別理由は各ユニットの coord_meta.shift_note に記載。"
   }
 }
