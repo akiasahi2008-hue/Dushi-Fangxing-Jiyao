@@ -4,7 +4,7 @@
     "source_url": "https://zh.wikisource.org/wiki/讀史方輿紀要",
     "source_toc_revid": 8730435,
     "fetched_at": "2026-12-25T02:01:09.244281+00:00",
-    "built_at": "2026-12-28T03:51:32.648498+00:00",
+    "built_at": "2026-12-28T04:49:49.962431+00:00",
     "li_to_km_approx": 0.576,
     "totals": {
       "provinces": 15,
@@ -295,7 +295,7 @@
           "count": 5
         }
       ],
-      "note": "要考証は、現代比定地はあるが遷治・水没・同城・現代市中心との乖離・羈縻土府等のため要確認の48件と、座標データ未登録（地図非表示）の7件の合計。個別理由は各ユニットの coord_meta.shift_note に記載。"
+      "note": "「要考証」は比定が誤りであることを意味せず、座標が概略値であることや遷治・水没・同城・現代市中心との乖離・羈縻土府等の確認を要することを示す。内訳は、現代比定地はあるが要確認の48件と、座標データ未登録（地図非表示）の7件の合計。個別理由は各ユニットの coord_meta.shift_note に記載。"
     },
     "strict_policy": "推測・穴埋め禁止。Wikisource原文と照合できない項目は null / 未確認 として出力。"
   },
@@ -18490,14 +18490,14 @@
           "source_status": "verified",
           "missing_fields": [],
           "missing_sizhi_reason": null,
-          "lng": 103.35,
-          "lat": 34.69,
+          "lng": 103.593,
+          "lat": 34.673,
           "coord_meta": {
             "basis": "現代比定地（概略）",
-            "modern_place": "甘肅省甘南州臨潭縣（旧洮州新城）",
+            "modern_place": "甘肅省甘南州臨潭縣新城鎮（洮州衛城）",
             "confidence": "needs_verification",
             "needs_verification": true,
-            "shift_note": "明代洮州衛は新城（現・臨潭縣新城鎮）と舊城の別あり。要考証。"
+            "shift_note": "明代洮州衛の治所は現・臨潭縣新城鎮新城村の洮州衛城（新城）。縣城の城關鎮（舊洮堡・旧洮州城）とは別地点。要考証。"
           },
           "declared_counts": {
             "raw": null,
@@ -18593,8 +18593,8 @@
               "status": "verified",
               "flag": null,
               "flag_note": null,
-              "straight_km_approx": 1289.8,
-              "ratio_to_straight": 1.88
+              "straight_km_approx": 1271.7,
+              "ratio_to_straight": 1.91
             },
             "to_nanjing": {
               "raw_clause": "至南京四千里",
@@ -18606,8 +18606,8 @@
               "status": "verified",
               "flag": null,
               "flag_note": null,
-              "straight_km_approx": 1461.4,
-              "ratio_to_straight": 1.58
+              "straight_km_approx": 1439.1,
+              "ratio_to_straight": 1.6
             },
             "to_buzhengsi": {
               "raw_clause": "至布政司一千六百七十里",
@@ -18620,20 +18620,20 @@
           },
           "sizhi_polygon": [
             [
-              103.35,
-              36.294
+              103.593,
+              36.277
             ],
             [
-              104.2939,
-              34.69
+              104.5367,
+              34.673
             ],
             [
-              103.35,
-              34.0691
+              103.593,
+              34.0521
             ],
             [
-              102.7836,
-              34.69
+              103.0268,
+              34.673
             ]
           ],
           "sizhi_polygon_meta": {
@@ -45640,14 +45640,14 @@
           "source_status": "verified",
           "missing_fields": [],
           "missing_sizhi_reason": null,
-          "lng": 101.11,
-          "lat": 24.01,
+          "lng": 100.886,
+          "lat": 23.872,
           "coord_meta": {
             "basis": "現代比定地（概略）",
-            "modern_place": "雲南省普洱市鎮沅縣（按板鎮方面）",
+            "modern_place": "雲南省普洱市鎮沅縣按板鎮（杏城村老城・鎮沅府舊城付近）",
             "confidence": "needs_verification",
             "needs_verification": true,
-            "shift_note": "羈縻土府（清代に治所を恩樂へ移転）。要考証。"
+            "shift_note": "明代鎮沅府治は按板山（案板山）下の舊城（現・按板鎮南の杏城村老城）。清代に恩樂へ移転後、同治元年に舊城へ戻り、民国元年に按板井（按板老街）へ移転。現縣城の恩樂鎮とは別地点。要考証。"
           },
           "declared_counts": {
             "raw": "屬長官司一。",
@@ -45749,8 +45749,8 @@
               "status": "verified",
               "flag": null,
               "flag_note": null,
-              "straight_km_approx": 2273.8,
-              "ratio_to_straight": 3.15
+              "straight_km_approx": 2299.5,
+              "ratio_to_straight": 3.12
             },
             "to_nanjing": {
               "raw_clause": null,
@@ -45774,20 +45774,20 @@
           },
           "sizhi_polygon": [
             [
-              102.3116,
-              25.1076
+              102.0863,
+              24.9696
             ],
             [
-              102.2429,
-              24.01
+              102.0177,
+              23.872
             ],
             [
-              101.11,
-              23.8548
+              100.886,
+              23.7168
             ],
             [
-              100.9401,
-              24.01
+              100.7163,
+              23.872
             ]
           ],
           "sizhi_polygon_meta": {
@@ -51368,14 +51368,14 @@
             "sizhi_clauses"
           ],
           "missing_sizhi_reason": "structural_no_sizhi",
-          "lng": 104.96,
-          "lat": 25.78,
+          "lng": 104.648,
+          "lat": 25.781,
           "coord_meta": {
             "basis": "現代比定地（概略）",
-            "modern_place": "貴州省黔西南州普安縣（盤州城関付近）",
+            "modern_place": "貴州省六盤水市盤州市雙鳳鎮（舊盤縣城・城關鎮／普安衛城）",
             "confidence": "needs_verification",
             "needs_verification": true,
-            "shift_note": "明代普安衛は普安州と同城（現・盤州市城関鎮付近か要考証）。"
+            "shift_note": "明代普安衛の治所は現・盤州市雙鳳鎮（舊盤縣城・城關鎮、雄鎮山麓）。普安州は萬曆14年に衛城へ移り同城。現・普安縣（盤水街道）は清順治18年に馬乃地へ新設された別地。要考証。"
           },
           "declared_counts": {
             "raw": "與州同城。屬所四。",

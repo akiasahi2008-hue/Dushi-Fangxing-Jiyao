@@ -77,7 +77,7 @@
     "陝西|鞏昌府": { "lng": 104.64, "lat": 35.01, "modern_place": "甘肅省定西市隴西縣", "confidence": "modern_approx", "needs_verification": false, "shift_note": null },
     "陝西|臨洮府": { "lng": 103.86, "lat": 35.38, "modern_place": "甘肅省定西市臨洮縣（狄道縣城）", "confidence": "needs_verification", "needs_verification": true, "shift_note": "明代臨洮府治（狄道縣）は現・臨洮縣城。旧データ緯度35.55は北へ約19kmズレていたため35.38へ修正。" },
     "陝西|河州衛": { "lng": 103.21, "lat": 35.60, "modern_place": "甘肅省臨夏市", "confidence": "modern_approx", "needs_verification": false, "shift_note": null },
-    "陝西|洮州衛": { "lng": 103.35, "lat": 34.69, "modern_place": "甘肅省甘南州臨潭縣（旧洮州新城）", "confidence": "needs_verification", "needs_verification": true, "shift_note": "明代洮州衛は新城（現・臨潭縣新城鎮）と舊城の別あり。要考証。" },
+    "陝西|洮州衛": { "lng": 103.593, "lat": 34.673, "modern_place": "甘肅省甘南州臨潭縣新城鎮（洮州衛城）", "confidence": "needs_verification", "needs_verification": true, "shift_note": "明代洮州衛の治所は現・臨潭縣新城鎮新城村の洮州衛城（新城）。縣城の城關鎮（舊洮堡・旧洮州城）とは別地点。要考証。" },
     "陝西|岷州衛": { "lng": 104.04, "lat": 34.43, "modern_place": "甘肅省定西市岷縣", "confidence": "modern_approx", "needs_verification": false, "shift_note": null },
     "陝西|榆林鎮": { "lng": 109.74, "lat": 38.28, "modern_place": "陝西省榆林市榆陽區（榆林古城）", "confidence": "modern_approx", "needs_verification": false, "shift_note": null },
     "陝西|寧夏鎮": { "lng": 106.27, "lat": 38.47, "modern_place": "寧夏回族自治區銀川市興慶區", "confidence": "modern_approx", "needs_verification": false, "shift_note": null },
@@ -197,7 +197,7 @@
     "雲南|武定府": { "lng": 102.40, "lat": 25.53, "modern_place": "雲南省楚雄州武定縣", "confidence": "modern_approx", "needs_verification": false, "shift_note": null },
     "雲南|武定軍民府": { "lng": 102.40, "lat": 25.53, "modern_place": "雲南省楚雄州武定縣", "confidence": "modern_approx", "needs_verification": false, "shift_note": null },
     "雲南|景東府": { "lng": 100.83, "lat": 24.45, "modern_place": "雲南省普洱市景東彝族自治縣", "confidence": "needs_verification", "needs_verification": true, "shift_note": "羈縻土府。" },
-    "雲南|鎮沅府": { "lng": 101.11, "lat": 24.01, "modern_place": "雲南省普洱市鎮沅縣（按板鎮方面）", "confidence": "needs_verification", "needs_verification": true, "shift_note": "羈縻土府（清代に治所を恩樂へ移転）。要考証。" },
+    "雲南|鎮沅府": { "lng": 100.886, "lat": 23.872, "modern_place": "雲南省普洱市鎮沅縣按板鎮（杏城村老城・鎮沅府舊城付近）", "confidence": "needs_verification", "needs_verification": true, "shift_note": "明代鎮沅府治は按板山（案板山）下の舊城（現・按板鎮南の杏城村老城）。清代に恩樂へ移転後、同治元年に舊城へ戻り、民国元年に按板井（按板老街）へ移転。現縣城の恩樂鎮とは別地点。要考証。" },
     "雲南|大理府": { "lng": 100.16, "lat": 25.69, "modern_place": "雲南省大理市大理古城", "confidence": "needs_verification", "needs_verification": true, "shift_note": "明代大理府治は大理古城。現代の下關市區（舊データ100.27, 25.61）から北西へ約14km乖離。" },
     "雲南|鶴慶軍民府": { "lng": 100.18, "lat": 26.56, "modern_place": "雲南省大理州鶴慶縣", "confidence": "modern_approx", "needs_verification": false, "shift_note": null },
     "雲南|麗江軍民府": { "lng": 100.23, "lat": 26.87, "modern_place": "雲南省麗江市古城區", "confidence": "modern_approx", "needs_verification": false, "shift_note": null },
@@ -230,7 +230,7 @@
     "貴州|赤水衛": { "lng": 105.45, "lat": 27.55, "modern_place": "四川省瀘州市敘永縣赤水鎮", "confidence": "needs_verification", "needs_verification": true, "shift_note": "明代赤水衛は現・敘永縣赤水鎮（舊データ105.05, 27.90は約55km北西の誤配置）。現代の赤水市とも別地点。" },
     "貴州|烏撒衛": { "lng": 104.28, "lat": 26.86, "modern_place": "貴州省畢節市威寧縣", "confidence": "modern_approx", "needs_verification": false, "shift_note": null },
     "貴州|永寧衛": { "lng": 105.43, "lat": 28.17, "modern_place": "四川省瀘州市敘永縣（永寧古城）", "confidence": "modern_approx", "needs_verification": false, "shift_note": null },
-    "貴州|普安衛": { "lng": 104.96, "lat": 25.78, "modern_place": "貴州省黔西南州普安縣（盤州城関付近）", "confidence": "needs_verification", "needs_verification": true, "shift_note": "明代普安衛は普安州と同城（現・盤州市城関鎮付近か要考証）。" },
+    "貴州|普安衛": { "lng": 104.648, "lat": 25.781, "modern_place": "貴州省六盤水市盤州市雙鳳鎮（舊盤縣城・城關鎮／普安衛城）", "confidence": "needs_verification", "needs_verification": true, "shift_note": "明代普安衛の治所は現・盤州市雙鳳鎮（舊盤縣城・城關鎮、雄鎮山麓）。普安州は萬曆14年に衛城へ移り同城。現・普安縣（盤水街道）は清順治18年に馬乃地へ新設された別地。要考証。" },
     "貴州|五開衛": { "lng": 109.14, "lat": 26.23, "modern_place": "貴州省黔東南州黎平縣（黎平府同城）", "confidence": "modern_approx", "needs_verification": false, "shift_note": null }
   }
 }

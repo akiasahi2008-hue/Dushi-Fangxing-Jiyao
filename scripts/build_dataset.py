@@ -2166,7 +2166,8 @@ def main():
         "coord_review_count": len(nv_units) - len(nv_unverified),
         "by_province": [{"province": pn, "count": nv_by_prov[pn]} for pn in [p["name"] for p in out_provs] if pn in nv_by_prov],
         "note": (
-            "要考証は、現代比定地はあるが遷治・水没・同城・現代市中心との乖離・羈縻土府等のため要確認の"
+            "「要考証」は比定が誤りであることを意味せず、座標が概略値であることや遷治・水没・同城・"
+            "現代市中心との乖離・羈縻土府等の確認を要することを示す。内訳は、現代比定地はあるが要確認の"
             f"{len(nv_units) - len(nv_unverified)}件と、座標データ未登録（地図非表示）の{len(nv_unverified)}件の合計。"
             "個別理由は各ユニットの coord_meta.shift_note に記載。"
         ),

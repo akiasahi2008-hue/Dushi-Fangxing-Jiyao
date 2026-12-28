@@ -3672,8 +3672,9 @@
       const unvNames = (nvb.unverified_coords_units || []).map((x) => x.split('/').pop()).join('・');
       const provCounts = (nvb.by_province || []).map((x) => `${x.province}${x.count}`).join('・');
       needsVerifNote =
+        `「要考証」は比定の誤りを意味するものではなく、座標が概略値であることや遷治・水没・同城・現代市中心との乖離・羈縻土府等の確認を要する項目を示します。` +
         `要考証<strong>${nvb.total || 0}件</strong>は、座標未登録（地図非表示）<strong>${nvb.unverified_coords_count || 0}件</strong>` +
-        `（${esc(unvNames)}）と、現代比定地はあるが遷治・水没・同城・現代市中心との乖離・羈縻土府等のため要確認の` +
+        `（${esc(unvNames)}）と、現代比定地はあるが要確認の` +
         `<strong>${nvb.coord_review_count || 0}件</strong>（部別：${esc(provCounts)}）の合計です。個別理由は各府州カードの座標・境界欄に表示しています。`;
     } else {
       needsVerifNote =
