@@ -307,7 +307,7 @@ def main():
             if not u or u["vol"] != 121:
                 fail(f"貴州/{wname} expected vol=121, got {u['vol'] if u else None}")
 
-        # Verify unified audit keys exist on all 213 units
+        # Verify unified audit keys exist on all 212 units
         for pn, u in all_units:
             for req_k in ("source_status", "missing_fields", "missing_sizhi_reason", "is_legacy_171", "is_appendix_vol"):
                 if req_k not in u:

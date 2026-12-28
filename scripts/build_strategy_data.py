@@ -249,20 +249,27 @@ def opening_of(text, limit=110):
 
 def extract_xingshi(raw, ds):
     vols = {int(k): norm(v.get("wikitext", "")) for k, v in raw["volumes"].items()}
-    starts = {}
-    missing = []
+    # トップレベル府州に加え、屬州項目へ詳細を保持した單位（例：順寧府の屬州・雲州）も原文から抽出する
+    entries = []
     for pv in ds["provinces"]:
         for st in pv["states"]:
-            key = pv["name"] + "|" + st["name"]
-            vol = st.get("vol")
-            if vol is None:
-                missing.append((key, "volなし（羈縻土司・附録相当）"))
-                continue
-            s = find_start(vols[vol], st["name"])
-            if s is None:
-                missing.append((key, "本文開始位置 未検出 (vol %s)" % vol))
-                continue
-            starts[key] = (vol, s)
+            entries.append((pv["name"] + "|" + st["name"], st["name"], st.get("vol")))
+        for st in pv["states"]:
+            for z in (st.get("sub_prefectures") or []):
+                d = z.get("detail")
+                if d and d.get("vol") is not None:
+                    entries.append((pv["name"] + "|" + z["name"], z["name"], d.get("vol")))
+    starts = {}
+    missing = []
+    for key, nm, vol in entries:
+        if vol is None:
+            missing.append((key, "volなし（羈縻土司・附録相当）"))
+            continue
+        s = find_start(vols[vol], nm)
+        if s is None:
+            missing.append((key, "本文開始位置 未検出 (vol %s)" % vol))
+            continue
+        starts[key] = (vol, s)
     byvol = {}
     for key, (vol, s) in starts.items():
         byvol.setdefault(vol, []).append((s, key))
@@ -276,34 +283,31 @@ def extract_xingshi(raw, ds):
 
     result = {}
     report = []
-    for pv in ds["provinces"]:
-        for st in pv["states"]:
-            key = pv["name"] + "|" + st["name"]
-            if key not in blocks:
-                continue
-            vol, block = blocks[key]
-            paras = split_paragraphs(block)
-            # 「五開衛，（在府治北。洪武十八年建，隸湖廣都司。）」のような
-            # 他府州配下の衛所記事だけのブロックは独立した形勢論を持たない
-            if paras and re.match(r"^[^，。]{1,12}，[（(]?在[^）)]{0,30}治", paras[0]):
-                report.append("NOTE\tsubordinate\t%s\tvol%s\t%s" % (key, vol, paras[0][:60]))
-                continue
-            idx, text = pick_xingshi(paras)
-            if not text:
-                report.append("NONE\t%s\tvol%s\tparas=%d\t%s" % (
-                    key, vol, len(paras), " / ".join(p[:36] for p in paras[:4])))
-                continue
-            brief = clean_wiki(paras[idx], keep_annotate=False) if False else None
-            # annotate を除いた簡潔版は元ブロックからは別途作れないため、段落単位で再抽出する
-            result[key] = {
-                "vol": vol,
-                "idx": idx,
-                "text": text,
-                "opening": opening_of(text),
-                "keywords": sorted(set(KEY_RE.findall(text)), key=lambda k: (-text.count(k), k))[:6],
-                "len": len(text),
-            }
-            report.append("OK\t%s\tvol%s\tidx%s\tlen=%d" % (key, vol, idx, len(text)))
+    for key, nm, vol in entries:
+        if key not in blocks:
+            continue
+        vol, block = blocks[key]
+        paras = split_paragraphs(block)
+        # 「五開衛，（在府治北。洪武十八年建，隸湖廣都司。）」のような
+        # 他府州配下の衛所記事だけのブロックは独立した形勢論を持たない
+        if paras and re.match(r"^[^，。]{1,12}，[（(]?在[^）)]{0,30}治", paras[0]):
+            report.append("NOTE\tsubordinate\t%s\tvol%s\t%s" % (key, vol, paras[0][:60]))
+            continue
+        idx, text = pick_xingshi(paras)
+        if not text:
+            report.append("NONE\t%s\tvol%s\tparas=%d\t%s" % (
+                key, vol, len(paras), " / ".join(p[:36] for p in paras[:4])))
+            continue
+        # annotate を除いた簡潔版は元ブロックからは別途作れないため、段落単位で再抽出する
+        result[key] = {
+            "vol": vol,
+            "idx": idx,
+            "text": text,
+            "opening": opening_of(text),
+            "keywords": sorted(set(KEY_RE.findall(text)), key=lambda k: (-text.count(k), k))[:6],
+            "len": len(text),
+        }
+        report.append("OK\t%s\tvol%s\tidx%s\tlen=%d" % (key, vol, idx, len(text)))
     return result, report, missing, blocks
 
 
@@ -351,11 +355,14 @@ def build():
         if key in xingshi:
             xingshi[key]["yaku"] = yaku
 
-    # 府州キーの妥当性検証
+    # 府州キーの妥当性検証（屬州詳細として保持した單位キーも含む）
     valid_keys = set()
     for pv in ds["provinces"]:
         for st in pv["states"]:
             valid_keys.add(pv["name"] + "|" + st["name"])
+            for z in (st.get("sub_prefectures") or []):
+                if z.get("detail"):
+                    valid_keys.add(pv["name"] + "|" + z["name"])
     bad = []
     for k in XINGSHI_GIST:
         if k not in xingshi:
@@ -394,6 +401,10 @@ def build():
     for pv in ds["provinces"]:
         for st in pv["states"]:
             key_vols[pv["name"] + "|" + st["name"]] = set(st.get("vols") or [])
+            for z in (st.get("sub_prefectures") or []):
+                d = z.get("detail")
+                if d:
+                    key_vols[pv["name"] + "|" + z["name"]] = set(d.get("vols") or ([d["vol"]] if d.get("vol") else []))
     vol_text_cache = {}
 
     def norm_vol_text(vol):

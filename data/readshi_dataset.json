@@ -4,18 +4,18 @@
     "source_url": "https://zh.wikisource.org/wiki/讀史方輿紀要",
     "source_toc_revid": 8730435,
     "fetched_at": "2026-12-25T02:01:09.244281+00:00",
-    "built_at": "2026-12-25T02:20:08.441316+00:00",
+    "built_at": "2026-12-28T02:24:27.141880+00:00",
     "li_to_km_approx": 0.576,
     "totals": {
       "provinces": 15,
-      "units": 213,
-      "core_vol_units": 206,
+      "units": 212,
+      "core_vol_units": 205,
       "appendix_vol_units": 7,
-      "sub_prefectures": 217,
+      "sub_prefectures": 216,
       "counties": 1171,
-      "garrisons": 59,
+      "garrisons": 56,
       "jimi_tusi": 127,
-      "sizhi_verified": 201,
+      "sizhi_verified": 200,
       "sizhi_partial_no_distance": 6,
       "sizhi_partial": 0,
       "sizhi_missing": 12,
@@ -166,8 +166,8 @@
         "units": []
       },
       "core_vol_vs_sizhi_diff": {
-        "core_vol_count": 206,
-        "sizhi_verified_count": 201,
+        "core_vol_count": 205,
+        "sizhi_verified_count": 200,
         "diff_count": 5,
         "units": [
           {
@@ -18466,20 +18466,11 @@
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
-            "extracted_zhou": 1,
+            "extracted_zhou": 0,
             "note": null
           },
           "counties": [],
-          "sub_prefectures": [
-            {
-              "name": "肅州",
-              "declared_xian_count": null,
-              "declared_tusi_count": null,
-              "counties": [],
-              "jimi_tusi": [],
-              "note": null
-            }
-          ],
+          "sub_prefectures": [],
           "garrisons": [
             {
               "name": "甘州衛",
@@ -18520,21 +18511,6 @@
               "name": "西寧衛",
               "kind": "衛所",
               "note": "碾伯所附見，羈縻司衛及屬夷附見。"
-            },
-            {
-              "name": "黃河在榆林鎮東",
-              "kind": "衛所",
-              "note": null
-            },
-            {
-              "name": "與山西皆瀕河爲界",
-              "kind": "衛所",
-              "note": null
-            },
-            {
-              "name": "漢水在漢中府城南",
-              "kind": "衛所",
-              "note": null
             }
           ],
           "jimi_tusi": [],
@@ -18660,7 +18636,7 @@
             ],
             "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
           },
-          "ja_summary": "陝西方輿紀要に属する行都指揮使司。底本：卷六十三・六十四。管轄：屬州1。衛所11（屬縣とは別集計）。"
+          "ja_summary": "陝西方輿紀要に属する行都指揮使司。底本：卷六十三・六十四。衛所8（屬縣とは別集計）。"
         }
       ]
     },
@@ -41764,7 +41740,7 @@
           "ja_summary": "雲南方輿紀要に属する軍民府。底本：卷一百十四。管轄：屬州4・屬縣2。"
         },
         {
-          "name": "尋甸軍民府",
+          "name": "尋甸府",
           "unit_type": "府",
           "vol": 114,
           "vols": [
@@ -44820,20 +44796,11 @@
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
-            "extracted_zhou": 1,
+            "extracted_zhou": 0,
             "note": null
           },
           "counties": [],
-          "sub_prefectures": [
-            {
-              "name": "蒗蕖州",
-              "declared_xian_count": null,
-              "declared_tusi_count": null,
-              "counties": [],
-              "jimi_tusi": [],
-              "note": null
-            }
-          ],
+          "sub_prefectures": [],
           "garrisons": [],
           "jimi_tusi": [],
           "n": 0,
@@ -44973,11 +44940,11 @@
             ],
             "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
           },
-          "ja_summary": "雲南方輿紀要に属する直隸州。底本：卷一百十七。管轄：屬州1。"
+          "ja_summary": "雲南方輿紀要に属する直隸州。底本：卷一百十七。"
         },
         {
           "name": "瀾滄衛軍民指揮使司",
-          "unit_type": "府",
+          "unit_type": "衛",
           "vol": 117,
           "vols": [
             117
@@ -44989,7 +44956,7 @@
           "wikisource_page": "讀史方輿紀要/卷一百十七",
           "wikisource_url": "https://zh.wikisource.org/wiki/%E8%AE%80%E5%8F%B2%E6%96%B9%E8%BC%BF%E7%B4%80%E8%A6%81/%E5%8D%B7%E4%B8%80%E7%99%BE%E5%8D%81%E4%B8%83",
           "overview_vol": 113,
-          "overview_note": null,
+          "overview_note": "附見。",
           "is_legacy_171": true,
           "source_status": "structural_missing",
           "missing_fields": [
@@ -45006,7 +44973,7 @@
             "shift_note": "明代瀾滄衛は北勝州と同城。舊データ(99.98, 26.55)は約75km西の誤配置。"
           },
           "declared_counts": {
-            "raw": null,
+            "raw": "附見。",
             "zhou": null,
             "xian": null,
             "wei": null,
@@ -45018,11 +44985,20 @@
             "declared_xian": null,
             "extracted_xian": 0,
             "declared_zhou": null,
-            "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
+            "extracted_zhou": 1,
+            "note": null
           },
           "counties": [],
-          "sub_prefectures": [],
+          "sub_prefectures": [
+            {
+              "name": "蒗蕖州",
+              "declared_xian_count": null,
+              "declared_tusi_count": null,
+              "counties": [],
+              "jimi_tusi": [],
+              "note": null
+            }
+          ],
           "garrisons": [],
           "jimi_tusi": [],
           "n": 0,
@@ -45064,7 +45040,7 @@
           },
           "sizhi_polygon": null,
           "sizhi_polygon_meta": null,
-          "ja_summary": "雲南方輿紀要に属する府。底本：卷一百十七。四至八到：未確認。"
+          "ja_summary": "雲南方輿紀要に属する衛。底本：卷一百十七。管轄：屬州1。四至八到：未確認。"
         },
         {
           "name": "永昌軍民府",
@@ -45513,7 +45489,144 @@
               "declared_tusi_count": null,
               "counties": [],
               "jimi_tusi": [],
-              "note": null
+              "note": "卷113封域では順寧府の屬州（順寧府「屬州一」）として列挙、卷118本文にも「屬順寧府」と明記。トップレベル集計からは除外し、四至等の詳細は卷118の獨立見出しから順寧府の屬州項目へ保持。",
+              "detail": {
+                "vol": 118,
+                "vols": [
+                  118
+                ],
+                "vol_zh": "一百十八",
+                "wikisource_page": "讀史方輿紀要/卷一百十八",
+                "wikisource_url": "https://zh.wikisource.org/wiki/%E8%AE%80%E5%8F%B2%E6%96%B9%E8%BC%BF%E7%B4%80%E8%A6%81/%E5%8D%B7%E4%B8%80%E7%99%BE%E5%8D%81%E5%85%AB",
+                "lng": 100.12,
+                "lat": 24.44,
+                "coord_meta": {
+                  "basis": "現代比定地（概略）",
+                  "modern_place": "雲南省臨滄市雲縣",
+                  "confidence": "modern_approx",
+                  "needs_verification": false,
+                  "shift_note": null
+                },
+                "declared_counts": {
+                  "raw": null,
+                  "zhou": null,
+                  "xian": null,
+                  "wei": null,
+                  "suo": null,
+                  "tusi": null
+                },
+                "count_verification": {
+                  "status": "未確認",
+                  "declared_xian": null,
+                  "extracted_xian": 0,
+                  "declared_zhou": null,
+                  "extracted_zhou": 0,
+                  "note": "封域注記に州縣数の明記なし"
+                },
+                "source_status": "verified",
+                "is_legacy_171": false,
+                "sizhi_raw": "雲州，在府東南百五十里。東至景東府界九十里，南至鎮康州界七十里，西至灣甸州界百二十里。",
+                "sizhi_source_vol": 118,
+                "sizhi_status": "verified",
+                "sizhi": [
+                  {
+                    "direction": "東",
+                    "destination": "景東府界",
+                    "route_note": null,
+                    "raw_clause": "東至景東府界九十里",
+                    "distance_raw": "九十",
+                    "distance_value": 90,
+                    "unit": "里",
+                    "is_approx": false,
+                    "qualifier": null,
+                    "parse_status": "verified"
+                  },
+                  {
+                    "direction": "南",
+                    "destination": "鎮康州界",
+                    "route_note": null,
+                    "raw_clause": "南至鎮康州界七十里",
+                    "distance_raw": "七十",
+                    "distance_value": 70,
+                    "unit": "里",
+                    "is_approx": false,
+                    "qualifier": null,
+                    "parse_status": "verified"
+                  },
+                  {
+                    "direction": "西",
+                    "destination": "灣甸州界",
+                    "route_note": null,
+                    "raw_clause": "西至灣甸州界百二十里",
+                    "distance_raw": "百二十",
+                    "distance_value": 120,
+                    "unit": "里",
+                    "is_approx": false,
+                    "qualifier": null,
+                    "parse_status": "verified"
+                  }
+                ],
+                "capital_distances": {
+                  "to_jingshi": {
+                    "raw_clause": null,
+                    "target_raw": null,
+                    "distance_raw": null,
+                    "distance_value": null,
+                    "unit": null,
+                    "is_approx": false,
+                    "status": "未確認",
+                    "flag": "原文未記載",
+                    "flag_note": null
+                  },
+                  "to_nanjing": {
+                    "raw_clause": null,
+                    "target_raw": null,
+                    "distance_raw": null,
+                    "distance_value": null,
+                    "unit": null,
+                    "is_approx": false,
+                    "status": "未確認",
+                    "flag": "原文未記載",
+                    "flag_note": null
+                  },
+                  "to_buzhengsi": {
+                    "raw_clause": null,
+                    "target_raw": null,
+                    "distance_raw": null,
+                    "distance_value": null,
+                    "unit": null,
+                    "status": "未確認"
+                  }
+                },
+                "sizhi_polygon": [
+                  [
+                    100.6315,
+                    24.44
+                  ],
+                  [
+                    100.12,
+                    24.0778
+                  ],
+                  [
+                    99.438,
+                    24.44
+                  ]
+                ],
+                "sizhi_polygon_meta": {
+                  "kind": "auto_from_sizhi",
+                  "is_provisional": true,
+                  "external_source": null,
+                  "li_to_km": 0.576,
+                  "direction_count": 3,
+                  "directions_used": [
+                    "東",
+                    "南",
+                    "西"
+                  ],
+                  "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
+                },
+                "ja_summary": "雲南方輿紀要に属する屬州。底本：卷一百十八。"
+              }
             }
           ],
           "garrisons": [],
@@ -45641,159 +45754,8 @@
           "ja_summary": "雲南方輿紀要に属する府。底本：卷一百十八。管轄：屬州1。"
         },
         {
-          "name": "雲州",
-          "unit_type": "直隸州",
-          "vol": 118,
-          "vols": [
-            118
-          ],
-          "vol_zh": "一百十八",
-          "is_appendix_vol": false,
-          "appendix_vol": null,
-          "appendix_vol_zh": null,
-          "wikisource_page": "讀史方輿紀要/卷一百十八",
-          "wikisource_url": "https://zh.wikisource.org/wiki/%E8%AE%80%E5%8F%B2%E6%96%B9%E8%BC%BF%E7%B4%80%E8%A6%81/%E5%8D%B7%E4%B8%80%E7%99%BE%E5%8D%81%E5%85%AB",
-          "overview_vol": 113,
-          "overview_note": null,
-          "is_legacy_171": false,
-          "source_status": "verified",
-          "missing_fields": [],
-          "missing_sizhi_reason": null,
-          "lng": 100.12,
-          "lat": 24.44,
-          "coord_meta": {
-            "basis": "現代比定地（概略）",
-            "modern_place": "雲南省臨滄市雲縣",
-            "confidence": "modern_approx",
-            "needs_verification": false,
-            "shift_note": null
-          },
-          "declared_counts": {
-            "raw": null,
-            "zhou": null,
-            "xian": null,
-            "wei": null,
-            "suo": null,
-            "tusi": null
-          },
-          "count_verification": {
-            "status": "未確認",
-            "declared_xian": null,
-            "extracted_xian": 0,
-            "declared_zhou": null,
-            "extracted_zhou": 0,
-            "note": "封域注記に州縣数の明記なし"
-          },
-          "counties": [],
-          "sub_prefectures": [],
-          "garrisons": [],
-          "jimi_tusi": [],
-          "n": 0,
-          "sizhi_raw": "雲州，在府東南百五十里。東至景東府界九十里，南至鎮康州界七十里，西至灣甸州界百二十里。",
-          "sizhi_source_vol": 118,
-          "sizhi_status": "verified",
-          "sizhi": [
-            {
-              "direction": "東",
-              "destination": "景東府界",
-              "route_note": null,
-              "raw_clause": "東至景東府界九十里",
-              "distance_raw": "九十",
-              "distance_value": 90,
-              "unit": "里",
-              "is_approx": false,
-              "qualifier": null,
-              "parse_status": "verified"
-            },
-            {
-              "direction": "南",
-              "destination": "鎮康州界",
-              "route_note": null,
-              "raw_clause": "南至鎮康州界七十里",
-              "distance_raw": "七十",
-              "distance_value": 70,
-              "unit": "里",
-              "is_approx": false,
-              "qualifier": null,
-              "parse_status": "verified"
-            },
-            {
-              "direction": "西",
-              "destination": "灣甸州界",
-              "route_note": null,
-              "raw_clause": "西至灣甸州界百二十里",
-              "distance_raw": "百二十",
-              "distance_value": 120,
-              "unit": "里",
-              "is_approx": false,
-              "qualifier": null,
-              "parse_status": "verified"
-            }
-          ],
-          "capital_distances": {
-            "to_jingshi": {
-              "raw_clause": null,
-              "target_raw": null,
-              "distance_raw": null,
-              "distance_value": null,
-              "unit": null,
-              "is_approx": false,
-              "status": "未確認",
-              "flag": "原文未記載",
-              "flag_note": null
-            },
-            "to_nanjing": {
-              "raw_clause": null,
-              "target_raw": null,
-              "distance_raw": null,
-              "distance_value": null,
-              "unit": null,
-              "is_approx": false,
-              "status": "未確認",
-              "flag": "原文未記載",
-              "flag_note": null
-            },
-            "to_buzhengsi": {
-              "raw_clause": null,
-              "target_raw": null,
-              "distance_raw": null,
-              "distance_value": null,
-              "unit": null,
-              "status": "未確認"
-            }
-          },
-          "sizhi_polygon": [
-            [
-              100.6315,
-              24.44
-            ],
-            [
-              100.12,
-              24.0778
-            ],
-            [
-              99.438,
-              24.44
-            ]
-          ],
-          "sizhi_polygon_meta": {
-            "kind": "auto_from_sizhi",
-            "is_provisional": true,
-            "external_source": null,
-            "li_to_km": 0.576,
-            "direction_count": 3,
-            "directions_used": [
-              "東",
-              "南",
-              "西"
-            ],
-            "label": "原文四至里程からの自動生成仮ポリゴン（概略・非外部史料）"
-          },
-          "ja_summary": "雲南方輿紀要に属する直隸州。底本：卷一百十八。"
-        },
-        {
           "name": "南甸宣撫司",
-          "unit_type": "府",
+          "unit_type": "宣撫司",
           "vol": null,
           "vols": [],
           "vol_zh": null,
@@ -45929,11 +45891,11 @@
           },
           "sizhi_polygon": null,
           "sizhi_polygon_meta": null,
-          "ja_summary": "雲南方輿紀要に属する府。底本：附卷（卷一百十九）。四至：至先のみ記載（里数未確認）。"
+          "ja_summary": "雲南方輿紀要に属する宣撫司。底本：附卷（卷一百十九）。四至：至先のみ記載（里数未確認）。"
         },
         {
           "name": "干崖宣撫司",
-          "unit_type": "府",
+          "unit_type": "宣撫司",
           "vol": null,
           "vols": [],
           "vol_zh": null,
@@ -46057,11 +46019,11 @@
           },
           "sizhi_polygon": null,
           "sizhi_polygon_meta": null,
-          "ja_summary": "雲南方輿紀要に属する府。底本：附卷（卷一百十九）。四至：至先のみ記載（里数未確認）。"
+          "ja_summary": "雲南方輿紀要に属する宣撫司。底本：附卷（卷一百十九）。四至：至先のみ記載（里数未確認）。"
         },
         {
           "name": "隴川宣撫司",
-          "unit_type": "府",
+          "unit_type": "宣撫司",
           "vol": null,
           "vols": [],
           "vol_zh": null,
@@ -46197,7 +46159,7 @@
           },
           "sizhi_polygon": null,
           "sizhi_polygon_meta": null,
-          "ja_summary": "雲南方輿紀要に属する府。底本：附卷（卷一百十九）。四至：至先のみ記載（里数未確認）。"
+          "ja_summary": "雲南方輿紀要に属する宣撫司。底本：附卷（卷一百十九）。四至：至先のみ記載（里数未確認）。"
         },
         {
           "name": "孟定府",
@@ -46341,7 +46303,7 @@
         },
         {
           "name": "耿馬安撫司",
-          "unit_type": "府",
+          "unit_type": "安撫司",
           "vol": null,
           "vols": [],
           "vol_zh": null,
@@ -46428,7 +46390,7 @@
           },
           "sizhi_polygon": null,
           "sizhi_polygon_meta": null,
-          "ja_summary": "雲南方輿紀要に属する府。底本：附卷（卷一百十九）。四至八到：未確認。"
+          "ja_summary": "雲南方輿紀要に属する安撫司。底本：附卷（卷一百十九）。四至八到：未確認。"
         },
         {
           "name": "孟艮府",
@@ -46597,7 +46559,7 @@
         },
         {
           "name": "孟密宣撫司",
-          "unit_type": "府",
+          "unit_type": "宣撫司",
           "vol": null,
           "vols": [],
           "vol_zh": null,
@@ -46752,7 +46714,7 @@
           },
           "sizhi_polygon": null,
           "sizhi_polygon_meta": null,
-          "ja_summary": "雲南方輿紀要に属する府。底本：附卷（卷一百十九）。羈縻・土司6（屬縣とは別集計）。四至：至先のみ記載（里数未確認）。"
+          "ja_summary": "雲南方輿紀要に属する宣撫司。底本：附卷（卷一百十九）。羈縻・土司6（屬縣とは別集計）。四至：至先のみ記載（里数未確認）。"
         }
       ]
     },

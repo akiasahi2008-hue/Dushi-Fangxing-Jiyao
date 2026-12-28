@@ -74,7 +74,7 @@ LEGACY_171_SET = {
     "廣西|桂林府", "廣西|平樂府", "廣西|梧州府", "廣西|潯州府", "廣西|柳州府",
     "廣西|慶遠府", "廣西|南寧府", "廣西|太平府", "廣西|思恩軍民府", "廣西|鎮安府",
     "廣西|思明府",
-    "雲南|雲南府", "雲南|曲靖軍民府", "雲南|尋甸軍民府", "雲南|臨安府", "雲南|澂江府",
+    "雲南|雲南府", "雲南|曲靖軍民府", "雲南|尋甸府", "雲南|臨安府", "雲南|澂江府",
     "雲南|廣西府", "雲南|廣南府", "雲南|元江軍民府", "雲南|楚雄府", "雲南|姚安軍民府",
     "雲南|武定軍民府", "雲南|景東府", "雲南|鎮沅府", "雲南|大理府", "雲南|鶴慶軍民府",
     "雲南|麗江軍民府", "雲南|永寧府", "雲南|瀾滄衛軍民指揮使司", "雲南|永昌軍民府",
@@ -90,6 +90,11 @@ GUIZHOU_VOL121_WEIS = {"普安衛", "五開衛"}
 # Yunnan tusi units recorded inside appendix Vol 119 (車里等各羈縻土司附)
 YUNNAN_APPENDIX_119_UNITS = {
     "南甸宣撫司", "干崖宣撫司", "隴川宣撫司", "孟定府", "耿馬安撫司", "孟艮府", "孟密宣撫司",
+}
+
+# 封域巻の字下げでは直隸州と区別できない屬州（原典本文で所属先が明記されているもの）
+SUBORDINATE_TOC_UNITS = {
+    ("雲南", "雲州"): ("順寧府", "卷113封域では順寧府の屬州（順寧府「屬州一」）として列挙、卷118本文にも「屬順寧府」と明記。トップレベル集計からは除外し、四至等の詳細は卷118の獨立見出しから順寧府の屬州項目へ保持。"),
 }
 
 # Verified Wikisource line-level evidence for structural missing sizhi (no guessing!)
@@ -400,7 +405,7 @@ def parse_toc(raw_data: dict):
         "遼東行都司": "遼東都指揮使司",
         "建昌行都司": "四川行都指揮使司",
         "武定府": "武定軍民府",
-        "尋甸府": "尋甸軍民府",
+        # 尋甸軍民府は成化十二年（1476）に尋甸府へ改置（卷114原文・目次とも「尋甸府」）
     }
 
     for line in toc_wt.splitlines():
@@ -527,8 +532,18 @@ def infer_unit_type(name: str, is_jimi: bool = False) -> str:
         return "行都指揮使司"
     if "都指揮使司" in name or "都司" in name:
         return "都指揮使司"
+    if "衛軍民指揮使司" in name or "軍民指揮使司" in name:
+        return "衛"
     if "宣慰使司" in name or "宣慰司" in name:
         return "宣慰使司"
+    if name.endswith("宣撫司"):
+        return "宣撫司"
+    if name.endswith("安撫司"):
+        return "安撫司"
+    if name.endswith("招討司"):
+        return "招討司"
+    if name.endswith("長官司"):
+        return "長官司"
     if "軍民府" in name:
         return "軍民府"
     if name.endswith("府"):
@@ -695,6 +710,7 @@ def parse_overview_volume(prov_name: str, ov_wikitext: str):
     # Patterns indicating the end of the administrative list and start of geographic prose
     STOP_PAT = re.compile(
         r"^(?:自|東至|南至|西至|北至|南控|北控|東臨|西阻|北屆|西界|東距|其名山|其大川|"
+        r"[東西南北](?:瀕|據|抵|屆|控|臨|阻|距|界|接|連|通)|"
         r"名山|大川|大抵|按|綜|合|凡|蓋|是以|故|今考|今按|夫|至若|又按|其形勝|險要|"
         r"山川|形勝|形勢|東北|西北|東南|西南|思州、|廣西柳州|川南亦|自普安)"
     )
@@ -740,7 +756,7 @@ def parse_overview_volume(prov_name: str, ov_wikitext: str):
         if in_admin_section and depth == 1:
             if STOP_PAT.match(body_plain_head) or len(body_plain_head) > 45:
                 # Note: check if it looks like a unit header (ends with 府/州/司/衛/鎮)
-                if not re.search(r"(?:府|州|都指揮使司|行都指揮使司|宣慰使司|都司|衛|鎮)$", body_plain_head.split("，")[0].split("。")[0].strip()):
+                if not re.search(r"(?:府|州|都指揮使司|行都指揮使司|宣慰使司|宣撫司|安撫司|都司|衛|鎮)$", body_plain_head.split("，")[0].split("。")[0].strip()):
                     break
         if in_admin_section and depth == 2 and cur_zhou is None and cur_unit is not None:
             # Guard against prose accidentally at depth 2 (e.g., '燕、齊地界相錯...')
@@ -793,6 +809,8 @@ def parse_overview_volume(prov_name: str, ov_wikitext: str):
                     or u_norm.endswith("行都指揮使司")
                     or u_norm.endswith("宣慰使司")
                     or u_norm.endswith("都司")
+                    or u_norm.endswith("衛軍民指揮使司")
+                    or u_norm.endswith("軍民指揮使司")
                     or u_norm.endswith("衛")
                     or u_norm.endswith("鎮")
                     or u_norm.endswith("安撫司")
@@ -1371,6 +1389,7 @@ def main():
         "count_mismatches": [],
         "capital_flags": [],
         "needs_verification_seats": [],
+        "subordinate_units": [],
     }
 
     total_units = 0
@@ -1438,15 +1457,19 @@ def main():
                 seen_keys.add(ck)
                 w_vols = [121] if ou["name"] in GUIZHOU_VOL121_WEIS else [123]
                 ordered_units.append((ou["name"], w_vols, ou))
-            # Include 遼東都指揮使司 / 萬全都指揮使司 if not already matched
-            elif ou["unit_type"] in ("府", "軍民府", "都指揮使司", "行都指揮使司", "鎮"):
+            # Include 遼東都指揮使司 / 萬全都指揮使司 / 雲南附卷119の羈縻土司 if not already matched
+            elif ou["unit_type"] in ("府", "軍民府", "都指揮使司", "行都指揮使司", "鎮") or (
+                pname == "雲南" and ou["name"] in YUNNAN_APPENDIX_119_UNITS
+            ):
                 seen_keys.add(ck)
                 # Try matching volume via overview/appendix
                 fallback_vols = tp["unit_to_vols"].get(ck, [])
                 ordered_units.append((ou["name"], fallback_vols, ou))
 
         states_out = []
+        subordinate_unit_objs = {}
         for uname, vols, ou in ordered_units:
+            sub_info = SUBORDINATE_TOC_UNITS.get((pname, uname))
             # Resolve coordinate entry
             coord = coords_map.get(f"{pname}|{uname}")
             if coord is None:
@@ -1465,7 +1488,8 @@ def main():
                     "needs_verification": True,
                     "shift_note": "座標データ未登録（推測配置を禁止）",
                 }
-                audit["missing_coords"].append(f"{pname}|{uname}")
+                if sub_info is None:
+                    audit["missing_coords"].append(f"{pname}|{uname}")
             else:
                 coord_obj = {
                     "lng": coord["lng"], "lat": coord["lat"],
@@ -1476,15 +1500,16 @@ def main():
                     "shift_note": coord.get("shift_note"),
                 }
 
-            if coord_obj["confidence"] == "unverified" or coord_obj["lng"] is None:
-                total_unverif_coord += 1
-            if coord_obj["needs_verification"]:
-                total_needs_verif += 1
-                audit["needs_verification_seats"].append({
-                    "province": pname, "unit": uname,
-                    "modern_place": coord_obj["modern_place"],
-                    "shift_note": coord_obj["shift_note"],
-                })
+            if sub_info is None:
+                if coord_obj["confidence"] == "unverified" or coord_obj["lng"] is None:
+                    total_unverif_coord += 1
+                if coord_obj["needs_verification"]:
+                    total_needs_verif += 1
+                    audit["needs_verification_seats"].append({
+                        "province": pname, "unit": uname,
+                        "modern_place": coord_obj["modern_place"],
+                        "shift_note": coord_obj["shift_note"],
+                    })
 
             # Correct Guizhou garrison volume (普安衛, 五開衛 -> Vol 121)
             if pname == "貴州" and uname in GUIZHOU_VOL121_WEIS:
@@ -1515,40 +1540,46 @@ def main():
                 missing_fields.append("coord")
 
             if sizhi_status == "verified":
-                total_sizhi_verified += 1
+                if sub_info is None:
+                    total_sizhi_verified += 1
                 source_status = "verified"
                 missing_sizhi_reason = None
             elif sizhi_status == "partial_no_distance":
-                total_sizhi_partial_no_dist += 1
-                total_sizhi_missing += 1
+                if sub_info is None:
+                    total_sizhi_partial_no_dist += 1
+                    total_sizhi_missing += 1
                 source_status = "partial_no_distance"
                 missing_sizhi_reason = "structural_tusi_no_li" if (ev_info and ev_info["kind"] == "tusi_boundary_no_li") else "parser_review"
                 missing_fields.append("sizhi_distances")
-                audit["missing_sizhi"].append({
-                    "province": pname, "unit": uname, "vols": vols, "appendix_vol": appendix_vol,
-                    "is_legacy_171": is_legacy_171, "source_status": source_status,
-                    "reason": missing_sizhi_reason, "note": ev_info["note"] if ev_info else None,
-                })
+                if sub_info is None:
+                    audit["missing_sizhi"].append({
+                        "province": pname, "unit": uname, "vols": vols, "appendix_vol": appendix_vol,
+                        "is_legacy_171": is_legacy_171, "source_status": source_status,
+                        "reason": missing_sizhi_reason, "note": ev_info["note"] if ev_info else None,
+                    })
             elif sizhi_status == "partial":
-                total_sizhi_partial += 1
+                if sub_info is None:
+                    total_sizhi_partial += 1
                 source_status = "partial"
                 missing_sizhi_reason = "parser_review"
                 missing_fields.append("sizhi_distances")
             else:
-                total_sizhi_missing += 1
+                if sub_info is None:
+                    total_sizhi_missing += 1
                 source_status = "structural_missing" if ev_info else "missing_review"
                 missing_sizhi_reason = "structural_no_sizhi" if ev_info else "parser_review"
                 missing_fields.append("sizhi_clauses")
-                audit["missing_sizhi"].append({
-                    "province": pname, "unit": uname, "vols": vols, "appendix_vol": appendix_vol,
-                    "is_legacy_171": is_legacy_171, "source_status": source_status,
-                    "reason": missing_sizhi_reason, "note": ev_info["note"] if ev_info else None,
-                })
+                if sub_info is None:
+                    audit["missing_sizhi"].append({
+                        "province": pname, "unit": uname, "vols": vols, "appendix_vol": appendix_vol,
+                        "is_legacy_171": is_legacy_171, "source_status": source_status,
+                        "reason": missing_sizhi_reason, "note": ev_info["note"] if ev_info else None,
+                    })
 
             # Collect capital flags
             for ck_cap in ("to_jingshi", "to_nanjing"):
                 fl = cap_dists[ck_cap].get("flag")
-                if fl and fl != "原文未記載":
+                if fl and fl != "原文未記載" and sub_info is None:
                     audit["capital_flags"].append({
                         "province": pname, "unit": uname, "which": ck_cap,
                         "flag": fl, "raw_clause": cap_dists[ck_cap].get("raw_clause"),
@@ -1562,6 +1593,8 @@ def main():
             jimi_tusi = ou["jimi_tusi"] if ou else []
             decl = ou["declared_counts"] if ou else {"raw": None, "zhou": None, "xian": None, "wei": None, "suo": None, "tusi": None}
             unit_type = ou["unit_type"] if ou else infer_unit_type(uname)
+            if sub_info is not None:
+                unit_type = "屬州"  # 封域巻で親府の屬州として列挙される單位
 
             # Verify declared vs extracted counts
             dx = decl.get("xian")
@@ -1582,10 +1615,11 @@ def main():
                 if dz is not None and dz != ez:
                     parts_n.append(f"州: 原文記載{dz} / 抽出{ez}")
                 cv_note = "、".join(parts_n)
-                audit["count_mismatches"].append({
-                    "province": pname, "unit": uname, "note": cv_note, "decl_raw": decl.get("raw"),
-                    "extracted_xian": ex, "extracted_zhou": ez,
-                })
+                if sub_info is None:
+                    audit["count_mismatches"].append({
+                        "province": pname, "unit": uname, "note": cv_note, "decl_raw": decl.get("raw"),
+                        "extracted_xian": ex, "extracted_zhou": ez,
+                    })
 
             count_verification = {
                 "status": cv_status,
@@ -1675,6 +1709,11 @@ def main():
                 "sizhi_polygon_meta": sz_poly_meta,
                 "ja_summary": "".join(ja_parts),
             }
+            if sub_info is not None:
+                # トップレベル集計には含めず、親ユニットの屬州項目へ詳細を引き継ぐ
+                subordinate_unit_objs[uname] = unit_obj
+                continue
+
             states_out.append(unit_obj)
             all_audit_units.append((pname, unit_obj))
 
@@ -1683,6 +1722,51 @@ def main():
             total_sub_zhou += len(sub_zhous)
             total_garrisons += len(garrisons)
             total_tusi += len(jimi_tusi)
+
+        # 目次獨立項目だが他府の屬州である單位（例：雲州）の詳細を、親の屬州項目へ保持
+        for sub_uname, unit_obj in subordinate_unit_objs.items():
+            parent_name, sub_note = SUBORDINATE_TOC_UNITS[(pname, sub_uname)]
+            parent = next((s for s in states_out if s["name"] == parent_name), None)
+            if parent is None:
+                print(f"WARNING: parent unit not found for subordinate {pname}|{sub_uname}: {parent_name}")
+                continue
+            detail_obj = {
+                "vol": unit_obj["vol"],
+                "vols": unit_obj["vols"],
+                "vol_zh": unit_obj["vol_zh"],
+                "wikisource_page": unit_obj["wikisource_page"],
+                "wikisource_url": unit_obj["wikisource_url"],
+                "lng": unit_obj["lng"],
+                "lat": unit_obj["lat"],
+                "coord_meta": unit_obj["coord_meta"],
+                "declared_counts": unit_obj["declared_counts"],
+                "count_verification": unit_obj["count_verification"],
+                "source_status": unit_obj["source_status"],
+                "is_legacy_171": unit_obj["is_legacy_171"],
+                "sizhi_raw": unit_obj["sizhi_raw"],
+                "sizhi_source_vol": unit_obj["sizhi_source_vol"],
+                "sizhi_status": unit_obj["sizhi_status"],
+                "sizhi": unit_obj["sizhi"],
+                "capital_distances": unit_obj["capital_distances"],
+                "sizhi_polygon": unit_obj["sizhi_polygon"],
+                "sizhi_polygon_meta": unit_obj["sizhi_polygon_meta"],
+                "ja_summary": unit_obj["ja_summary"],
+            }
+            z_entry = next((z for z in (parent.get("sub_prefectures") or []) if z["name"] == sub_uname), None)
+            if z_entry is None:
+                z_entry = {
+                    "name": sub_uname, "declared_xian_count": None, "declared_tusi_count": None,
+                    "counties": [], "jimi_tusi": [], "note": sub_note,
+                }
+                parent.setdefault("sub_prefectures", []).append(z_entry)
+                total_sub_zhou += 1
+            z_entry["note"] = sub_note
+            z_entry["detail"] = detail_obj
+            audit["subordinate_units"].append({
+                "province": pname, "unit": sub_uname, "parent": parent_name,
+                "vol": unit_obj["vol"], "sizhi_status": unit_obj["sizhi_status"],
+                "note": sub_note,
+            })
 
         out_provs.append({
             "name": pname,

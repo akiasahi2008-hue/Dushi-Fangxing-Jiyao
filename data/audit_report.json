@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-25T02:20:08.441316+00:00",
+  "generated_at": "2026-12-28T02:24:27.141880+00:00",
   "source_url": "https://zh.wikisource.org/wiki/讀史方輿紀要",
   "toc_revid": 8730435,
   "totals": {
     "provinces": 15,
-    "units": 213,
-    "core_vol_units": 206,
+    "units": 212,
+    "core_vol_units": 205,
     "appendix_vol_units": 7,
-    "sub_prefectures": 217,
+    "sub_prefectures": 216,
     "counties": 1171,
-    "garrisons": 59,
+    "garrisons": 56,
     "jimi_tusi": 127,
-    "sizhi_verified": 201,
+    "sizhi_verified": 200,
     "sizhi_partial_no_distance": 6,
     "sizhi_partial": 0,
     "sizhi_missing": 12,
@@ -649,6 +649,16 @@
       "shift_note": "明代赤水衛は現・敘永縣赤水鎮（舊データ105.05, 27.90は約55km北西の誤配置）。現代の赤水市とも別地点。"
     }
   ],
+  "subordinate_units": [
+    {
+      "province": "雲南",
+      "unit": "雲州",
+      "parent": "順寧府",
+      "vol": 118,
+      "sizhi_status": "verified",
+      "note": "卷113封域では順寧府の屬州（順寧府「屬州一」）として列挙、卷118本文にも「屬順寧府」と明記。トップレベル集計からは除外し、四至等の詳細は卷118の獨立見出しから順寧府の屬州項目へ保持。"
+    }
+  ],
   "missing_directions_breakdown": {
     "total": 12,
     "legacy_5": [
@@ -791,8 +801,8 @@
       "units": []
     },
     "core_vol_vs_sizhi_diff": {
-      "core_vol_count": 206,
-      "sizhi_verified_count": 201,
+      "core_vol_count": 205,
+      "sizhi_verified_count": 200,
       "diff_count": 5,
       "units": [
         {
