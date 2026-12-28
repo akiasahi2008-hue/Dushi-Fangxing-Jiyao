@@ -841,6 +841,11 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
   padding: 1px 5px; border-radius: 4px; white-space: nowrap;
   color: #5b4a12; background: rgba(178,122,18,0.14); border: 1px solid rgba(138,94,12,0.45);
 }
+.sg-major-badge {
+  display: inline-flex; align-items: center; font-size: 9px; font-weight: 700; line-height: 1.5;
+  padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+  color: #234d63; background: rgba(46,95,133,0.12); border: 1px solid rgba(46,95,133,0.45);
+}
 
 /* 該当府州の光環 */
 .fu-point .sg-halo { fill: rgba(214,158,46,0.16); stroke: #c58a1c; stroke-width: 1.7; stroke-dasharray: 2.6 2; pointer-events: none; }

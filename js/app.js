@@ -1732,7 +1732,7 @@
       ['年', yearTxt],
       ['対戦勢力', esc(site.sides || '—')],
       ['結果', esc(site.outcome || '—')],
-      ['位置確度', esc(site.confidence || '—') + (site.local ? ' <span class="sg-local-badge">局地戦・史跡</span>' : '')],
+      ['位置確度', esc(site.confidence || '—') + (site.local ? ' <span class="sg-local-badge">局地戦・史跡</span>' : ' <span class="sg-major-badge">戦役構成地点</span>')],
     ];
     return `<dl class="sg-facts">` + rows.map((r) => `<div class="sg-fact"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('') + `</dl>`;
   }
@@ -1743,7 +1743,7 @@
     return `<div class="sg-source">` +
       `<span class="sg-note-label">原典抜粋（『讀史方輿紀要』${esc(volTxt)}${esc(stateTxt)}）</span>` +
       (src.excerpt ? `<blockquote class="sg-source-quote">${esc(src.excerpt)}</blockquote>` : '') +
-      `<span class="sg-source-note">※ Wikisource 原文（正規化済み）との部分一致をビルド時に検証</span>` +
+      `<span class="sg-source-note">※ 史跡は紀要に記載がある地点のみを収録し、原典抜粋は『讀史方輿紀要』本文（Wikisource 原文と部分一致を検証）。年・対戦勢力・結果・位置には正史等による補完を含みます。</span>` +
     `</div>`;
   }
   function sgBattleLinksHtml(ids) {
@@ -1773,7 +1773,7 @@
   }
   function sgKindLabel(site) {
     const k = SG_KIND[site.kind] || { label: site.kind };
-    return site.local ? `局地戦・${k.label}` : k.label;
+    return site.local ? `局地戦・${k.label}` : `戦役構成地点・${k.label}`;
   }
 
   /* 時代フィルター・選択中戦役から「該当府州」キー集合を作る */
@@ -2303,7 +2303,7 @@
     const u = unitIndex.get(site.state);
     const body = $('sg-site-card-body');
     body.innerHTML =
-      `<div class="sg-site-meta">${eraBadges}${sgSubEraBadgeHtml(site.subEra)}${site.local ? `<span class="sg-local-badge">局地戦・史跡</span>` : ''}<span class="sg-coord-note">概略比定 ${site.lat.toFixed(2)}°N, ${site.lng.toFixed(2)}°E</span></div>` +
+      `<div class="sg-site-meta">${eraBadges}${sgSubEraBadgeHtml(site.subEra)}${site.local ? `<span class="sg-local-badge">局地戦・史跡</span>` : `<span class="sg-major-badge">戦役構成地点</span>`}<span class="sg-coord-note">概略比定 ${site.lat.toFixed(2)}°N, ${site.lng.toFixed(2)}°E</span></div>` +
       sgSiteFactsHtml(site) +
       (site.title ? `<div class="sg-site-title">${esc(site.title)}</div>` : '') +
       (site.summary ? `<p class="sg-site-summary">${esc(site.summary)}</p>` : '') +
@@ -2907,7 +2907,7 @@
               `<span class="sg-tl-year">${esc(sgYearLabel(s.year))}</span>` +
               sgSubEraBadgeHtml(s.subEra) +
               sgEraBadgeHtml(sgEraById(eraId), true) +
-              (s.local ? `<span class="sg-local-badge">局地戦・史跡</span>` : '') +
+              (s.local ? `<span class="sg-local-badge">局地戦・史跡</span>` : `<span class="sg-major-badge">戦役構成地点</span>`) +
             `</div>` +
             (s.title ? `<div class="sg-tl-sub">${esc(s.title)}</div>` : '') +
             (s.summary ? `<p class="sg-tl-summary">${esc(s.summary)}</p>` : '') +
@@ -3727,7 +3727,7 @@
         `<li><strong>原文四至ベクトル（デフォルトON）</strong>：『讀史方輿紀要』の点・方位・里数を忠実に描画（実線＝収録治所へ連結、破線＝方位角投影）。</li>` +
         `<li>${chgisNoteHtml}</li>` +
         (CP && CP.meta ? `<li><strong>属県ポイントレイヤー（デフォルトOFF・拡大${COUNTY_MIN_ZOOM}×以上で表示）</strong>：全<strong>${CP.meta.total.toLocaleString()}</strong>属県（府直轄${CP.meta.direct_fu_count}・州配下${CP.meta.under_zhou_count}）／配置済<strong>${CP.meta.placed_count.toLocaleString()}</strong>・<code>coords_verified</code> <strong>${CP.meta.coords_verified}</strong>・<code>needs_verification</code> <strong>${CP.meta.needs_verification}</strong>（うち未確認非表示 <strong>${CP.meta.unverified_null}</strong>）。出典：${esc(CP.meta.source)}</li>` : '') +
-        (SG ? `<li><strong>形勢・戦史レイヤー（初期表示OFF・左上「⚔ 戦役 ${SG.campaigns.length}件」からもON可）</strong>：形勢論 <strong>${xsTotal}</strong>件（トップレベル府州<strong>${xsTopCount}</strong>＋順寧府の屬州・雲州<strong>${xsSubCount}</strong>。Wikisource原文から自動抽出・OpenCC s2t 正規化、日本語要約 gist は全抽出項目に人手付与）／史跡 <strong>${SG.sites.length}</strong>件（古戦場・関隘・城塞・渡河点。うち局地戦・史跡 <strong>${SG.sites.filter((s) => s.local).length}</strong>件）／戦役 <strong>${SG.campaigns.length}</strong>件（時代<strong>${SG.eras.length}</strong>区分・子区分<strong>${SG.eras.reduce((n, e) => n + (e.subEras || []).length, 0)}</strong>${campaignList ? `：${esc(campaignList)}` : ''}）。「すべて」は全史跡を薄く表示（ルートなし。低倍率では主要のみ、拡大${SG_SITE_ALL_ZOOM}×以上で全件）、時代選択では該当史跡とその時代の戦役ルートを細い破線で背景表示、戦役選択では選択戦役のルートのみ太い実線＋矢印＋番号＋アニメーションで表示し同時代の他戦役を薄い背景にします（他時代は生成しません）。史跡・戦役には年・対戦勢力・結果・出典巻・府州キー・原典抜粋・位置確度・ルート根拠（原文記述／地形推定）を付与し、原典抜粋はビルド時に原文と部分一致を検証しています。背景地図・座標は明代基準の比定であり、時代別レイヤーは戦史・要衝の抽出表示で当時の国境線・勢力範囲ではありません。${esc((SG.meta && SG.meta.note) || '')}</li>` : '') +
+        (SG ? `<li><strong>形勢・戦史レイヤー（初期表示OFF・左上「⚔ 戦役 ${SG.campaigns.length}件」からもON可）</strong>：形勢論 <strong>${xsTotal}</strong>件（トップレベル府州<strong>${xsTopCount}</strong>＋順寧府の屬州・雲州<strong>${xsSubCount}</strong>。Wikisource原文から自動抽出・OpenCC s2t 正規化、日本語要約 gist は全抽出項目に人手付与）／史跡 <strong>${SG.sites.length}</strong>件（古戦場・関隘・城塞・渡河点。うち局地戦・史跡 <strong>${SG.sites.filter((s) => s.local).length}</strong>件）／戦役 <strong>${SG.campaigns.length}</strong>件（時代<strong>${SG.eras.length}</strong>区分・子区分<strong>${SG.eras.reduce((n, e) => n + (e.subEras || []).length, 0)}</strong>${campaignList ? `：${esc(campaignList)}` : ''}）。「すべて」は全史跡を薄く表示（ルートなし。低倍率では主要のみ、拡大${SG_SITE_ALL_ZOOM}×以上で全件）、時代選択では該当史跡とその時代の戦役ルートを細い破線で背景表示、戦役選択では選択戦役のルートのみ太い実線＋矢印＋番号＋アニメーションで表示し同時代の他戦役を薄い背景にします（他時代は生成しません）。史跡914件はすべて『讀史方輿紀要』に地名・記事の記載がある地点で、原典抜粋は紀要本文（ビルド時に原文と部分一致を検証）、年・対戦勢力・結果・位置には正史等による補完を含みます。史跡は戦役構成地点${SG.sites.filter((s) => !s.local).length}件と局地戦・史跡${SG.sites.filter((s) => s.local).length}件に分かれ、後者は進軍ルートを持たない地点です。史跡には複数の時代タグを持つものがあり、時代別件数は延べ数で合計が史跡数（${SG.sites.length}件）を超えます。同一・近接座標でも別の地名・事件・時代は別項目として登録し、名称が完全に同じ重複はありません。史跡・戦役には年・対戦勢力・結果・出典巻・府州キー・原典抜粋・位置確度・ルート根拠（原文記述／地形推定）を付与しています。背景地図・座標は明代基準の比定であり、時代別レイヤーは戦史・要衝の抽出表示で当時の国境線・勢力範囲ではありません。${esc((SG.meta && SG.meta.note) || '')}</li>` : '') +
       `</ul>`;
   }
 
