@@ -1263,3 +1263,34 @@ body.sg-site-card-dragging { user-select: none; -webkit-user-select: none; }
   .sg-layer-block.is-attn { animation: none; outline: 2px solid rgba(181, 69, 47, 0.45); outline-offset: 2px; }
   /* 選択した史跡の点線リング点滅はユーザー操作で明示的に始まるため、ここでは止めない */
 }
+
+/* ============ Issue #3: 校注・座標未登録・noscript ============ */
+.sizhi-mutual-note {
+  margin-top: 3px;
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: #8a5108;
+  background: var(--amber-soft);
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+.coord-unverif-banner {
+  background: rgba(120, 110, 100, 0.14);
+  border: 1px solid rgba(120, 110, 100, 0.32);
+  border-radius: 7px;
+  padding: 6px 9px;
+  margin-bottom: 8px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #4a423a;
+}
+.noscript-banner {
+  padding: 14px 18px;
+  background: #fbf8f1;
+  border-bottom: 2px solid #b5452f;
+  color: #2b2622;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+}
+.noscript-banner a { color: #b5452f; font-weight: 600; }

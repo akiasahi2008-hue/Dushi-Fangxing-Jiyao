@@ -4,8 +4,12 @@
     "source_url": "https://zh.wikisource.org/wiki/讀史方輿紀要",
     "source_toc_revid": 8730435,
     "fetched_at": "2026-12-25T02:01:09.244281+00:00",
-    "built_at": "2026-12-28T04:49:49.962431+00:00",
+    "built_at": "2026-12-29T01:08:56.639464+00:00",
     "li_to_km_approx": 0.576,
+    "capital_ratio_thresholds": {
+      "min": 0.75,
+      "max": 3.2
+    },
     "totals": {
       "provinces": 15,
       "units": 212,
@@ -23,7 +27,8 @@
       "needs_verification_coords": 55,
       "unverified_coords": 7,
       "count_mismatches": 5,
-      "capital_flags": 15
+      "capital_flags": 31,
+      "sizhi_mutual_mismatches": 13
     },
     "missing_directions_breakdown": {
       "total": 12,
@@ -296,6 +301,10 @@
         }
       ],
       "note": "「要考証」は比定が誤りであることを意味せず、座標が概略値であることや遷治・水没・同城・現代市中心との乖離・羈縻土府等の確認を要することを示す。内訳は、現代比定地はあるが要確認の48件と、座標データ未登録（地図非表示）の7件の合計。個別理由は各ユニットの coord_meta.shift_note に記載。"
+    },
+    "field_notes": {
+      "ja_summary": "機械生成の構造メタデータ（UI本文には直接表示せず、画面では原文照合表および形勢論の現代語訳・要約を使用）。",
+      "overview_note": "null の場合は封域巻の項目直下に括弧書き注記が存在しないことを示す。"
     },
     "strict_policy": "推測・穴埋め禁止。Wikisource原文と照合できない項目は null / 未確認 として出力。"
   },
@@ -6501,7 +6510,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：和州條では太平府まで東南60里（差30里）。原文のまま保持。"
             }
           ],
           "capital_distances": {
@@ -7782,7 +7792,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：太平府條では和州まで西北90里（差30里）。原文のまま保持。"
             },
             {
               "direction": "西南",
@@ -8957,7 +8968,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -9280,7 +9293,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -9579,7 +9594,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -9834,7 +9851,9 @@
               "distance_raw": "六百四十",
               "distance_value": 640,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -10072,7 +10091,9 @@
               "distance_raw": "九百",
               "distance_value": 900,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -10406,7 +10427,9 @@
               "distance_raw": "二千三百三十",
               "distance_value": 2330,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -11349,7 +11372,9 @@
               "distance_raw": "五百九十",
               "distance_value": 590,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -11601,7 +11626,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -11848,7 +11875,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -12083,7 +12112,9 @@
               "distance_raw": "六百二十",
               "distance_value": 620,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -12299,7 +12330,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -12510,7 +12543,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -12780,7 +12815,9 @@
               "distance_raw": "六百七十",
               "distance_value": 670,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -13226,7 +13263,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：歸德府條では開封府まで西350里（差35里）。原文のまま保持。"
             },
             {
               "direction": "東北",
@@ -13684,7 +13722,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -13946,7 +13986,9 @@
               "distance_raw": "三百",
               "distance_value": 300,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -14210,7 +14252,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -14467,7 +14511,9 @@
               "distance_raw": "三百六十",
               "distance_value": 360,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -14666,7 +14712,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：開封府條では歸德府まで東315里（差35里）。原文のまま保持。"
             },
             {
               "direction": "西南",
@@ -14738,7 +14785,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -15038,7 +15087,9 @@
               "distance_raw": "四百六十",
               "distance_value": 460,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -15339,7 +15390,9 @@
               "distance_raw": "六百八十",
               "distance_value": 680,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -15579,7 +15632,9 @@
               "distance_raw": "四百九十",
               "distance_value": 490,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -16541,7 +16596,9 @@
               "distance_raw": "三百四十",
               "distance_value": 340,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -16839,7 +16896,9 @@
               "distance_raw": "九百六十",
               "distance_value": 960,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -17164,7 +17223,9 @@
               "distance_raw": "七百四十",
               "distance_value": 740,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -17398,7 +17459,9 @@
               "distance_raw": "五百七十",
               "distance_value": 570,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -17669,7 +17732,9 @@
               "distance_raw": "六百五十",
               "distance_value": 650,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -17997,7 +18062,9 @@
               "distance_raw": "一千六十",
               "distance_value": 1060,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -18257,7 +18324,9 @@
               "distance_raw": "一千二百六十",
               "distance_value": 1260,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -18615,7 +18684,9 @@
               "distance_raw": "一千六百七十",
               "distance_value": 1670,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -18786,7 +18857,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約1395km に対し原文40里（換算約23km、比0.02）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約1395km に対し原文40里（換算約23km、比0.02）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1395.1,
               "ratio_to_straight": 0.02
             },
@@ -18796,7 +18867,9 @@
               "distance_raw": "一千五百五十",
               "distance_value": 1550,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -18977,7 +19050,9 @@
               "distance_raw": "一千一百二十",
               "distance_value": 1120,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -19170,7 +19245,9 @@
               "distance_raw": "一千四百",
               "distance_value": 1400,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -19464,7 +19541,9 @@
               "distance_raw": "二千六百四十五",
               "distance_value": 2645,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -20013,7 +20092,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約1517km に対し原文10450里（換算約6019km、比3.97）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約1517km に対し原文10450里（換算約6019km、比3.97）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1516.5,
               "ratio_to_straight": 3.97
             },
@@ -20297,7 +20376,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約1320km に対し原文10300里（換算約5933km、比4.50）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約1320km に対し原文10300里（換算約5933km、比4.50）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1319.7,
               "ratio_to_straight": 4.5
             },
@@ -20318,7 +20397,9 @@
               "distance_raw": "七百",
               "distance_value": 700,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -20560,7 +20641,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約1375km に対し原文8825里（換算約5083km、比3.70）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約1375km に対し原文8825里（換算約5083km、比3.70）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1375.2,
               "ratio_to_straight": 3.7
             },
@@ -20581,7 +20662,9 @@
               "distance_raw": "六百",
               "distance_value": 600,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -20823,8 +20906,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約1169km に対し原文6980里（換算約4020km、比3.44）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1169.1,
               "ratio_to_straight": 3.44
             },
@@ -20845,7 +20928,9 @@
               "distance_raw": "一千九百",
               "distance_value": 1900,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -21139,8 +21224,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約1456km に対し原文8700里（換算約5011km、比3.44）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1456.5,
               "ratio_to_straight": 3.44
             },
@@ -21161,7 +21246,9 @@
               "distance_raw": "九百五十",
               "distance_value": 950,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -21355,8 +21442,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約1613km に対し原文9700里（換算約5587km、比3.46）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1612.5,
               "ratio_to_straight": 3.46
             },
@@ -21379,7 +21466,9 @@
               "distance_raw": "千七百",
               "distance_value": 1700,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -21609,8 +21698,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約1640km に対し原文9250里（換算約5328km、比3.25）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1640.0,
               "ratio_to_straight": 3.25
             },
@@ -21631,7 +21720,9 @@
               "distance_raw": "一千二百",
               "distance_value": 1200,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -21873,7 +21964,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約1414km に対し原文10265里（換算約5913km、比4.18）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約1414km に対し原文10265里（換算約5913km、比4.18）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1414.0,
               "ratio_to_straight": 4.18
             },
@@ -21894,7 +21985,9 @@
               "distance_raw": "三百六十五",
               "distance_value": 365,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -22086,7 +22179,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約1582km に対し原文10410里（換算約5996km、比3.79）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約1582km に対し原文10410里（換算約5996km、比3.79）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1581.6,
               "ratio_to_straight": 3.79
             },
@@ -22107,7 +22200,9 @@
               "distance_raw": "百八十",
               "distance_value": 180,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -22278,7 +22373,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約1577km に対し原文10570里（換算約6088km、比3.86）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約1577km に対し原文10570里（換算約6088km、比3.86）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1577.2,
               "ratio_to_straight": 3.86
             },
@@ -22299,7 +22394,9 @@
               "distance_raw": "三百十",
               "distance_value": 310,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -22493,8 +22590,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約1627km に対し原文9845里（換算約5671km、比3.49）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1626.5,
               "ratio_to_straight": 3.49
             },
@@ -22515,7 +22612,9 @@
               "distance_raw": "三百六十",
               "distance_value": 360,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -22703,8 +22802,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約1582km に対し原文9200里（換算約5299km、比3.35）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1581.6,
               "ratio_to_straight": 3.35
             },
@@ -22725,7 +22824,9 @@
               "distance_raw": "一千五百五十",
               "distance_value": 1550,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -22919,7 +23020,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約1642km に対し原文11200里（換算約6451km、比3.93）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約1642km に対し原文11200里（換算約6451km、比3.93）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1642.3,
               "ratio_to_straight": 3.93
             },
@@ -22940,7 +23041,9 @@
               "distance_raw": "四百五十",
               "distance_value": 450,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -23146,7 +23249,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約1350km に対し原文12240里（換算約7050km、比5.22）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約1350km に対し原文12240里（換算約7050km、比5.22）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1350.5,
               "ratio_to_straight": 5.22
             },
@@ -23167,7 +23270,9 @@
               "distance_raw": "四百八十",
               "distance_value": 480,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -23379,7 +23484,9 @@
               "distance_raw": "千一百",
               "distance_value": 1100,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -23567,7 +23674,9 @@
               "distance_raw": "一千五百八十",
               "distance_value": 1580,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -23671,7 +23780,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：烏撒軍民府條では烏蒙軍民府まで西190里（差165里）。原文のまま保持。"
             },
             {
               "direction": "西",
@@ -23741,7 +23851,9 @@
               "distance_raw": "千三百",
               "distance_value": 1300,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -23862,7 +23974,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：烏蒙軍民府條では烏撒軍民府まで東25里（差165里）。原文のまま保持。"
             },
             {
               "direction": "南",
@@ -23920,7 +24033,9 @@
               "distance_raw": "千八百五十",
               "distance_value": 1850,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -24161,7 +24276,9 @@
               "distance_raw": "千四百",
               "distance_value": 1400,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -24416,7 +24533,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約1861km に対し原文11500里（換算約6624km、比3.56）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約1861km に対し原文11500里（換算約6624km、比3.56）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1861.1,
               "ratio_to_straight": 3.56
             },
@@ -24437,7 +24554,9 @@
               "distance_raw": "一千四百八十",
               "distance_value": 1480,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -25060,7 +25179,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -25338,7 +25459,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -25574,8 +25697,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約1030km に対し原文6175里（換算約3557km、比3.45）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1029.8,
               "ratio_to_straight": 3.45
             },
@@ -25598,7 +25721,9 @@
               "distance_raw": "五百七十",
               "distance_value": 570,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -25838,8 +25963,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約991km に対し原文5610里（換算約3231km、比3.26）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 991.3,
               "ratio_to_straight": 3.26
             },
@@ -25862,7 +25987,9 @@
               "distance_raw": "三百二十",
               "distance_value": 320,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -26150,7 +26277,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -26473,7 +26602,9 @@
               "distance_raw": "千二百一十",
               "distance_value": 1210,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -26728,7 +26859,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約957km に対し原文6760里（換算約3894km、比4.07）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約957km に対し原文6760里（換算約3894km、比4.07）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 956.8,
               "ratio_to_straight": 4.07
             },
@@ -26740,8 +26871,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約625km に対し原文3700里（換算約2131km、比3.41）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 624.9,
               "ratio_to_straight": 3.41
             },
@@ -26751,7 +26882,9 @@
               "distance_raw": "六百八十",
               "distance_value": 680,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -26979,7 +27112,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約931km に対し原文7250里（換算約4176km、比4.49）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約931km に対し原文7250里（換算約4176km、比4.49）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 930.5,
               "ratio_to_straight": 4.49
             },
@@ -26991,18 +27124,20 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約753km に対し原文4190里（換算約2413km、比3.21）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 753.0,
               "ratio_to_straight": 3.21
             },
             "to_buzhengsi": {
-              "raw_clause": null,
-              "target_raw": null,
-              "distance_raw": null,
-              "distance_value": null,
-              "unit": null,
-              "status": "未確認"
+              "raw_clause": "自府治至市政司一千二百里",
+              "target_raw": "市政司",
+              "distance_raw": "一千二百",
+              "distance_value": 1200,
+              "unit": "里",
+              "status": "verified",
+              "flag": "校注（底本誤記疑い）",
+              "flag_note": "原文表記「市政司」をそのまま保持しつつ、布政司の誤記として解釈して収録しています。"
             }
           },
           "sizhi_polygon": [
@@ -27300,7 +27435,9 @@
               "distance_raw": "八百八十",
               "distance_value": 880,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -27521,7 +27658,9 @@
               "distance_raw": "一千五十",
               "distance_value": 1050,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -27794,7 +27933,9 @@
               "distance_raw": "千三百",
               "distance_value": 1300,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -28047,7 +28188,9 @@
               "distance_raw": "一千八百二十",
               "distance_value": 1820,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -28281,7 +28424,9 @@
               "distance_raw": "一千五百五十",
               "distance_value": 1550,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -28516,7 +28661,9 @@
               "distance_raw": "一千七百",
               "distance_value": 1700,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -28738,7 +28885,9 @@
               "distance_raw": "一千八百八十",
               "distance_value": 1880,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -28964,7 +29113,9 @@
               "distance_raw": "一千八百五十",
               "distance_value": 1850,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -29554,7 +29705,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -29758,7 +29911,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -29992,7 +30147,9 @@
               "distance_raw": "三百",
               "distance_value": 300,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -30248,7 +30405,9 @@
               "distance_raw": "二百四十",
               "distance_value": 240,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -30504,7 +30663,9 @@
               "distance_raw": "六百三十",
               "distance_value": 630,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -30724,7 +30885,9 @@
               "distance_raw": "四百",
               "distance_value": 400,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -30952,7 +31115,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -31215,7 +31380,9 @@
               "distance_raw": "五百九十",
               "distance_value": 590,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -31441,7 +31608,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -31650,7 +31819,9 @@
               "distance_raw": "三百九十",
               "distance_value": 390,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -31914,7 +32085,9 @@
               "distance_raw": "千一百八十",
               "distance_value": 1180,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -32135,7 +32308,9 @@
               "distance_raw": "千五百二十",
               "distance_value": 1520,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -32662,7 +32837,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：衢州府條では嚴州府まで北360里（差100里）。原文のまま保持。"
             }
           ],
           "capital_distances": {
@@ -32696,7 +32872,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -32918,7 +33096,9 @@
               "distance_raw": "百九十五",
               "distance_value": 195,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -33169,7 +33349,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -33419,7 +33601,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -33634,7 +33818,9 @@
               "distance_raw": "三百六十",
               "distance_value": 360,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -33862,7 +34048,9 @@
               "distance_raw": "四百四十",
               "distance_value": 440,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -34107,7 +34295,9 @@
               "distance_raw": "四百五十",
               "distance_value": 450,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -34300,7 +34490,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：嚴州府條では衢州府まで西南260里（差100里）。原文のまま保持。"
             }
           ],
           "capital_distances": {
@@ -34334,7 +34525,9 @@
               "distance_raw": "五百六十",
               "distance_value": 560,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -34591,7 +34784,9 @@
               "distance_raw": "七百三十",
               "distance_value": 730,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -34806,7 +35001,9 @@
               "distance_raw": "八百九十",
               "distance_value": 890,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -35099,7 +35296,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：延平府條では福州府まで東450里（差45里）。原文のまま保持。"
             },
             {
               "direction": "北",
@@ -35342,7 +35540,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -35534,7 +35734,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -35786,7 +35988,9 @@
               "distance_raw": "五百二十五",
               "distance_value": 525,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -35948,7 +36152,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：福州府條では延平府まで西405里（差45里）。原文のまま保持。"
             },
             {
               "direction": "東南",
@@ -35972,7 +36177,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：漳州府條では延平府まで北550里（差40里）。原文のまま保持。"
             },
             {
               "direction": "西",
@@ -36044,7 +36250,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -36318,7 +36526,9 @@
               "distance_raw": "九百七十五",
               "distance_value": 975,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -36549,7 +36759,9 @@
               "distance_raw": "六百七十",
               "distance_value": 670,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -36800,7 +37012,9 @@
               "distance_raw": "四百五十",
               "distance_value": 450,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -37028,7 +37242,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：延平府條では漳州府まで西南510里（差40里）。原文のまま保持。"
             }
           ],
           "capital_distances": {
@@ -37062,7 +37277,9 @@
               "distance_raw": "七百",
               "distance_value": 700,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -37713,7 +37930,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -37907,7 +38126,9 @@
               "distance_raw": "五百三十",
               "distance_value": 530,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -38135,7 +38356,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -38346,7 +38569,9 @@
               "distance_raw": "一千九十",
               "distance_value": 1090,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -38603,7 +38828,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -38866,7 +39093,9 @@
               "distance_raw": "千一百九十",
               "distance_value": 1190,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -39095,7 +39324,9 @@
               "distance_raw": "一千",
               "distance_value": 1000,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -39307,7 +39538,9 @@
               "distance_raw": "一千四百五十",
               "distance_value": 1450,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -39536,7 +39769,9 @@
               "distance_raw": "一千二百六十",
               "distance_value": 1260,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -39817,7 +40052,9 @@
               "distance_raw": "一千七百五十",
               "distance_value": 1750,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -40445,7 +40682,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -40698,7 +40937,9 @@
               "distance_raw": "五百八十",
               "distance_value": 580,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -40896,7 +41137,9 @@
               "distance_raw": "九百八十",
               "distance_value": 980,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -41158,7 +41401,9 @@
               "distance_raw": "四百",
               "distance_value": 400,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -41420,7 +41665,9 @@
               "distance_raw": "五百七十",
               "distance_value": 570,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -41689,7 +41936,9 @@
               "distance_raw": "二千二百",
               "distance_value": 2200,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -42028,7 +42277,9 @@
               "distance_raw": "二千五十",
               "distance_value": 2050,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -42187,8 +42438,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約2012km に対し原文11300里（換算約6509km、比3.24）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 2011.9,
               "ratio_to_straight": 3.24
             },
@@ -42209,7 +42460,9 @@
               "distance_raw": "千二百",
               "distance_value": 1200,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -42366,8 +42619,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約2056km に対し原文11494里（換算約6621km、比3.22）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 2056.0,
               "ratio_to_straight": 3.22
             },
@@ -42388,7 +42641,9 @@
               "distance_raw": "二千二百",
               "distance_value": 2200,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -42576,7 +42831,9 @@
               "distance_raw": "二千二百",
               "distance_value": 2200,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -42740,8 +42997,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約2013km に対し原文11330里（換算約6526km、比3.24）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 2012.7,
               "ratio_to_straight": 3.24
             },
@@ -42762,7 +43019,9 @@
               "distance_raw": "一千三百",
               "distance_value": 1300,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -43149,7 +43408,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：武定軍民府條では雲南府まで東南150里（差50里）。原文のまま保持。"
             },
             {
               "direction": "東北",
@@ -43430,7 +43690,9 @@
               "distance_raw": "二百九十",
               "distance_value": 290,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -43609,7 +43871,9 @@
               "distance_raw": "二百六十",
               "distance_value": 260,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -43922,7 +44186,9 @@
               "distance_raw": "四百二十",
               "distance_value": 420,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -44135,7 +44401,9 @@
               "distance_raw": "百八十",
               "distance_value": 180,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -44542,7 +44810,9 @@
               "distance_raw": "七百九十",
               "distance_value": 790,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -44725,7 +44995,9 @@
               "distance_raw": "七百九十",
               "distance_value": 790,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -44964,7 +45236,9 @@
               "distance_raw": "六百",
               "distance_value": 600,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -45178,7 +45452,9 @@
               "distance_raw": "七百",
               "distance_value": 700,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -45330,7 +45606,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：雲南府條では武定軍民府まで西北200里（差50里）。原文のまま保持。"
             },
             {
               "direction": "西南",
@@ -45400,7 +45677,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -45584,7 +45863,9 @@
               "distance_raw": "一千一百八十",
               "distance_value": 1180,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -45769,7 +46050,9 @@
               "distance_raw": "一千二百",
               "distance_value": 1200,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -46024,7 +46307,9 @@
               "distance_raw": "八百九十",
               "distance_value": 890,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -46179,7 +46464,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：麗江軍民府條では鶴慶軍民府まで南70里（差100里）。原文のまま保持。"
             },
             {
               "direction": "北",
@@ -46225,7 +46511,9 @@
               "distance_raw": "一千一百六十",
               "distance_value": 1160,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -46391,7 +46679,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：鶴慶軍民府條では麗江軍民府まで西北170里（差100里）。原文のまま保持。"
             },
             {
               "direction": "北",
@@ -46415,8 +46704,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約2080km に対し原文11760里（換算約6774km、比3.26）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 2080.0,
               "ratio_to_straight": 3.26
             },
@@ -46437,7 +46726,9 @@
               "distance_raw": "一千二百四十",
               "distance_value": 1240,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -46616,7 +46907,7 @@
               "is_approx": false,
               "status": "verified",
               "flag": "要照合（距離比異常）",
-              "flag_note": "直線距離約1978km に対し原文12100里（換算約6970km、比3.52）。底本誤記・迂回経路・比定地差異を要確認。",
+              "flag_note": "校注：直線距離約1978km に対し原文12100里（換算約6970km、比3.52）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 1977.5,
               "ratio_to_straight": 3.52
             },
@@ -46637,7 +46928,9 @@
               "distance_raw": "一千四百五十",
               "distance_value": 1450,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -46806,8 +47099,8 @@
               "unit": "里",
               "is_approx": false,
               "status": "verified",
-              "flag": null,
-              "flag_note": null,
+              "flag": "要照合（距離比異常）",
+              "flag_note": "校注：直線距離約2062km に対し原文11750里（換算約6768km、比3.28）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。",
               "straight_km_approx": 2061.9,
               "ratio_to_straight": 3.28
             },
@@ -46828,7 +47121,9 @@
               "distance_raw": "千二十五",
               "distance_value": 1025,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -47159,7 +47454,9 @@
               "distance_raw": "一千二百",
               "distance_value": 1200,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -47304,7 +47601,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：順寧府條では蒙化府まで東180里（差30里）。原文のまま保持。"
             },
             {
               "direction": "北",
@@ -47350,7 +47648,9 @@
               "distance_raw": "八百六十",
               "distance_value": 860,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -47616,7 +47916,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：蒙化府條では順寧府まで西150里（差30里）。原文のまま保持。"
             },
             {
               "direction": "西",
@@ -47865,7 +48166,9 @@
               "distance_raw": "二十二",
               "distance_value": 22,
               "unit": "程",
-              "status": "verified_cheng"
+              "status": "verified_cheng",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": null,
@@ -48002,7 +48305,9 @@
               "distance_raw": "二十三",
               "distance_value": 23,
               "unit": "程",
-              "status": "verified_cheng"
+              "status": "verified_cheng",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": null,
@@ -48151,7 +48456,9 @@
               "distance_raw": "六十六",
               "distance_value": 66,
               "unit": "程",
-              "status": "verified_cheng"
+              "status": "verified_cheng",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": null,
@@ -48300,7 +48607,9 @@
               "distance_raw": "一十八",
               "distance_value": 18,
               "unit": "程",
-              "status": "verified_cheng"
+              "status": "verified_cheng",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": null,
@@ -48574,7 +48883,9 @@
               "distance_raw": "三十八",
               "distance_value": 38,
               "unit": "程",
-              "status": "verified_cheng"
+              "status": "verified_cheng",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": null,
@@ -48742,7 +49053,9 @@
               "distance_raw": "三十三",
               "distance_value": 33,
               "unit": "程",
-              "status": "verified_cheng"
+              "status": "verified_cheng",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": null,
@@ -49335,7 +49648,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：安莊衛條では安順軍民府まで東南100里（差10里）。原文のまま保持。"
             }
           ],
           "capital_distances": {
@@ -49369,7 +49683,9 @@
               "distance_raw": "百五十",
               "distance_value": 150,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -49585,7 +49901,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：平越軍民府條では都勻府まで東南135里（差35里）。原文のまま保持。"
             }
           ],
           "capital_distances": {
@@ -49619,7 +49936,9 @@
               "distance_raw": "二百六十",
               "distance_value": 260,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -49794,7 +50113,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：都勻府條では平越軍民府まで北100里（差35里）。原文のまま保持。"
             },
             {
               "direction": "南",
@@ -49852,7 +50172,9 @@
               "distance_raw": "百八十",
               "distance_value": 180,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -50116,7 +50438,9 @@
               "distance_raw": "六百三十",
               "distance_value": 630,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -50294,7 +50618,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：石阡府條では思南府まで北120里（差20里）。原文のまま保持。"
             },
             {
               "direction": "北",
@@ -50352,7 +50677,9 @@
               "distance_raw": "八百六十",
               "distance_value": 860,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -50523,7 +50850,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：鎮遠府條では思州府まで東220里（差120里）。原文のまま保持。"
             },
             {
               "direction": "北",
@@ -50581,7 +50909,9 @@
               "distance_raw": "七百五十",
               "distance_value": 750,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -50724,7 +51054,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：思州府條では鎮遠府まで西100里（差120里）。原文のまま保持。"
             },
             {
               "direction": "東南",
@@ -50818,7 +51149,9 @@
               "distance_raw": "四百三十",
               "distance_value": 430,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -51076,7 +51409,9 @@
               "distance_raw": "九百",
               "distance_value": 900,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -51271,7 +51606,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：思南府條では石阡府まで南140里（差20里）。原文のまま保持。"
             }
           ],
           "capital_distances": {
@@ -51305,7 +51641,9 @@
               "distance_raw": "六百二十",
               "distance_value": 620,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -51754,7 +52092,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -51964,7 +52304,9 @@
               "distance_raw": "一百二十",
               "distance_value": 120,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -52143,7 +52485,9 @@
               "distance_raw": "見上",
               "distance_value": null,
               "unit": null,
-              "status": "他項参照"
+              "status": "他項参照",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -52322,7 +52666,9 @@
               "distance_raw": "百二十",
               "distance_value": 120,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -52501,7 +52847,9 @@
               "distance_raw": "一百八十",
               "distance_value": 180,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -52628,7 +52976,8 @@
               "unit": "里",
               "is_approx": false,
               "qualifier": null,
-              "parse_status": "verified"
+              "parse_status": "verified",
+              "mutual_note": "相互里程差（校注）：安順軍民府條では安莊衛まで北90里（差10里）。原文のまま保持。"
             },
             {
               "direction": "西",
@@ -52686,7 +53035,9 @@
               "distance_raw": "二百四十",
               "distance_value": 240,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -52877,7 +53228,9 @@
               "distance_raw": "三百四十",
               "distance_value": 340,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -53067,7 +53420,9 @@
               "distance_raw": "四百二十",
               "distance_value": 420,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [
@@ -53279,7 +53634,9 @@
               "distance_raw": "五百九十",
               "distance_value": 590,
               "unit": "里",
-              "status": "verified"
+              "status": "verified",
+              "flag": null,
+              "flag_note": null
             }
           },
           "sizhi_polygon": [

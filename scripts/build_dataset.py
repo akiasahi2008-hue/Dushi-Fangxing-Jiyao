@@ -1375,11 +1375,14 @@ DIR_RE = re.compile(
 CAP_RE = re.compile(
     r"^(?:又|自府治|自州治|自司治|自鎮治|自衛治|自都司|自鎮)?(?:東北|西北|東南|西南|東|南|西|北)?"
     r"至\s*"
-    r"(京師|南京|江南江寧府|應天府|江寧府|山東布政司|山西布政司|河南布政司|陝西布政司|四川布政司|湖廣布政司|江西布政司|浙江布政司|福建布政司|廣東布政司|廣西布政司|雲南布政司|貴州布政司|布政司)"
+    r"(京師|南京|江南江寧府|應天府|江寧府|山東布政司|山西布政司|河南布政司|陝西布政司|四川布政司|湖廣布政司|江西布政司|浙江布政司|福建布政司|廣東布政司|廣西布政司|雲南布政司|貴州布政司|布政司|市政司)"
     r"\s*(.+)$"
 )
 # Also handle bare "京師一千七百里" after "自都司至山東布政司二千三百三十里，"
-CAP_BARE_RE = re.compile(r"^(京師|南京|江南江寧府|應天府|江寧府|布政司)\s*(.+)$")
+CAP_BARE_RE = re.compile(r"^(京師|南京|江南江寧府|應天府|江寧府|布政司|市政司)\s*(.+)$")
+# Unified straight-line distance ratio anomaly thresholds for BOTH 京師 and 南京
+CAP_RATIO_MIN = 0.75
+CAP_RATIO_MAX = 3.2
 
 
 def parse_distance_tail(tail: str):
@@ -1509,15 +1512,21 @@ def parse_sizhi_and_capitals(sizhi_raw: str, unit_name: str, coord: dict):
             elif target_raw in ("南京", "應天府", "江寧府", "江南江寧府") and not is_nanjing_self:
                 # Special: for 應天府, "至南京" wouldn't appear; for others record it
                 cap["to_nanjing"] = rec
-            elif "布政司" in target_raw:
-                cap["to_buzhengsi"] = {
+            elif "布政司" in target_raw or "市政司" in target_raw:
+                bz_rec = {
                     "raw_clause": cl_clean,
                     "target_raw": target_raw,
                     "distance_raw": dist_raw,
                     "distance_value": dist_val,
                     "unit": unit,
                     "status": status,
+                    "flag": None,
+                    "flag_note": None,
                 }
+                if "市政司" in target_raw and "布政司" not in target_raw:
+                    bz_rec["flag"] = "校注（底本誤記疑い）"
+                    bz_rec["flag_note"] = "原文表記「市政司」をそのまま保持しつつ、布政司の誤記として解釈して収録しています。"
+                cap["to_buzhengsi"] = bz_rec
             continue
 
         # 2) Check directional sizhi clause (2-char corners matched before 1-char cardinals!)
@@ -1565,11 +1574,11 @@ def parse_sizhi_and_capitals(sizhi_raw: str, unit_name: str, coord: dict):
                     ratio = recorded_km / straight_km
                     rec["straight_km_approx"] = round(straight_km, 1)
                     rec["ratio_to_straight"] = round(ratio, 2)
-                    if ratio < 0.75 or ratio > 3.5:
+                    if ratio < CAP_RATIO_MIN or ratio > CAP_RATIO_MAX:
                         rec["flag"] = "要照合（距離比異常）"
                         rec["flag_note"] = (
-                            f"直線距離約{straight_km:.0f}km に対し原文{rec['distance_value']}里"
-                            f"（換算約{recorded_km:.0f}km、比{ratio:.2f}）。底本誤記・迂回経路・比定地差異を要確認。"
+                            f"校注：直線距離約{straight_km:.0f}km に対し原文{rec['distance_value']}里"
+                            f"（換算約{recorded_km:.0f}km、比{ratio:.2f}）。原文表記のまま保持（底本誤記・迂回経路・比定地差異を要確認）。"
                         )
 
     # Strict non-promotion rule:
@@ -1837,8 +1846,8 @@ def main():
                         "reason": missing_sizhi_reason, "note": ev_info["note"] if ev_info else None,
                     })
 
-            # Collect capital flags
-            for ck_cap in ("to_jingshi", "to_nanjing"):
+            # Collect capital flags (including 布政司 typo/annotation flags)
+            for ck_cap in ("to_jingshi", "to_nanjing", "to_buzhengsi"):
                 fl = cap_dists[ck_cap].get("flag")
                 if fl and fl != "原文未記載" and sub_info is None:
                     audit["capital_flags"].append({
@@ -2085,6 +2094,73 @@ def main():
             "states": states_out,
         })
 
+    # D6: Detect mutual sizhi distance discrepancies and attach 校注 (NEVER alter original numbers!)
+    by_name_units = {}
+    for p in out_provs:
+        for u in p["states"]:
+            by_name_units.setdefault(u["name"], []).append((p["name"], u))
+
+    def _resolve_mutual_target(dest: str, from_prov: str, from_u: dict):
+        if not dest:
+            return None
+        clean = re.sub(r"^.*?(?:省|布政司)", "", dest).replace("界", "").strip()
+        for cand in (dest.strip(), clean):
+            cands = by_name_units.get(cand) or by_name_units.get(re.sub(r"府$", "軍民府", cand))
+            if not cands:
+                continue
+            valid = [(pn, u) for pn, u in cands if not (pn == from_prov and u["name"] == from_u["name"])]
+            if not valid:
+                continue
+            same = [x for x in valid if x[0] == from_prov]
+            pool = same if same else valid
+            if from_u.get("lng") is not None and all(x[1].get("lng") is not None for x in pool):
+                pool = sorted(pool, key=lambda x: haversine_km(from_u["lng"], from_u["lat"], x[1]["lng"], x[1]["lat"]))
+            return pool[0]
+        return None
+
+    mutual_edges = {}
+    for p in out_provs:
+        pname = p["name"]
+        for u in p["states"]:
+            for sz in u.get("sizhi") or []:
+                dv = sz.get("distance_value")
+                if not dv or sz.get("unit") != "里":
+                    continue
+                tgt = _resolve_mutual_target(sz.get("destination"), pname, u)
+                if not tgt:
+                    continue
+                key_a = (pname, u["name"])
+                key_b = (tgt[0], tgt[1]["name"])
+                mutual_edges.setdefault((key_a, key_b), []).append((u, sz))
+
+    sizhi_mutual_mismatches = []
+    seen_mutual = set()
+    for (ka, kb), list_ab in sorted(mutual_edges.items()):
+        if (kb, ka) not in mutual_edges or (kb, ka) in seen_mutual:
+            continue
+        seen_mutual.add((ka, kb))
+        ua, sza = list_ab[0]
+        ub, szb = mutual_edges[(kb, ka)][0]
+        d1 = sza["distance_value"]
+        d2 = szb["distance_value"]
+        if d1 == d2:
+            continue
+        diff = abs(d1 - d2)
+        pct = diff / max(d1, d2)
+        if diff >= 30 or pct >= 0.10:
+            sza["mutual_note"] = (
+                f"相互里程差（校注）：{kb[1]}條では{ka[1]}まで{szb['direction']}{d2}里（差{diff}里）。原文のまま保持。"
+            )
+            szb["mutual_note"] = (
+                f"相互里程差（校注）：{ka[1]}條では{kb[1]}まで{sza['direction']}{d1}里（差{diff}里）。原文のまま保持。"
+            )
+            sizhi_mutual_mismatches.append({
+                "a": f"{ka[0]}/{ka[1]}", "a_dir": sza["direction"], "a_li": d1, "a_raw": sza["raw_clause"],
+                "b": f"{kb[0]}/{kb[1]}", "b_dir": szb["direction"], "b_li": d2, "b_raw": szb["raw_clause"],
+                "diff_li": diff, "diff_pct": round(pct * 100, 1),
+            })
+    audit["sizhi_mutual_mismatches"] = sizhi_mutual_mismatches
+
     # Compute structured missing_directions_breakdown (synced to BOTH audit_report.json and readshi_data.js)
     missing_units = [(pn, u) for pn, u in all_audit_units if u["sizhi_status"] != "verified"]
     legacy_5 = [
@@ -2192,6 +2268,7 @@ def main():
         "unverified_coords": total_unverif_coord,
         "count_mismatches": len(audit["count_mismatches"]),
         "capital_flags": len(audit["capital_flags"]),
+        "sizhi_mutual_mismatches": len(audit["sizhi_mutual_mismatches"]),
     }
 
     dataset = {
@@ -2202,9 +2279,14 @@ def main():
             "fetched_at": raw_data["fetched_at"],
             "built_at": audit["generated_at"],
             "li_to_km_approx": LI_TO_KM,
+            "capital_ratio_thresholds": {"min": CAP_RATIO_MIN, "max": CAP_RATIO_MAX},
             "totals": audit["totals"],
             "missing_directions_breakdown": missing_directions_breakdown,
             "needs_verification_breakdown": needs_verification_breakdown,
+            "field_notes": {
+                "ja_summary": "機械生成の構造メタデータ（UI本文には直接表示せず、画面では原文照合表および形勢論の現代語訳・要約を使用）。",
+                "overview_note": "null の場合は封域巻の項目直下に括弧書き注記が存在しないことを示す。",
+            },
             "strict_policy": "推測・穴埋め禁止。Wikisource原文と照合できない項目は null / 未確認 として出力。",
         },
         "provinces": out_provs,

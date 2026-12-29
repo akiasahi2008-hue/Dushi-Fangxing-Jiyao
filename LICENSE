@@ -1,0 +1,86 @@
+MIT License
+
+Copyright (c) 2026 akiasahi2008-hue
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Data & Third-Party Source Attributions
+
+The MIT License above applies to the source code (`index.html`, `guide.html`,
+`css/`, `js/app.js`, `scripts/`) and original Japanese editorial text/curation
+produced for this repository. Third-party and historical datasets remain
+under their respective terms as listed below:
+
+1. 『讀史方輿紀要』原文・構造化収録データ
+   - Files: `data/wikisource_raw.json`, `data/readshi_dataset.json`,
+     `js/readshi_data.js`, `js/strategy_data.js`（原文抽出部 `xingshi` および抜粋）
+   - Source: Wikisource『讀史方輿紀要』
+     https://zh.wikisource.org/wiki/讀史方輿紀要
+   - License: 原典本文はパブリックドメイン（Public Domain）。
+     Wikisource 上の編集・マークアップ・ページ構成は CC BY-SA 4.0。
+
+2. 明代両京十三省 概略境界（オープンライセンス派生データ）
+   - Files: `data/China_Ming-Dynastie_zh-Hant.svg`, `js/chgis_ming_layer.js`
+   - Source: Wikimedia Commons `File:China_Ming-Dynastie_zh-Hant.svg`
+     Author: Furfur
+     https://commons.wikimedia.org/wiki/File:China_Ming-Dynastie_zh-Hant.svg
+   - Upstream basis: `Ming Dynasty Administrative division.jpg` by Jason22 (CC BY 2.5)
+     https://commons.wikimedia.org/wiki/File:Ming_Dynasty_Administrative_division.jpg
+   - Modifications: 両京十三省（15省）の面抽出、30制御点の薄板スプラインによる
+     緯経度へのジオリファレンス、および 0.025° 簡略化（交州・奴兒干都司等は除外）。
+   - License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+     ※ 本派生データ（`js/chgis_ming_layer.js`）も CC BY-SA 4.0 で提供されます。
+
+3. CHGIS v6 ローカル上書き機能（未同梱）
+   - Script: `scripts/import_chgis.py`
+   - Source: China Historical Geographic Information System (CHGIS) v6,
+     Harvard Yenching Institute / Fudan University
+   - License: 学術研究目的限定・再配布不可ライセンスのため、CHGIS v6 の実データは
+     本リポジトリおよび公開サイトに同梱していません。利用者が各自で取得した
+     データをブラウザ内で一時的に重ね表示する機能のみ提供します。
+
+4. 屬県ポイント座標
+   - Files: `data/wikidata_counties_raw.json`, `js/county_points_data.js`
+   - Sources & Licenses:
+     - Wikidata SPARQL (https://www.wikidata.org/) — CC0 1.0 (Public Domain Dedication)
+     - Chinese Wikipedia (https://zh.wikipedia.org/) 座標データ — CC BY-SA 4.0
+   - Note: 全1,171属県のうち配置済1,018件（照合済738・要考証280・未配置153非表示）。
+     座標は現代比定地（概略）です。
+
+5. 明代水系・山川ラベル・現代省界
+   - File: `js/china_geo_data.js`
+   - Sources & Licenses:
+     - 水系基盤: Natural Earth (https://www.naturalearthdata.com/) — Public Domain
+       （基準年1600年：明代黃河下流＝淮河合流等の歴史流路補正を適用）
+     - 山川ラベル: 『讀史方輿紀要』準拠・繁體字統一（Public Domain）
+     - 現代省界: 参考用の現代省級行政区画輪郭
+
+6. 地形陰影（共通背景画像）
+   - File: `assets/terrain_relief.webp` (2320 × 1560)
+   - Description: 現代標高データ由来の陰影図を 59.92°E–148.08°E /
+     10.438863°N–57.036346°N のメルカトル範囲に再投影した概略背景画像。
+
+7. 編集部キュレーション解説・史跡・戦役
+   - File: `js/strategy_data.js`（`gist`, `yaku`, `sites`, `campaigns`, `eras`）,
+     `scripts/strategy_gist.py`, `scripts/strategy_yaku.py`, `scripts/strategy_curation.py`
+   - License: MIT License（上記 Copyright 2026 akiasahi2008-hue）。
+   - Note: 原典（Wikisource）抜粋部は項目1のとおり。年・対戦勢力・結果・
+     位置比定・ルートには正史・他史料による補完を含む参考データです。

@@ -6,14 +6,34 @@
   <title>讀史方輿紀要 · 明代天下輿図（方輿紀要十五部・府州・四至沿革GIS）</title>
   <meta name="description" content="清・顧祖禹撰『讀史方輿紀要』のWikisource原文と1対1照合して再検証・構造化した歴史地理情報システム。方輿紀要十五部の府州・直隸州・屬州・屬縣・衛所・羈縻、四至八到・京師里程・座標信頼度・仮ポリゴン区分を明示。" />
   <meta name="theme-color" content="#f3eee4" />
-  <meta name="app-build" content="20261229a" />
+  <meta name="app-build" content="20261229b" />
+  <link rel="canonical" href="https://aki-asahi.com/hobby/史書/読史方輿紀要/index.html" />
+  <meta property="og:title" content="讀史方輿紀要 · 明代天下輿図（方輿紀要十五部・歴史GIS）" />
+  <meta property="og:description" content="清・顧祖禹撰『讀史方輿紀要』のWikisource原文と1対1照合した歴史地理GIS。十五部・212府州鎮衛・218屬州・1,171屬縣（配置1,018）・形勢論204件・史跡914件・戦役16件を収録。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aki-asahi.com/hobby/史書/読史方輿紀要/index.html" />
+  <meta property="og:site_name" content="讀史方輿紀要 歴史GIS" />
+  <meta property="og:image" content="https://aki-asahi.com/hobby/史書/読史方輿紀要/assets/terrain_relief.webp" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="讀史方輿紀要 · 明代天下輿図（歴史GIS）" />
+  <meta name="twitter:description" content="十五部・212府州鎮衛・1,171屬縣・形勢論204件・史跡914件・戦役16件。顧祖禹『讀史方輿紀要』を地図で読む歴史GIS。" />
+  <meta name="twitter:image" content="https://aki-asahi.com/hobby/史書/読史方輿紀要/assets/terrain_relief.webp" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261229a" />
+  <link rel="stylesheet" href="css/style.css?v=20261229b" />
 </head>
 <body>
+  <noscript>
+    <div class="noscript-banner">
+      <strong>『讀史方輿紀要』明代天下輿図GIS</strong>は JavaScript を使用して十五部・212府州鎮衛・1,171屬縣（配置1,018）・史跡914件・戦役16件をインタラクティブに描画します。JavaScript を有効にしてご覧ください。<br />
+      <a href="guide.html">はじめに・使い方ガイド（guide.html）</a> ／
+      <a href="../史書.html">史書ポータル</a> ／
+      <a href="https://zh.wikisource.org/wiki/讀史方輿紀要" target="_blank" rel="noopener noreferrer">Wikisource 原文 ↗</a>
+    </div>
+  </noscript>
   <div id="atlas-shell">
     <header id="nav-bar">
       <div class="brand-group">
@@ -185,8 +205,8 @@
             <label class="layer-item">
               <input type="checkbox" id="chk-layer-counties" />
               <div>
-                <div class="layer-name">属県ポイント（明代1,171属県）</div>
-                <div class="layer-src" id="lsrc-counties">OFF・ON時に拡大2.5×以上で表示（州配下299県含む）</div>
+                <div class="layer-name">属県ポイント（配置1,018 / 全1,171属県）</div>
+                <div class="layer-src" id="lsrc-counties">OFF・ON時に拡大2.5×以上で表示（照合済738・要考証280／未配置153は非表示・州配下299県含む）</div>
               </div>
             </label>
             <!-- 歴史レイヤー：形勢・戦史（古戦場・関隘・戦役ルート） -->
@@ -213,10 +233,10 @@
         <div id="canvas-bl-dock">
           <div id="map-keybox">
             <span class="key-item"><i class="key-dot"></i>現代比定地（概略）</span>
-            <span class="key-item"><i class="key-diamond"></i>要考証治所</span>
+            <span class="key-item"><i class="key-diamond"></i>要考証治所（要確認48◈・未登録7非表示）</span>
             <span class="key-item"><i class="key-vec"></i>原文四至ベクトル</span>
             <span class="key-item" id="key-chgis-item"><i class="key-chgis"></i>明代両京十三省 概略境界（CC BY-SA 4.0）</span>
-            <span class="key-item is-hidden" id="key-county-item"><i class="key-county"></i>属県（照合済／◇要考証）</span>
+            <span class="key-item is-hidden" id="key-county-item"><i class="key-county"></i>属県（配置1,018/1,171：照合済738／◇要考証280・未配置153非表示）</span>
             <span class="key-item"><i class="key-river"></i>明代水系（1600年基準）</span>
             <span class="key-item key-sg-group is-hidden" id="key-sg-item">
               <span class="key-sg-title">史跡</span>
@@ -346,9 +366,9 @@
 
   <script src="js/china_geo_data.js?v=20261228b"></script>
   <script src="js/chgis_ming_layer.js?v=20261225a"></script>
-  <script src="js/readshi_data.js?v=20261228d"></script>
+  <script src="js/readshi_data.js?v=20261229b"></script>
   <script src="js/county_points_data.js?v=20261225a"></script>
   <script src="js/strategy_data.js?v=20261228f"></script>
-  <script src="js/app.js?v=20261229a"></script>
+  <script src="js/app.js?v=20261229b"></script>
 </body>
 </html>

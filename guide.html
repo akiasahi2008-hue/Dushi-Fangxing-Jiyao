@@ -6,11 +6,23 @@
   <title>はじめに・使い方ガイド｜讀史方輿紀要 明代天下輿図GIS</title>
   <meta name="description" content="『讀史方輿紀要』明代天下輿図GISの初心者向け使い方ガイド。何ができるサイトなのか、地図の操作方法、画面の見方、出典レイヤーの違い、形勢・戦史レイヤーの使い方、見どころ、データの注意点をわかりやすく解説します。" />
   <meta name="theme-color" content="#f3eee4" />
+  <link rel="canonical" href="https://aki-asahi.com/hobby/史書/読史方輿紀要/guide.html" />
+  <meta property="og:title" content="はじめに・使い方ガイド｜讀史方輿紀要 明代天下輿図GIS" />
+  <meta property="og:description" content="十五部・212府州鎮衛・1,171屬縣（配置1,018）・形勢論204件・史跡914件・戦役16件を収録。『讀史方輿紀要』明代天下輿図GISの初心者向け使い方ガイド。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://aki-asahi.com/hobby/史書/読史方輿紀要/guide.html" />
+  <meta property="og:site_name" content="讀史方輿紀要 歴史GIS" />
+  <meta property="og:image" content="https://aki-asahi.com/hobby/史書/読史方輿紀要/assets/terrain_relief.webp" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="はじめに・使い方ガイド｜讀史方輿紀要 明代天下輿図GIS" />
+  <meta name="twitter:description" content="十五部・212府州鎮衛・1,171屬縣・史跡914件・戦役16件。地図の操作方法・出典レイヤー・形勢戦史の見方を解説。" />
+  <meta name="twitter:image" content="https://aki-asahi.com/hobby/史書/読史方輿紀要/assets/terrain_relief.webp" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/guide.css?v=20261228d" />
+  <link rel="stylesheet" href="css/guide.css?v=20261229b" />
 </head>
 <body>
   <header class="guide-header">
@@ -383,7 +395,7 @@
             <div><strong>明代水系・山川ラベル</strong><span>1600年基準（明代黃河下流＝淮河合流）＋Natural Earth。ラベルは原文準拠</span></div>
             <div><strong>原文四至ベクトル</strong><span>原文の方位線・里程を表示（実線＝収録治所へ／破線＝方位角投影）</span></div>
             <div><strong>要考証治所ハイライト</strong><span>遷治・水没・現代市中心との乖離などを◈で表示</span></div>
-            <div><strong>屬県ポイント（1,171属県）</strong><span>初期OFF。ON時は拡大2.5×以上で表示（州配下299県含む）</span></div>
+            <div><strong>屬県ポイント（配置1,018 / 全1,171属県）</strong><span>初期OFF。ON時は拡大2.5×以上で表示（照合済738・要考証280・未配置153は非表示、州配下299県含む）</span></div>
             <div><strong>形勢・戦史レイヤー</strong><span>初期OFF。史跡914件・戦役16件・時代6区分／子区分17</span></div>
             <div><strong>文字サイズ調整</strong><span>ヘッダーのA-／スライダー／A+で地図ラベルの大きさを調整（60〜170%）</span></div>
           </div>
@@ -514,7 +526,7 @@
           <article class="highlight-card">
             <div class="hl-kicker">しらべる</div>
             <h3>屬縣・衛所・羈縻土司まで、十五部の行政単位。</h3>
-            <p>州配下299県を含む1,171屬縣は拡大2.5×以上のポイント表示に対応。封域注記の「在郭內」「別見」「附見」まで展開した101衛所（衛・千戶所）、陝西行都司の5羈縻衛、120羈縻土司も収録し、遷治・水没などで要考証となった治所は◈で区別しています。缺字・誤記・未確認項目は補完せず保持しています。</p>
+            <p>州配下299県を含む1,171屬縣のうち配置済1,018件（照合済738・要考証280、未配置153は非表示）は拡大2.5×以上のポイント表示に対応。封域注記の「在郭內」「別見」「附見」まで展開した101衛所（衛・千戶所）、陝西行都司の5羈縻衛、120羈縻土司も収録し、遷治・水没などで要考証となった治所は◈で区別しています。缺字・誤記・未確認項目は補完せず保持しています。</p>
             <div class="hl-foot">府州・鎮衛212 ／ 屬州218 ／ 屬縣1,171 ／ 衛所101 ／ 羈縻衛5 ／ 羈縻土司120</div>
           </article>
         </div>
@@ -578,12 +590,14 @@
       <div class="sources">
         <h3>主なデータ出典</h3>
         <div class="source-chips">
-          <span>底本：Wikisource『讀史方輿紀要』</span>
-          <span>明代両京十三省 概略境界：Wikimedia Commons（Furfur作・CC BY-SA 4.0）</span>
-          <span>地形：現代標高陰影</span>
+          <span>底本：Wikisource『讀史方輿紀要』（本文PD／ページ構成 CC BY-SA 4.0）</span>
+          <span>明代両京十三省 概略境界：Wikimedia Commons（Furfur作・CC BY-SA 4.0／Jason22原図 CC BY 2.5）</span>
+          <span>CHGIS v6：再配布不可のため未同梱（ローカル上書き対応）</span>
+          <span>屬県座標：Wikidata（CC0 1.0）／zh.wikipedia（CC BY-SA 4.0）</span>
+          <span>地形：現代標高陰影（2320×1560再投影背景）</span>
           <span>現代省界：参考用省級行政区画</span>
-          <span>明代水系：Natural Earth＋歴史流路補正（1600年基準・明代黃河下流＝淮河合流）</span>
-          <span>形勢・史跡・戦役：編集部キュレーション（参考）</span>
+          <span>明代水系：Natural Earth（Public Domain）＋歴史流路補正（1600年基準）</span>
+          <span>コード・形勢解説：MIT License（LICENSE 参照）</span>
         </div>
         <p>データの構成・精度検証・ライセンスの詳細は、地図画面の「出典・検証」ボタンから確認できます。</p>
       </div>

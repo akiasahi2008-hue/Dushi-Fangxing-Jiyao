@@ -543,9 +543,170 @@ def main():
                     f"webp {img_w}x{img_h} ar={img_w/img_h:.6f} vs rect ar={r_img['width']/r_img['height']:.6f})"
                 )
 
+    # 10. Issue #3 checks: confirmed totals, D5/D6 annotations, D8 same-name separation, D2/D3/D10 HTML/docs/FTP
+    issue3_summary = "skipped"
+    st_path = os.path.join(ROOT, "js", "strategy_data.js")
+    cp_path = os.path.join(ROOT, "js", "county_points_data.js")
+    lic_path = os.path.join(ROOT, "LICENSE")
+    guide_path = os.path.join(ROOT, "guide.html")
+    readme_path = os.path.join(ROOT, "README.md")
+    ftp_path = os.path.join(ROOT, "scripts", "upload_ftp.py")
+
+    def _load_window_json(js_file, var_name):
+        with open(js_file, "r", encoding="utf-8") as f:
+            txt = f.read()
+        m = re.search(rf"window\.{re.escape(var_name)}\s*=\s*", txt)
+        if not m:
+            fail(f"Missing window.{var_name} in {js_file}")
+            return None
+        obj, _ = json.JSONDecoder().raw_decode(txt, m.end())
+        return obj
+
+    # 10a) StrategyData & CountyPointsData confirmed counts
+    sg = _load_window_json(st_path, "StrategyData") if os.path.exists(st_path) else None
+    cp = _load_window_json(cp_path, "CountyPointsData") if os.path.exists(cp_path) else None
+    if sg:
+        if len(sg.get("xingshi", {})) != 204:
+            fail(f"StrategyData.xingshi count={len(sg.get('xingshi', {}))}, expected 204")
+        if len(sg.get("sites", [])) != 914:
+            fail(f"StrategyData.sites count={len(sg.get('sites', []))}, expected 914")
+        if len(sg.get("campaigns", [])) != 16:
+            fail(f"StrategyData.campaigns count={len(sg.get('campaigns', []))}, expected 16")
+        # Verify exact 9 units without xingshi
+        missing_xs = sorted(
+            f"{pn}|{u['name']}" for pn, u in all_units if f"{pn}|{u['name']}" not in sg.get("xingshi", {})
+        )
+        expected_missing_xs = sorted([
+            "雲南|南甸宣撫司", "雲南|干崖宣撫司", "雲南|隴川宣撫司",
+            "雲南|孟定府", "雲南|耿馬安撫司", "雲南|孟艮府", "雲南|孟密宣撫司",
+            "貴州|五開衛", "貴州|烏撒衛",
+        ])
+        if missing_xs != expected_missing_xs:
+            fail(f"Units missing xingshi unexpected: {missing_xs}")
+    else:
+        fail("Missing js/strategy_data.js")
+
+    if cp:
+        cm = cp.get("meta", {})
+        for k, ev in [("total", 1171), ("placed_count", 1018), ("coords_verified", 738), ("needs_verification", 433), ("unverified_null", 153)]:
+            if cm.get(k) != ev:
+                fail(f"CountyPointsData.meta.{k}={cm.get(k)}, expected {ev}")
+    else:
+        fail("Missing js/county_points_data.js")
+
+    # 10b) D5: unified Nanjing/Beijing capital distance ratio flags & 鄖陽府 市政司
+    for pn, un, key, exp_val in [
+        ("湖廣", "襄陽府", "to_nanjing", 3700),
+        ("湖廣", "鄖陽府", "to_nanjing", 4190),
+        ("湖廣", "襄陽府", "to_jingshi", 6760),
+        ("湖廣", "鄖陽府", "to_jingshi", 7250),
+        ("陝西", "岷州衛", "to_nanjing", 40),
+    ]:
+        u = next((x for x in prov_map[pn]["states"] if x["name"] == un), None)
+        rec = (u.get("capital_distances") or {}).get(key) if u else None
+        if not rec or rec.get("distance_value") != exp_val or not rec.get("flag"):
+            fail(f"D5 flag check failed for {pn}/{un}.{key}: {rec}")
+    yy = next((x for x in prov_map["湖廣"]["states"] if x["name"] == "鄖陽府"), None)
+    yy_bz = (yy.get("capital_distances") or {}).get("to_buzhengsi") if yy else None
+    if not yy_bz or yy_bz.get("distance_value") != 1200 or "市政司" not in (yy_bz.get("raw_clause") or "") or not yy_bz.get("flag"):
+        fail(f"D5 鄖陽府 to_buzhengsi check failed: {yy_bz}")
+
+    # 10c) D6: 4 mutual sizhi mismatch pairs retain original values & carry mutual_note
+    for (pa, ua, da), (pb, ub, db) in [
+        (("浙江", "嚴州府", 260), ("浙江", "衢州府", 360)),
+        (("福建", "延平府", 450), ("福建", "福州府", 405)),
+        (("福建", "延平府", 510), ("福建", "漳州府", 550)),
+        (("河南", "歸德府", 350), ("河南", "開封府", 315)),
+    ]:
+        u1 = next((x for x in prov_map[pa]["states"] if x["name"] == ua), None)
+        u2 = next((x for x in prov_map[pb]["states"] if x["name"] == ub), None)
+        s1 = next((s for s in (u1.get("sizhi") or []) if s.get("distance_value") == da and ub in (s.get("destination") or "")), None) if u1 else None
+        s2 = next((s for s in (u2.get("sizhi") or []) if s.get("distance_value") == db and ua in (s.get("destination") or "")), None) if u2 else None
+        if not s1 or not s1.get("mutual_note"):
+            fail(f"D6 mutual_note missing for {pa}/{ua} -> {pb}/{ub} ({da})")
+        if not s2 or not s2.get("mutual_note"):
+            fail(f"D6 mutual_note missing for {pb}/{ub} -> {pa}/{ua} ({db})")
+
+    # 10d) D8: Same-name unit 太平府 × 2 separation check
+    tp_units = [(pn, u) for pn, u in all_units if u["name"] == "太平府"]
+    if len(tp_units) != 2 or sorted(pn for pn, _ in tp_units) != ["南直", "廣西"]:
+        fail(f"D8 expected exactly two 太平府 (南直, 廣西), got {[(pn, u['vol']) for pn, u in tp_units]}")
+    else:
+        u_nz = dict(tp_units)["南直"]
+        u_gx = dict(tp_units)["廣西"]
+        if (u_nz["vol"], u_gx["vol"]) != (27, 110):
+            fail(f"D8 太平府 vols unexpected: 南直={u_nz['vol']}, 廣西={u_gx['vol']}")
+        dist_tp = haversine_km(u_nz["lng"], u_nz["lat"], u_gx["lng"], u_gx["lat"])
+        if dist_tp < 1000:
+            fail(f"D8 太平府 coords too close: {dist_tp:.1f} km")
+        c_nz = {c["name"] for c in u_nz["counties"]}
+        c_gx = {c["name"] for c in u_gx["counties"]}
+        if c_nz & c_gx:
+            fail(f"D8 太平府 county overlap: {c_nz & c_gx}")
+        if sg:
+            if "南直|太平府" not in sg["xingshi"] or "廣西|太平府" not in sg["xingshi"]:
+                fail("D8 missing separate xingshi keys for 南直|太平府 / 廣西|太平府")
+            for s in sg["sites"]:
+                st_key = s.get("state") or ""
+                if "太平府" in st_key and "|" not in st_key:
+                    fail(f"D8 bare 太平府 state key in site {s['id']}: {st_key}")
+
+    # 10e) D2 / D3 / D10: LICENSE, OGP/canonical/noscript, no stale 213, FTP 12-file scope
+    if not os.path.exists(lic_path):
+        fail("D3 missing LICENSE file")
+    else:
+        with open(lic_path, "r", encoding="utf-8") as f:
+            lic_txt = f.read()
+        for tok in ["MIT License", "CC BY-SA 4.0", "CC0", "Natural Earth", "Wikisource", "CHGIS"]:
+            if tok not in lic_txt:
+                fail(f"D3 LICENSE missing required attribution token: {tok}")
+
+    for html_f in (index_path, guide_path):
+        with open(html_f, "r", encoding="utf-8") as f:
+            htxt = f.read()
+        for pat, desc in [
+            (r'rel="canonical"', "rel=canonical"),
+            (r'property="og:title"', "og:title"),
+            (r'property="og:description"', "og:description"),
+            (r'property="og:url"', "og:url"),
+            (r'property="og:image"[^>]*assets/terrain_relief\.webp', "og:image terrain_relief.webp"),
+            (r'name="twitter:card"', "twitter:card"),
+        ]:
+            if not re.search(pat, htxt):
+                fail(f"D2 {os.path.basename(html_f)} missing {desc}")
+        if html_f == index_path:
+            if not re.search(r"<noscript>.*?guide\.html.*?</noscript>", htxt, flags=re.S):
+                fail("D2 index.html missing <noscript> linking to guide.html")
+
+    for doc_f in (index_path, guide_path, readme_path):
+        with open(doc_f, "r", encoding="utf-8") as f:
+            dtxt = f.read()
+        if re.search(r"\b213\b", dtxt):
+            fail(f"D10 stale count '213' found in {os.path.basename(doc_f)}")
+        for tok in ["212", "1,171", "914", "16", "1,018"]:
+            if tok not in dtxt:
+                fail(f"D10 {os.path.basename(doc_f)} missing confirmed number '{tok}'")
+
+    if os.path.exists(ftp_path):
+        with open(ftp_path, "r", encoding="utf-8") as f:
+            ftxt = f.read()
+        m_files = re.search(r"FILES\s*=\s*\[(.*?)\]", ftxt, flags=re.S)
+        if not m_files:
+            fail("D10 could not parse FILES in scripts/upload_ftp.py")
+        else:
+            entries = re.findall(r'"([^"]+)"', m_files.group(1))
+            if len(entries) != 12:
+                fail(f"D10 upload_ftp.py FILES count={len(entries)}, expected 12")
+            bad_pub = [e for e in entries if e.startswith(("data/", "scripts/")) or e in ("source.txt", "LICENSE", "AI_COLLAB.md")]
+            if bad_pub:
+                fail(f"D10 upload_ftp.py exposes non-public files: {bad_pub}")
+
+    issue3_summary = "OK (D2/D3/D5/D6/D8/D10 checked)"
+
     print(f"=== VALIDATION REPORT ===")
     print(f"  Units checked: {len(all_units)}")
     print(f"  Terrain relief rect: {terrain_summary}")
+    print(f"  Issue #3 checks: {issue3_summary}")
     print(f"  Coord x sizhi cross-checks run: {xcheck_checked}")
     print(f"  Coord x sizhi anomalies: {len(xcheck_anomalies)}")
     for a in xcheck_anomalies[:15]:

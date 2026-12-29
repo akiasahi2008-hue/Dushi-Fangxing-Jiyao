@@ -359,14 +359,15 @@
     }
     const zTxt = camera.k.toFixed(1);
     if (!state.layers.counties) {
-      if (srcEl) srcEl.textContent = `OFF・ON時に拡大${COUNTY_MIN_ZOOM}×以上で表示（州配下${CP.meta.under_zhou_count}県含む／配置済${CP.meta.placed_count}件）`;
+      const nvPlaced = CP.meta.needs_verification - CP.meta.unverified_null;
+      if (srcEl) srcEl.textContent = `OFF・ON時に拡大${COUNTY_MIN_ZOOM}×以上で表示（配置${CP.meta.placed_count.toLocaleString()}/${CP.meta.total.toLocaleString()}：照合済${CP.meta.coords_verified}・要考証${nvPlaced}・未配置${CP.meta.unverified_null}非表示・州配下${CP.meta.under_zhou_count}県含む）`;
       if (keyItem) keyItem.classList.add('is-hidden');
     } else if (camera.k < COUNTY_MIN_ZOOM) {
       if (srcEl) srcEl.textContent = `ON・拡大${COUNTY_MIN_ZOOM}×以上で表示（現在 ${zTxt}×）`;
       if (keyItem) keyItem.classList.add('is-hidden');
     } else {
       const scopeName = isAllProv() ? '全国' : (RG.provinces[state.activeProv] ? RG.provinces[state.activeProv].name : '');
-      if (srcEl) srcEl.textContent = `表示中：${scopeName} ${shownCount}県（現在 ${zTxt}×／県名${COUNTY_LABEL_ZOOM}×以上）`;
+      if (srcEl) srcEl.textContent = `表示中：${scopeName} ${shownCount}県／配置${CP.meta.placed_count.toLocaleString()}/${CP.meta.total.toLocaleString()}（現在 ${zTxt}×／県名${COUNTY_LABEL_ZOOM}×以上）`;
       if (keyItem) keyItem.classList.remove('is-hidden');
     }
   }
@@ -652,7 +653,7 @@
       const isMatch = sel && (
         (pkey && pkey === selProvKey) ||
         (mkey && mkey === selKey) ||
-        normChgisName(fname) === selNorm
+        (!pkey && !mkey && normChgisName(fname) === selNorm)
       );
 
       const polys = geom.type === 'Polygon' ? [geom.coordinates]
@@ -1205,6 +1206,14 @@
       frag.appendChild(box);
     }
 
+    // 0.2 座標未登録ユニットの明示バナー（地図上非表示であることを分かりやすく表示）
+    if (fu.lng == null || fu.lat == null) {
+      const uv = document.createElement('div');
+      uv.className = 'coord-unverif-banner';
+      uv.innerHTML = '<strong>座標未登録（地図上は非表示）</strong>：明代治所の比定座標が未確定のため推測配置を行わず、一覧・検索からのみ参照可能としています。';
+      frag.appendChild(uv);
+    }
+
     // 0.5 タブ切替：形勢・戦史 ／ 考証（四至・管轄・Wikisource原文）
     const sgKey = `${p.name}|${fu.name}`;
     const xsh = (SG && SG.xingshi) ? SG.xingshi[sgKey] : null;
@@ -1213,7 +1222,7 @@
     tabBar.className = 'detail-tabs';
     tabBar.setAttribute('role', 'tablist');
     [
-      { id: 'xingshi', label: '形勢・戦史' },
+      { id: 'xingshi', label: xsh ? '形勢・戦史' : '形勢・戦史（形勢論なし）' },
       { id: 'kaozheng', label: '考証（四至・管轄・原文）' },
     ].forEach((t) => {
       const b = document.createElement('button');
@@ -1300,11 +1309,12 @@
           ? `${s.distance_value.toLocaleString()} ${s.unit || '里'}${s.is_approx ? '餘' : ''}`
           : `<span class="badge-unverif">${esc(s.parse_status || '未確認')}</span>`;
         const destTxt = (s.destination || '—') + (s.route_note ? `（${s.route_note}）` : '');
+        const mutHtml = s.mutual_note ? `<div class="sizhi-mutual-note">※ ${esc(s.mutual_note)}</div>` : '';
         tr.innerHTML =
           `<td class="sizhi-dir">${esc(s.direction)}</td>` +
           `<td>${esc(destTxt)}</td>` +
           `<td class="sizhi-dist">${distTxt}</td>` +
-          `<td class="sizhi-raw-cell">${esc(s.raw_clause)}</td>`;
+          `<td class="sizhi-raw-cell">${esc(s.raw_clause)}${mutHtml}</td>`;
         tb.appendChild(tr);
       });
       tbl.appendChild(tb);
@@ -2841,9 +2851,19 @@
         `<p class="sg-orig-text sg-orig-brief">${esc(briefTxt)}</p>` + detHtml;
       wrap.appendChild(ob);
     } else {
-      const emp = document.createElement('p');
-      emp.className = 'muted-note';
-      emp.textContent = 'この府州（羈縻土司・衛所等）は、Wikisource 原文から独立した形勢論の段落を自動抽出できませんでした。原文は「考証」タブの Wikisource リンクからご確認ください。';
+      const emp = document.createElement('div');
+      emp.className = 'meta-box is-warn';
+      let reason = 'Wikisource 原文に独立した形勢論の段落が確認できませんでした。';
+      if (fu.is_appendix_vol && fu.appendix_vol === 119) {
+        reason = '雲南附巻（卷119・羈縻土司）の簡易記載のため、独立した形勢論の段落がありません。';
+      } else if (sgKey === '貴州|五開衛') {
+        reason = '黎平府と同城の衛所として併記されるため、独立した形勢論の段落がありません（黎平府條をご参照ください）。';
+      } else if (sgKey === '貴州|烏撒衛') {
+        reason = '四川・烏撒軍民府と同城の衛所として併記されるため、独立した形勢論の段落がありません（烏撒軍民府條をご参照ください）。';
+      }
+      emp.innerHTML =
+        `<strong>形勢論なし（理由）</strong>：${esc(reason)}` +
+        ` 原文は「考証」タブの Wikisource リンクからご確認ください。`;
       wrap.appendChild(emp);
     }
 
@@ -3272,7 +3292,7 @@
     RG.provinces.forEach((p, pi) => {
       idx.push({ name: p.name + '方輿紀要', type: '部', pi, fi: null });
       p.states.forEach((s, fi) => {
-        idx.push({ name: s.name, type: s.unit_type || '府州', pi, fi, vol: formatVolTag(s) });
+        idx.push({ name: s.name, type: s.unit_type || '府州', pi, fi, vol: formatVolTag(s), unverifiedCoord: (s.lng == null || s.lat == null) });
         (s.sub_prefectures || []).forEach((z) => {
           idx.push({ name: z.name, type: '屬州', pi, fi, parent: s.name });
         });
@@ -3347,7 +3367,8 @@
         const sub = e.siteId
           ? e.sub
           : `${e.type}・${RG.provinces[e.pi].name}` +
-            (e.vol ? `・${e.vol}` : e.parent ? `・${e.parent}` : '');
+            (e.vol ? `・${e.vol}` : e.parent ? `・${e.parent}` : '') +
+            (e.unverifiedCoord ? '・座標未登録' : '');
         li.innerHTML = `<span>${esc(e.name)}</span><span class="sres-sub">${esc(sub)}</span>`;
         li.addEventListener('click', () => {
           if (e.siteId) {
@@ -3728,13 +3749,14 @@
       breakdownHtml +
       `<h3 style="color:var(--vermilion);font-size:13px;margin:10px 0 4px;">背景レイヤー出典</h3>` +
       `<ul style="margin:0;padding-left:18px;">` +
-        `<li><strong>地形陰影</strong>：${esc(lm.terrain ? lm.terrain.source : 'assets/terrain_relief.webp')}</li>` +
-        `<li><strong>現代省界</strong>：${esc(lm.modern_provinces ? lm.modern_provinces.source : '現代省界データ')}</li>` +
-        `<li><strong>明代水系</strong>：${esc(lm.hydro_geometry ? lm.hydro_geometry.source : '1600年基準')}</li>` +
-        `<li><strong>山川ラベル</strong>：${esc(lm.hydro_labels ? lm.hydro_labels.source : '繁體字統一')}</li>` +
+        `<li><strong>地形陰影</strong>：${esc(lm.terrain ? lm.terrain.source : 'assets/terrain_relief.webp')}（2320×1560、59.92°E–148.08°E / 10.44°N–57.04°N に再投影した概略背景）</li>` +
+        `<li><strong>現代省界</strong>：${esc(lm.modern_provinces ? lm.modern_provinces.source : '現代省界データ')}（参考用）</li>` +
+        `<li><strong>明代水系</strong>：${esc(lm.hydro_geometry ? lm.hydro_geometry.source : 'Natural Earth（Public Domain）＋1600年基準流路補正')}</li>` +
+        `<li><strong>山川ラベル</strong>：${esc(lm.hydro_labels ? lm.hydro_labels.source : '『讀史方輿紀要』準拠・繁體字統一（Public Domain）')}</li>` +
         `<li><strong>原文四至ベクトル（デフォルトON）</strong>：『讀史方輿紀要』の点・方位・里数を忠実に描画（実線＝収録治所へ連結、破線＝方位角投影）。</li>` +
+        `<li><strong>底本・ライセンス一覧</strong>：コードおよび編集部解説は MIT License（リポジトリ直下 <code>LICENSE</code> 参照）。Wikisource 原典本文はパブリックドメイン、ページ編集・構成は CC BY-SA 4.0。CHGIS v6 本体は再配布不可ライセンスのため未同梱（ローカル上書き機能 <code>scripts/import_chgis.py</code> のみ提供）。</li>` +
         `<li>${chgisNoteHtml}</li>` +
-        (CP && CP.meta ? `<li><strong>属県ポイントレイヤー（デフォルトOFF・拡大${COUNTY_MIN_ZOOM}×以上で表示）</strong>：全<strong>${CP.meta.total.toLocaleString()}</strong>属県（府直轄${CP.meta.direct_fu_count}・州配下${CP.meta.under_zhou_count}）／配置済<strong>${CP.meta.placed_count.toLocaleString()}</strong>・<code>coords_verified</code> <strong>${CP.meta.coords_verified}</strong>・<code>needs_verification</code> <strong>${CP.meta.needs_verification}</strong>（うち未確認非表示 <strong>${CP.meta.unverified_null}</strong>）。出典：${esc(CP.meta.source)}</li>` : '') +
+        (CP && CP.meta ? `<li><strong>属県ポイントレイヤー（デフォルトOFF・拡大${COUNTY_MIN_ZOOM}×以上で表示）</strong>：配置済<strong>${CP.meta.placed_count.toLocaleString()} / 全${CP.meta.total.toLocaleString()}属県</strong>（府直轄${CP.meta.direct_fu_count}・州配下${CP.meta.under_zhou_count}）／内訳：照合済 <strong>${CP.meta.coords_verified}</strong>・要考証配置 <strong>${CP.meta.needs_verification - CP.meta.unverified_null}</strong>・未配置非表示 <strong>${CP.meta.unverified_null}</strong>（<code>needs_verification</code> 計${CP.meta.needs_verification}）。出典：${esc(CP.meta.source)}</li>` : '') +
         (SG ? `<li><strong>形勢・戦史レイヤー（初期表示OFF・左上「⚔ 戦役 ${SG.campaigns.length}件」からもON可）</strong>：形勢論 <strong>${xsTotal}</strong>件（トップレベル府州<strong>${xsTopCount}</strong>＋順寧府の屬州・雲州<strong>${xsSubCount}</strong>。Wikisource原文から自動抽出・OpenCC s2t 正規化、日本語要約 gist は全抽出項目に人手付与）／史跡 <strong>${SG.sites.length}</strong>件（古戦場・関隘・城塞・渡河点。うち局地戦・史跡 <strong>${SG.sites.filter((s) => s.local).length}</strong>件）／戦役 <strong>${SG.campaigns.length}</strong>件（パネルと同一の収録データから生成／時代<strong>${SG.eras.length}</strong>区分・子区分<strong>${SG.eras.reduce((n, e) => n + (e.subEras || []).length, 0)}</strong>${campaignList ? `：${esc(campaignList)}` : ''}）。「すべて」は全史跡を薄く表示（ルートなし。低倍率では主要のみ、拡大${SG_SITE_ALL_ZOOM}×以上で全件）、時代選択では該当史跡とその時代の戦役ルートを細い破線で背景表示、戦役選択では選択戦役のルートのみ太い実線＋矢印＋番号＋アニメーションで表示し同時代の他戦役を薄い背景にします（他時代は生成しません）。史跡914件はすべて『讀史方輿紀要』に地名・記事の記載がある地点で、原典抜粋は紀要本文（ビルド時に原文と部分一致を検証）、年・対戦勢力・結果・位置には正史等による補完を含みます。史跡は戦役構成地点${SG.sites.filter((s) => !s.local).length}件と局地戦・史跡${SG.sites.filter((s) => s.local).length}件に分かれ、後者は進軍ルートを持たない地点です。史跡には複数の時代タグを持つものがあり、時代別件数は延べ数で合計が史跡数（${SG.sites.length}件）を超えます（${esc(eraCounts)}＝延べ${eraTagTotal}、重複${eraOverlap}）。同一・近接座標でも別の地名・事件・時代は別項目として登録し、名称が完全に同じ重複はありません。史跡・戦役には年・対戦勢力・結果・出典巻・府州キー・原典抜粋・位置確度・ルート根拠（原文記述／地形推定）を付与しています。背景地図・座標は明代基準の比定であり、時代別レイヤーは戦史・要衝の抽出表示で当時の国境線・勢力範囲ではありません。${esc((SG.meta && SG.meta.note) || '')}</li>` : '') +
       (appBuild ? `<li><strong>表示データ版：</strong><code>${esc(appBuild)}</code>（キャッシュ更新の確認用）</li>` : '') +
       `</ul>`;
