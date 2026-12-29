@@ -438,8 +438,114 @@ def main():
             if nv_actual != nvb.get("total"):
                 fail(f"needs_verification actual count {nv_actual} != breakdown total {nvb.get('total')}")
 
+    # 9. Verify background terrain_relief.webp rectangle matches Mercator projection
+    terrain_summary = "skipped"
+    index_path = os.path.join(ROOT, "index.html")
+    app_path = os.path.join(ROOT, "js", "app.js")
+    terrain_path = os.path.join(ROOT, "assets", "terrain_relief.webp")
+    if os.path.exists(index_path) and os.path.exists(app_path) and os.path.exists(terrain_path):
+        with open(index_path, "r", encoding="utf-8") as f:
+            html_txt = f.read()
+        with open(app_path, "r", encoding="utf-8") as f:
+            app_txt = f.read()
+        with open(terrain_path, "rb") as f:
+            webp_data = f.read()
+
+        # Parse WebP dimensions
+        chunk_id = webp_data[12:16]
+        if chunk_id == b"VP8X":
+            img_w = int.from_bytes(webp_data[24:27], "little") + 1
+            img_h = int.from_bytes(webp_data[27:30], "little") + 1
+        elif chunk_id == b"VP8 ":
+            import struct
+            raw_w, raw_h = struct.unpack("<HH", webp_data[26:30])
+            img_w, img_h = raw_w & 0x3FFF, raw_h & 0x3FFF
+        elif chunk_id == b"VP8L":
+            import struct
+            bits = struct.unpack("<I", webp_data[21:25])[0]
+            img_w = (bits & 0x3FFF) + 1
+            img_h = ((bits >> 14) & 0x3FFF) + 1
+        else:
+            img_w = img_h = 0
+            fail(f"Unrecognized WebP chunk in terrain_relief.webp: {chunk_id!r}")
+
+        # Parse SVG viewBox from index.html
+        m_vb = re.search(r'<svg[^>]*\bid="atlas-svg"[^>]*\bviewBox="([^"]+)"', html_txt)
+        m_b = re.search(
+            r"const\s+BOUNDS\s*=\s*\{\s*west:\s*([0-9.-]+)\s*,\s*east:\s*([0-9.-]+)\s*,\s*south:\s*([0-9.-]+)\s*,\s*north:\s*([0-9.-]+)\s*\}",
+            app_txt,
+        )
+        m_wh = re.search(r"const\s+W\s*=\s*([0-9.]+)\s*,\s*H\s*=\s*([0-9.]+)\s*;", app_txt)
+
+        if not m_vb or not m_b or not m_wh:
+            fail("Could not parse viewBox/BOUNDS/W,H for terrain relief check")
+        else:
+            vb_vals = [float(v) for v in m_vb.group(1).split()]
+            w_js, h_js = float(m_wh.group(1)), float(m_wh.group(2))
+            if len(vb_vals) != 4 or vb_vals[0] != 0 or vb_vals[1] != 0 or abs(vb_vals[2] - w_js) > 1e-6 or abs(vb_vals[3] - h_js) > 1e-6:
+                fail(f"SVG viewBox {vb_vals} does not match app.js W={w_js}, H={h_js}")
+
+            west, east, south, north = [float(m_b.group(i)) for i in range(1, 5)]
+            rad = math.pi / 180.0
+            def _lat_m(la):
+                return math.log(math.tan(math.pi * 0.25 + max(-80.0, min(80.0, la)) * rad * 0.5))
+            span_lng = east - west
+            north_m, south_m = _lat_m(north), _lat_m(south)
+            span_lat = (north_m - south_m) * (180.0 / math.pi)
+            scale = min(w_js / span_lng, h_js / span_lat)
+            pad_x = (w_js - span_lng * scale) * 0.5
+            pad_y = (h_js - span_lat * scale) * 0.5
+
+            def _to_xy(lng, lat):
+                return (lng - west) * scale + pad_x, (north_m - _lat_m(lat)) * (180.0 / math.pi) * scale + pad_y
+
+            # Shared terrain_relief.webp geographic bounds (Taiping Huanyuji reprojected extent)
+            t_west, t_east, t_south, t_north = 59.92, 148.08, 10.438863, 57.036346
+            ex0, ey0 = _to_xy(t_west, t_north)
+            ex1, ey1 = _to_xy(t_east, t_south)
+            ew, eh = ex1 - ex0, ey1 - ey0
+
+            def _parse_rect(pattern, label):
+                m = re.search(pattern, html_txt)
+                if not m:
+                    fail(f"Could not find terrain element: {label}")
+                    return None
+                tag = m.group(0)
+                vals = {}
+                for attr in ("x", "y", "width", "height"):
+                    ma = re.search(rf'\b{attr}="([0-9.-]+)"', tag)
+                    if not ma:
+                        fail(f"Missing {attr} on {label}")
+                        return None
+                    vals[attr] = float(ma.group(1))
+                return vals
+
+            r_img = _parse_rect(r'<image[^>]*\bid="terrain-relief-img"[^>]*>', "#terrain-relief-img")
+            r_fh = _parse_rect(r'<rect[^>]*fill="url\(#terrain-fade-h\)"[^>]*>', "terrain-fade-h rect")
+            r_fv = _parse_rect(r'<rect[^>]*fill="url\(#terrain-fade-v\)"[^>]*>', "terrain-fade-v rect")
+
+            if r_img:
+                exp = {"x": ex0, "y": ey0, "width": ew, "height": eh}
+                for k, ev in exp.items():
+                    if abs(r_img[k] - ev) > 0.1:
+                        fail(f"terrain-relief-img {k}={r_img[k]} differs from expected {ev:.4f} (tol 0.1)")
+                if img_w and img_h:
+                    rect_ar = r_img["width"] / r_img["height"]
+                    img_ar = img_w / img_h
+                    if abs(rect_ar - img_ar) > 0.001:
+                        fail(f"terrain-relief-img aspect ratio {rect_ar:.6f} != image {img_ar:.6f}")
+                for lbl, r_other in (("terrain-fade-h rect", r_fh), ("terrain-fade-v rect", r_fv)):
+                    if r_other and r_other != r_img:
+                        fail(f"{lbl} {r_other} does not match #terrain-relief-img {r_img}")
+                terrain_summary = (
+                    f"OK (x={r_img['x']}, y={r_img['y']}, w={r_img['width']}, h={r_img['height']}; "
+                    f"expected {ex0:.2f}, {ey0:.2f}, {ew:.2f}, {eh:.2f}; "
+                    f"webp {img_w}x{img_h} ar={img_w/img_h:.6f} vs rect ar={r_img['width']/r_img['height']:.6f})"
+                )
+
     print(f"=== VALIDATION REPORT ===")
     print(f"  Units checked: {len(all_units)}")
+    print(f"  Terrain relief rect: {terrain_summary}")
     print(f"  Coord x sizhi cross-checks run: {xcheck_checked}")
     print(f"  Coord x sizhi anomalies: {len(xcheck_anomalies)}")
     for a in xcheck_anomalies[:15]:
